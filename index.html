@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leonida Ledger</title>
+<meta name="description" content="Phone-first GTA 6 story-mode playthrough guide and 100% tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leonida Ledger">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EDF2F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15111A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column. Sticky chapter strip + view tabs; banner, then rows. Teal accent on a cool paper ground (dark: aubergine). Amber = missable, rose = point of no return. */
+:root{
+  --bg:#EDF2F1; --surface:#FFFFFF; --surface2:#E1E9E7; --ink:#142A2C; --muted:#566D70; --line:#C9D6D3;
+  --accent:#0B7F7C; --on-accent:#FFFFFF; --warn:#8A5200; --warn-bg:#FFF0D2; --danger:#B3204F; --danger-bg:#FFE2EA; --ok:#1D7A4D;
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif; --text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15111A; --surface:#201A27; --surface2:#2C2434; --ink:#F2ECF4; --muted:#AB9FB5; --line:#3B3144;
+    --accent:#52DCD3; --on-accent:#08201F; --warn:#F4B94A; --warn-bg:#3B2D12; --danger:#FF86AD; --danger-bg:#451A2C; --ok:#6DDDA3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15111A; --surface:#201A27; --surface2:#2C2434; --ink:#F2ECF4; --muted:#AB9FB5; --line:#3B3144;
+  --accent:#52DCD3; --on-accent:#08201F; --warn:#F4B94A; --warn-bg:#3B2D12; --danger:#FF86AD; --danger-bg:#451A2C; --ok:#6DDDA3; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--text);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:640px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,.sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px}
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;flex:0 0 48px;display:block}
+.brand{font:700 24px/1.1 var(--display)}
+.brand small{display:block;font:500 12px/1.3 var(--text);color:var(--muted);letter-spacing:.02em;margin-top:3px}
+.overall{text-align:right;font:600 13px/1.2 var(--text);color:var(--muted);font-variant-numeric:tabular-nums}
+.overall b{display:block;font:700 22px/1 var(--display);color:var(--ink)}
+.search{display:block;width:100%;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:0 14px;font:16px var(--text)}
+.search::placeholder{color:var(--muted)}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin:10px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:8px max(16px,env(safe-area-inset-left,0px)) 8px;border-bottom:1px solid var(--line)}
+.nav-in{max-width:640px;margin:0 auto}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-width:56px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:center;line-height:1.15}
+.pill b{display:block;font:700 15px/1.2 var(--display)}
+.pill span{display:block;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pill[aria-pressed="true"] span{color:inherit;opacity:.85}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;background:var(--surface2);border-radius:10px;padding:3px}
+.seg button{min-height:40px;border-radius:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+
+.banner{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.banner h2{font-size:22px}
+.banner .base{color:var(--muted);font-size:13.5px;margin-top:2px}
+.bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.stats{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats .left{color:var(--warn);font-weight:600}
+.callout{border-radius:10px;padding:10px 12px;font-size:13.5px}
+.callout.pnr{background:var(--danger-bg);color:var(--danger)}
+.callout.pnr b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.callout.pnr span{color:var(--ink)}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tog{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13.5px;font-weight:500}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:99px;background:var(--surface2);font-size:13px;font-weight:500;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+.group{margin-top:22px}
+.group>h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-family:var(--text);font-weight:600;margin-bottom:8px}
+.group>h3 em{font-style:normal;font-size:12px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 12px 4px 4px;min-width:0}
+.row.done{opacity:.58}
+.row.done .t{text-decoration:line-through;text-decoration-thickness:1px}
+.row.pnr{border-color:var(--danger)}
+.row.m{border-left:3px solid var(--warn)}
+.chk{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;align-self:flex-start}
+.chk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center}
+.chk[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}
+.chk[aria-pressed="true"] i::after{content:"";width:6px;height:11px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.body{flex:1;min-width:0;padding:9px 0 9px 2px;text-align:left;cursor:pointer}
+.t{font-weight:600;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.num{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums;margin-right:6px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.03em;padding:1px 7px;border-radius:99px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.tag.m{background:var(--warn-bg);color:var(--warn)}
+.tag.p{background:var(--danger-bg);color:var(--danger)}
+.tag.c{background:var(--surface2);color:var(--ink)}
+.tag.src{background:transparent;border:1px solid var(--line)}
+.last{margin-top:6px;font-size:13.5px;color:var(--warn);font-weight:600}
+.d{margin-top:6px;font-size:14px;color:var(--ink);opacity:.9;overflow-wrap:anywhere}
+.nt{margin-top:6px;font-size:13px;color:var(--muted);padding-left:10px;border-left:2px solid var(--line)}
+.why{margin-top:6px;font-size:13.5px;color:var(--accent);font-weight:500}
+.st4{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.st4 .top{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.legend{font-size:13px;color:var(--muted);margin:12px 0 0;max-width:62ch}
+.legend b{color:var(--ink)}
+.ch-tag{font-size:12px;color:var(--muted);margin-bottom:2px}
+.sp{filter:blur(6px);background:var(--surface2);border-radius:4px;cursor:pointer;transition:filter .15s}
+.sp.on,body.show-sp .sp{filter:none}
+.stepper{display:flex;align-items:center;gap:2px;align-self:flex-start;margin-top:4px}
+.stepper button{width:44px;height:44px;border-radius:10px;background:var(--surface2);font:700 20px/1 var(--text)}
+.stepper output{min-width:58px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.row.counter{padding-left:12px}
+.row.counter .body{padding-left:0}
+.mini{height:4px;background:var(--surface2);border-radius:99px;margin-top:8px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+.ref{list-style:none;margin:0;padding:0}
+.ref li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ref li span:last-child{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:28px 8px;text-align:center;color:var(--muted)}
+.note-sec{margin-top:22px}
+.note-sec h3{font-size:18px;margin-bottom:8px}
+.note-sec ul{padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px}
+.note-sec a{color:var(--accent)}
+.danger-btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--danger);color:var(--danger);font-weight:600}
+.foot{margin-top:30px;font-size:12.5px;color:var(--muted)}
+.sync{font-size:12px;color:var(--muted)}
+.bk{display:block;width:100%;box-sizing:border-box;min-height:84px;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.bk-btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:transparent;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brandrow"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs> <linearGradient id="llbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0933"/><stop offset="0.6" stop-color="#43116E"/><stop offset="1" stop-color="#14062B"/></linearGradient> <linearGradient id="llsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE65C"/><stop offset="0.45" stop-color="#FF8F4A"/><stop offset="1" stop-color="#FF2E93"/></linearGradient> <radialGradient id="llglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF2E93" stop-opacity="0.55"/><stop offset="1" stop-color="#FF2E93" stop-opacity="0"/></radialGradient> <mask id="llm"><rect width="512" height="512" fill="#000"/><circle cx="248" cy="246" r="158" fill="#fff"/><g fill="#000"><rect x="60" y="262" width="400" height="7"/><rect x="60" y="289" width="400" height="10"/><rect x="60" y="318" width="400" height="13"/><rect x="60" y="348" width="400" height="16"/><rect x="60" y="379" width="400" height="20"/></g></mask> <clipPath id="lltile"><rect width="512" height="512" rx="116"/></clipPath></defs> <g clip-path="url(#lltile)"><rect width="512" height="512" fill="url(#llbg)"/> <circle cx="248" cy="270" r="250" fill="url(#llglow)"/> <rect width="512" height="512" fill="url(#llsun)" mask="url(#llm)"/> <g fill="#19F0E6"><rect x="84" y="424" width="190" height="7" rx="3.5" opacity=".9"/><rect x="128" y="446" width="120" height="7" rx="3.5" opacity=".65"/><rect x="164" y="468" width="56" height="7" rx="3.5" opacity=".45"/></g> <g fill="#10041D"><path d="M352 530 C 346 420 334 310 324 204 L 338 202 C 350 310 366 420 382 530 Z"/><path d="M330 200 Q 258 152 166 210 Q 248 178 328 212 Z"/><path d="M330 200 Q 278 112 198 98 Q 280 136 328 208 Z"/><path d="M330 200 Q 350 108 414 76 Q 364 132 336 208 Z"/><path d="M330 200 Q 422 150 486 218 Q 414 184 334 212 Z"/><path d="M330 200 Q 408 124 490 130 Q 412 150 334 208 Z"/><path d="M330 200 Q 306 236 278 306 Q 316 244 338 208 Z"/><circle cx="324" cy="218" r="9"/><circle cx="342" cy="220" r="8"/></g> <rect x="9" y="9" width="494" height="494" rx="108" fill="none" stroke="#19F0E6" stroke-width="5" opacity=".7"/> <rect x="19" y="19" width="474" height="474" rx="98" fill="none" stroke="#FF2E93" stroke-width="3" opacity=".6"/> </g></svg><div class="brand">Leonida Ledger<small>GTA 6 story mode · 100% playthrough</small></div></div>
+    <div class="overall" id="overall"></div>
+  </div>
+  <input id="q" class="search" type="search" placeholder="Search missions, items, places" autocomplete="off" enterkeyhint="search" aria-label="Search">
+</div>
+<div class="nav"><div class="nav-in">
+  <div class="pills" id="pills" role="group" aria-label="Chapter"></div>
+  <div class="seg" id="seg" role="group" aria-label="View"></div>
+</div></div>
+<div class="wrap" id="main"></div>
+
+<script>
+/* ============ DATA ============ */
+const CH = {
+ 1:{name:"Just Like Paradise", base:"Jason's house, Key Lento (Mariana County)", pnr:["Tourist Trap","Save before Recalibration and again before Tourist Trap. After it the story runs through Home Sweet Home and Discharge Time with no free roam. Jason's house, his Ganado and all cash outside Family Savings are lost."]},
+ 2:{name:"Paradise Lost", base:"Starlet Motel, Port Gellhorn (Kelly County)", pnr:["Checking Out","Appears after the other Chapter 2 story missions and needs $15,000 saved. The motel room is lost for good; cash and guns carry over. Make a manual save first."]},
+ 3:{name:"Tits Ass Drug Money", base:"Bayside apartment, Vice City", pnr:["The Cartel Heist","No hard lock, but the Bayside apartment is gone after the finale. Save and tidy up first."]},
+ 4:{name:"Vice City, Baby", base:"Room 701, Y Hotel, Ocean Beach", pnr:["Sunset","Once it starts, the story runs into Chapter 5 and free roam is gone until most of Chapter 5 is done. Finish your free-roam plans and save first."]},
+ 5:{name:"Top of the World, Ma", base:"Tequesta Retreat penthouse", pnr:["Protective Custody","Choosing to proceed at Abe's office starts the last two missions back to back (Postpone keeps free roam). After the credits you're put back just before the final mission."]}
+};
+/* [n, title, who(J/L/B), flags(m missable, c choice, p point of no return, s side job), note] */
+const MIS = {
+1:[[1,"Prologue","L","",""],[2,"Gone Fishing","J","m","Opens Jason's house, Focus mode and the criminal profile. Check the camp trailer for extra cash."],[3,"Gear Up","J","","Unlocks gun shops and loadout management."],[4,"Just a Scratch","J","","The respray is free this once; the stock engine restore costs $100."],[5,"Lab Fees","J","","Opens Brian's lockup as a fence."],[6,"Unwanted Attention","J","","Opens the police scanner app. Shirley's errands start around here."],[7,"Pipework","J","m","Pick up the cigar box Mandy throws in her yard."],[8,"Hey Arnold!","J","c",""],[9,"Island Dreams","J","","Opens Kenton's treasure dives."],[10,"Feng Shui","J","","Opens video games at home and Cal's fishing challenge."],[11,"Coming Home","J","c","Do the homecoming errands first. The necklace comes back in Chapter 2."],[12,"Buck Me","J","","Opens the BuckMe app, Family Savings and ATM deposits."],[13,"Clean Up After Donnie","J","","Opens Donnie's trailer drop as a fence."],[14,"Down to Earth","J","","Opens meditation with Lucia and Find the Lost Drugs."],[15,"Clear Skies","J","",""],[16,"Day Release","B","m","Free sunglasses for Lucia on the yacht."],[17,"Swamped","J","m","Ring the Bell! closes once this starts."],[18,"Don Gone","J","m","Donnie's revolver and sunglasses."],[19,"Recalibration","J","p","Last safe mission: save and bank your cash first."],[20,"Tourist Trap","B","p","No free roam from here until Chapter 2."],[21,"Home Sweet Home","L","m","Andy's jacket."],[22,"Discharge Time","B","",""]],
+2:[[23,"What's in the Bag?","L","",""],[24,"Ambulance Chaser","L","",""],[25,"Just Moved In","L","",""],[26,"Girls' Trip","L","m","Watch Vicki's dance right after."],[27,"Moses","L","","Opens Moses (car fence), the Slim Jim, car registration and the Scooter Bros app."],[28,"Daily Driver","L","","Free Port Gellhorn garage and the Vice City Real Estate app."],[29,"Slam Dunk","L","m","Opens Dunk's trailer as a fence plus his robbery tips. Loot Dr. Bill for about $1,000."],[30,"Breakfast Run","B","","A car of their own for each of them."],[31,"Coffee Break","B","","Unlocks switching characters, Thrillbillies, the pawn and bowling robberies, Impounded Vehicle and Bret's hunts."],[32,"Afternoon Delight","B","c",""],[33,"Thrillbillies","B","cs","Billy's dirt-bike race."],[34,"Twist Wrist, Smash, Grab","B","cs","Billy's second job."],[35,"Checking Out","B","p","Have $15,000 banked and save first."]],
+3:[[36,"Welcome to Vice City","B","c","Opens the Bayside apartment and buying and registering cars at Pay 'n' Spray."],[37,"Dealer's Choice","J","c","Opens Yago's races (Jason only) and Get Your Wheels."],[38,"Meet the Heders","B","",""],[39,"Dubious Provenance","B","mc","Parts 2 and 3 are optional calls that vanish when the chapter ends."],[40,"Mami Knows Best","L","",""],[41,"South Leonida Real Estate","L","",""],[42,"Tyrone","J","","Opens Tyrone's Kitty Litter strand."],[43,"Here, Kitty Kitty","J","c","Tyrone becomes a fence."],[44,"Car Service","L","","Randy starts buying stolen cars."],[45,"Top Billing","B","",""],[46,"Boobie Time","J","","Opens Yasmani's jewelry jobs."],[47,"First Impressions","B","",""],[48,"Caught Slipping","B","",""],[49,"Crosstown Traffic","B","",""],[50,"Credit Check","B","","Opens small bank jobs, payday loans and the Dye Pack Jammer for marked bills."],[51,"Steal the Zorrusso for Randy","B","","Unlocks the key cloner and Randy's car list."],[52,"Sinfrontera National Bank","B","","Finish the 1010 murals before this."],[53,"Security Expert","B","",""],[54,"Ride or Die","J","",""],[55,"Company Property","B","","Crates you keep become explosives for Hidden Charges."],[56,"The Missing Link","L","m","Monty's 1922 is on the floor of the photo room."],[57,"Safe Word","B","mc","Crack the whole practice safe for Gil's gun and $1,500."],[58,"Cooties","L","","Reward: Bae-Luxe's Bat."],[59,"Hidden Charges","B","","Every charge you plant adds time to the heist."],[60,"Bricked Up","B","m","Boobie's red bag: $3,500."],[61,"The Cartel Heist","B","p","Last mission of the chapter. Save and tidy up first."]],
+4:[[62,"Ocean Beach","B","","Opens Room 701 at the Y Hotel and new outfits."],[63,"Another Life","L","","You meet Eddie Acosta in the pool scene."],[64,"Company Cars","B","c","A new car each, plus the Y Hotel car service."],[65,"Lawyer Up","B","",""],[66,"Party Hard","B","","Abe's firm wants $75,000 through BuckMe before the story moves on. Bad Driver! appears."],[67,"Heavy Lifting","B","","Opens It's A Date!"],[68,"Photo/Shoot","B","","Two gold SMGs as rewards. Dre'Quan's Gift follows in a few days."],[69,"Making Gainz","L","c","Do anything with both of them in public first."],[70,"Watch It","J","c",""],[71,"Cash Injections","L","",""],[72,"Amateur Hour","L","",""],[73,"Too Much Baggage","J","",""],[74,"Dirty Work","B","",""],[75,"Adventures in Babysitting","J","c",""],[76,"Fresh Evidence","J","",""],[77,"Child's Play","B","",""],[78,"Power Play","B","","Bad Driver! is gone once this starts."],[79,"Close Surveillance","J","",""],[80,"Delivery Method","J","",""],[81,"Team Building","L","",""],[82,"Fully Catered","B","",""],[83,"Headliners","B","c","DWNPLY's K17 is reported as a pickup here; the spot isn't confirmed."],[84,"VCIA Takedown","B","m","Francisco's LMG-6 is on the ground in the last fight (Jason)."],[85,"Sunset","B","p","Save and finish free roam before you collect the message. Take Raul's CQB 556 from the yacht locker; you keep it."],[86,"Starting From Zero","B","",""]],
+5:[[87,"Bird in the Hand","B","","Opens the Tequesta Retreat penthouse."],[88,"Taking Liberties","B","",""],[89,"Doggie Bag","L","",""],[90,"VC Baby","B","c",""],[91,"Operation Savage Glory","B","",""],[92,"Protective Custody","B","p","Pay Abe's office $150,000 and save. The last two missions run back to back."],[93,"The End of the Road","B","c","The final choice picks one of two endings. There is no mission replay, so keep a manual save from before Protective Custody."]]
+};
+
+const ITEMS = [];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function I(ch, area, kind, title, d, o){ o = o||{}; ITEMS.push({id:ch+'-'+slug(title), ch, area, kind, t:title, d:d||'', m:o.m||'', f:o.f||'', n:o.n||'', sp:o.sp||'', need:o.need||0}); }
+
+/* ---- Chapter 1 ---- */
+const KL="Key Lento", SW="Swamps and Hamlet", KS="Keys and open water";
+I(1,KL,'col',"Ashes of Glory","Table next to Jason's bed. Spare copy: kitchen table in La Perle, north of Tyrone's flat.",{m:"Before Tourist Trap"});
+I(1,KL,'col',"Lethal By Design","Living room table. Spare copy: an Ocean Beach apartment block north of the park.",{m:"Before Tourist Trap"});
+I(1,KL,'col',"Orca: A Whole Different Animal","Living room, by the east window. Spare copy: Chicky's Tiki Bar in Southwind.",{m:"Before Tourist Trap"});
+I(1,KL,'col',"Off the Hook","Tool shed under the house. Spare copy: the rack in the 247 store in Key Lento.",{m:"Before Tourist Trap"});
+I(1,KL,'col',"Body Copy","Back deck, by the weights. Spare copy: the rack in the 247 store in Hamlet.",{m:"Before Tourist Trap"});
+I(1,KL,'col',"Liberty City memoir","On the side table near the back door of Jason's house.",{m:"Before Tourist Trap",f:'s'});
+I(1,KL,'cash',"Trailer cash in Gone Fishing","The trailer by the camp, on the way to the plane, holds extra cash that Donnie mentions.",{m:"During Gone Fishing",f:'s'});
+I(1,KL,'col',"Mandy's Macizo cigars","After Pipework starts to wrap up, Mandy throws her cigar box into the yard. Pick it up for three cigars.",{m:"During Pipework"});
+I(1,KL,'job',"Homecoming errands and repairs","Groceries, flowers, a necklace, a haircut and Lucia's clothes from Andy, plus fixing the steps, roof, railing and bedroom wall. All of it raises the couple's relationship.",{m:"Before Coming Home"});
+I(1,KL,'job',"Get Shirley's Rum","Neighbor Shirley flags you down between Pipework and Hey Arnold!. It also leads to about $1,300 stashed behind the liquor store, near the parrot cages.",{m:"Before Tourist Trap",f:'d',n:"The cash figure differs by guide ($1,300 vs about $1,370). One guide says to deliver the rum before investigating the noise in the store, or a shootout can block the job."});
+I(1,KL,'job',"Steal the Scooter","Shirley's second errand. She gets back in touch later; in one playthrough it opened the day after Buck Me.",{m:"Before Tourist Trap"});
+I(1,KL,'job',"Ring the Bell!","Cal texts on the drive to the marina for Swamped. Go to The Rusty Anchor, have a drink, pick Give Ride Home and help him up his stairs. Unlocks the white Rusty Anchor T-shirt and cap, sold nowhere else.",{m:"Before you meet Brian for Swamped",f:'d',n:"One guide says it can still start later, up to Tourist Trap."});
+I(1,KL,'job',"Clock Out","After Day Release Lucia may call during the day. Accept, then reach the Key Lento Community Center in a vehicle. The call doesn't come in every game.",{m:"Before 4 PM that day"});
+I(1,KL,'cash',"Sell narcotics at Donnie's drop","Behind his trailer. It pays more than Brian's lockup.",{m:"Before Swamped",f:'d',n:"Two guides say it closes after Swamped; one says after Clear Skies."});
+I(1,KL,'gear',"Donnie's Aviator sunglasses","Put them on and keep them in your outfit until you reach a wardrobe and can save them.",{m:"During Don Gone",f:'d',n:"Location differs: by the sink in the trailer bathroom (most guides) or on the shelf by the bedroom door (one)."});
+I(1,KL,'gear',"Lucia's yacht sunglasses","On the yacht's middle deck, talk to the couple at the railing at the top of the stairs before you go down to Mattia.",{m:"During Day Release"});
+I(1,KL,'gear',"Andy's jacket for Lucia","Call Andy during the escape and reach her car without being seen. Seen once, or leave another way, and it's gone.",{m:"During Home Sweet Home",f:'d',n:"One guide says players report it isn't lost."});
+I(1,KL,'job',"Balcony meditation","After Down to Earth, keep talking to Lucia at the house until she offers, then follow her to the balcony. It exists only in Chapter 1.",{m:"Before Tourist Trap",f:'d',n:"The 100% list needs only 15 of 18 spots. Guides disagree on whether Positive Mental Attitude needs this one; do it to be safe."});
+I(1,KL,'cash',"Move cash into Family Savings","Use Buck Yourself in the BuckMe app. Pocket cash, checking and the floor stash are wiped; guns you buy are kept, so spend leftovers on those.",{m:"Before Tourist Trap",f:'d',n:"Guides say up to $5,000 carries over but give no exact cap. Deposits can't be withdrawn."});
+I(1,KL,'tip',"Skip pricey Ganado mods","The Ganado and its upgrades go when the chapter ends. Ultimate Edition: the Enduro, kayak and Retro Build go too.");
+I(1,KL,'wpn',"Donnie's H&L .38","Unique revolver in the trunk of Donnie's car. Open the trunk before you get rid of the car.",{m:"During Don Gone"});
+I(1,KL,'wpn',"Mahi Nipper .38","Buy it at Chuck's Tackle & Shot in Key Lento.");
+I(1,KL,'veh',"Dinka Enduro (Ultimate)","Army-styled dirt bike parked at Jason's house. Chapter 1 only.");
+I(1,KL,'veh',"Crest Kayak (Ultimate)","Behind Jason's house. Chapter 1 only.");
+I(1,KL,'veh',"Ganado Retro Build (Ultimate)","Full kit at Coastal Auto Care in Key Lento, under Pro Builds. Unlocked by Just a Scratch.",{f:'s'});
+I(1,KL,'job',"Cal's fishing challenge","On the map after Coming Home. Gambit Bay: anchor, use the basic Small Saltwater Lure and land a stoplight parrotfish over 2 lb, then photo it to Cal. Round two after Day Release: buy a lure, go to the Leonida Straits and land an Atlantic spadefish over 2.7 kg. Trophy: Baited My Tackle.");
+I(1,SW,'wpn',"Crabshack VF5","Abandoned research outpost (the crab lab) in Pelican Valley, by boat. Computer password CLEAVES, safe 0072 (about $1,000), boathouse door 0212. The SMG and an $8,000–10,000 loot bag are in the boathouse. Logging off the computer sets off a giant crab you can't kill.");
+I(1,SW,'wpn',"Swamp Bait Akulus","Floor of the wrecked hunter's cabin in the middle of Pelican Valley.");
+I(1,SW,'wpn',"Cruel Huntsman's SM-69","Sniper rifle on the boardwalk outside the same cabin, next to sniper ammo. Get both in one trip.");
+I(1,SW,'wpn',"Marabunta Grande Hobo","Sawed-off in a weapon case in a storage building near the Hamlet pawn shop. A gang is holding the manager inside.");
+I(1,SW,'wpn',"Kingfishers W-22","Weapon case in the main shack of the Fishing Shacks operation, Wetman Bay.");
+I(1,SW,'wpn',"Kingfishers Akulus","Trailer in the middle of the Sunrise RV Park operation, Cottonmouth Lake.");
+I(1,SW,'wpn',"Kingfishers Laird 350","Bolt-action rifle in the second room of the Kingfishers' Manatee Motel, south of Hamlet, which you can raid in Chapter 1.",{m:"Before the motel is boarded up (unconfirmed)",f:'s',n:"One guide warns the motel can get boarded up later. Grab it early."});
+I(1,SW,'wpn',"Turnt Nipper .38","Hanging from a crashed paratrike in the trees at the tip of Bobcat Bight. Shoot the lines holding it to drop the gun.");
+I(1,SW,'wpn',"Smuggler Gorse 425","Shotgun on the ground beside a beached smuggling boat on the northern Permit Keys island.",{f:'s'});
+I(1,SW,'job',"Find the Lost Drugs","After Clean Up After Donnie. Four swamp zones, packages that beep: Recreation Area (2), Burned Houses (3), Pelican Valley (2, gators on top) and Thorpe Adventures (take the half brick from the two men). Drop it all at Donnie's trailer; it counts as fence goods.",{m:"Before Tourist Trap",f:'d',n:"Two guides call it missable; the Field Guide doesn't."});
+I(1,SW,'job',"Kirk and the Skunk Ape","Three jobs in the swamps. Search for the Skunk Ape (night, $1,000), Tree Effigies (any time, three in the trees) and Help Kirk Find Mr. Mangrove (night, late Chapter 1). Flyers around Hamlet. Counts toward Strangers & Freaks.",{sp:"Only shooting Mr. Mangrove and carrying him to the helicopter pays ($10,000). The strand counts whichever you pick."});
+I(1,SW,'wpn',"Mister Mangrove Laird 350","Tranquilizer rifle Kirk hands you when you board his helicopter at Cottonmouth Lake in his last job. You keep it whatever you choose.",{f:'d',n:"Guides say late Chapter 1 as Jason, or Chapter 2 handed to Lucia."});
+I(1,KS,'wpn',"Assassin Nipper .38","Silenced pistol in a hidden hatch inside a derelict spy boat at the southern tip of the eastern Permit Keys island, near the military base. No fight; Focus shows the hatch.");
+I(1,KS,'job',"Donnie's Lost Drugs","After Swamped. Take a boat to the pink search area off Corsair Key, dive its south-east part, open the compartment at the back of the wreck and bring the bag to Brian's lockup for $1,200.",{m:"Before Tourist Trap"});
+I(1,KS,'job',"Kenton's treasure dives","Starts in Island Dreams. Take the Huntress from Island Dreams, wear scuba gear, sweep with the metal detector (L1/LB). Sets: Nuestra Señora De La Noche (7 pieces), De La Ética Laxa (5), Urca De Cinco Torres (6), Nuestra Señora Lujuriosa (6), Urca De Santa Sierra (6), Belpoint Strait (5, no wreck) and Bobcat Dive Site (6, no wreck). Finish a set before selling for far more. Three sets open after Island Dreams, three after a check-in, the seventh after his Chapter 3 job. Counted on the 100% tab.");
+I(1,KS,'veh',"Huntress (Kenton's boat)","Moored at Island Dreams in Key Lento. Autopilot is a double tap of Triangle/Y; drop the anchor from the vehicle menu.");
+I(1,KS,'veh',"Military vehicles","Mile Zero Air Station, south of Key Lento: Rhino tanks, APCs, a Lazer fighter jet and Buzzard attack helicopters. Scan them for the 200 base vehicles. The Cars tab says how to steal them.");
+
+/* ---- Chapter 2 ---- */
+const SM="Starlet Motel", PG="Port Gellhorn and Kelly County", LC="Lummox County";
+I(2,SM,'col',"Victor Maravilla card","Fridge door in the motel kitchen (Los Santos Corkers set). Same card: bench outside the restrooms in Ambrosia.",{m:"Before Checking Out",f:'d',n:"One guide says players found it elsewhere after Chapter 2."});
+I(2,SM,'col',"Vicki card","Floor beside the toilet in the bathroom off reception (Delights Dancers set).",{m:"Before Checking Out",f:'d',n:"One guide says the bathroom may stay reachable."});
+I(2,SM,'col',"Bryson Powers card","On the washing machine in the laundry room (Vice City Narcos set). Same card: a lifeguard hut in Vice Beach.",{m:"Before Checking Out",f:'d',n:"One guide found it elsewhere after Chapter 2."});
+I(2,SM,'col',"Help Me Help You Help Me","Reception desk. Spare copy: the house next to Andy's in Belville.",{m:"Before Checking Out"});
+I(2,SM,'col',"The Wizard Wang","Cafeteria counter by the window. Spare copy: back of the Dr Froogal store in Stockyard.",{m:"Before Checking Out"});
+I(2,SM,'job',"Wyman's Dominator rev","As Lucia, find Wyman by his car in the motel lot and rev the engine while he adds racing fuel. Can't be triggered after you leave.",{m:"Before Checking Out",f:'d',n:"Guides disagree on whether the Ultimate Edition Mud Club chain vanishes if you wait."});
+I(2,SM,'cash',"Pay Linda's bill","$900 at reception gets Lucia's necklace back (if Jason bought it in Chapter 1). Pay early: it reportedly rises to $1,080 if Lucia goes shopping first.",{m:"Before Checking Out"});
+I(2,SM,'cash',"Dr. Bill's cash","Loot his body at the airstrip in Slam Dunk for about $1,000 before you leave.",{m:"During Slam Dunk"});
+I(2,SM,'job',"Vicki's dance at Delights","Go to the club straight after Girls' Trip, before another story mission, and wait for her set. It doesn't return.",{m:"Right after Girls' Trip"});
+I(2,SM,'wpn',"Checking Out shotgun","On the bed in your room. Take it before the fight starts.",{m:"Before the fight in Checking Out",f:'d',n:"Guides don't agree on which variant it is."});
+I(2,SM,'gear',"Alvan's glasses","Unique accessory, only at the end of the Missing Person job. Go as Jason with Lucia, then search the body as Jason; Lucia can't pick them up.",{m:"End of Missing Person"});
+I(2,SM,'job',"Pick Up A Gun","After Girls' Trip, buy or take a weapon at Gellhorn Outfitters (the Port Gellhorn Ammu-Nation).");
+I(2,SM,'job',"Impounded Vehicle","After Coffee Break: drive through the fence of the police lot by the Port Gellhorn station, take Lucia's car and lose the two stars.");
+I(2,SM,'job',"Hit Avery Pawn","After Coffee Break. Rob the Port Gellhorn pawn shop; it opens the Smash 'N' Grabs.");
+I(2,SM,'job',"Hit Kingpin Bowling","After Coffee Break. Needs sticky bombs from Ammu-Nation for the office safe; take the Gutterball Moreland 850 from the pool table. Trophy: Let's Go Bowling.");
+I(2,SM,'tip',"Bank $15,000 before Checking Out","Best kept in the BuckMe app. Checking Out only appears once the other Chapter 2 story missions are done.");
+I(2,PG,'job',"Steal Vehicles for Moses","Six cars, one at a time, each only after the last is delivered. Yosemite 1500 $1,850 (on a tow truck, Bastion St). Futo $1,500 (Draper Island Docks lockup). Hellion $1,400 (Orchard Ave driveway). BF Bandito $3,350 (Buckskin Swamp; one seat only). Vamos $4,200 (shed NE of Grayson, keypad 2727). Nightblade $6,310 (Final Chapter club, Ambrosia). Drive the last stretch gently for the condition bonus.",{need:6});
+I(2,PG,'veh',"Moses's Sultan","One-of-a-kind street racer in the small garage by his shop once all six cars are in. Register it to keep it.");
+I(2,PG,'veh',"'82 Crawler","The white jeep Moses sends Lucia for in Daily Driver. Deliver it undamaged for a $500 bonus.");
+I(2,PG,'veh',"Sanchez and Manchez","Rented at the Thrillbilly Mud Club for Billy's first race. The Sanchez is the better pick.");
+I(2,PG,'veh',"'67 Dominator Buggy (Ultimate)","Wyman takes Lucia to the Mud Club; win the dirt race and the buggy and its Paradise Garage (Watson Bay) are yours.");
+I(2,PG,'veh',"Wyman's classics (Ultimate)","Each $1,500. '67 Transgressor: scan three scrap pieces around Port Gellhorn. '70 Riata: three wrecks in the Keys. '64 Mamba GT: four pieces (Gellhorn, Ambrosia, Mud Club pond, north coast). Reynolds Kit Car: five pieces, one in a SCOOP container that needs the Cut-Off Tool. '72 Deviant: just pay his fee. Starts after Wyman contacts you following the Dominator.",{need:5});
+I(2,PG,'wpn',"Couch Potato Mustang .357","Off Tanglewood Lane, in front of Dunk's trailer. Shoot the rope holding the couch in the tree, then sit on it.");
+I(2,PG,'wpn',"Gutterball Moreland 850","On a pool table in the games area of Kingpin Bowling. One of the three bowling valuables.");
+I(2,PG,'wpn',"Scrapper VF5C","Top floor of the La Cascara Motel operation.");
+I(2,PG,'wpn',"Kolt & Associates Vatra","Inside the June Warehouse operation.");
+I(2,PG,'wpn',"Kolt & Associates 556","Inside the Kolts' Stash House operation.");
+I(2,PG,'wpn',"Brontasaurus Bat","In the batting cages of the abandoned Dino Golf in Frogswater.");
+I(2,PG,'wpn',"Morgan revolvers (Ultimate)","His-and-hers pair in any Ammu-Nation weapon locker from Chapter 2. Lucia's engraved Klose K17 unlocks here too.");
+I(2,PG,'job',"Gellhorn's missing tourists","Look at a poster (motel reception, or outside the 24/7 south of Delights), then check the three lockers in the building north of Moses's shop. Bodies: pink car trunk in the junkyard by the Pay 'n' Spray; under the floor of a trailer by the water tower; a car sunk in a pond at the edge of town. Report each. The second part, Missing Person, needs both characters after Coffee Break. Counts toward Strangers & Freaks.",{sp:"Alvan West from the tip line is the killer. Arrive together and it ends in the building; arrive alone and you wake in a mine by Kalaga Reservoir."});
+I(2,PG,'job',"Kyle and McKittrick Farm","Flyer outside the motel reception. Check Out McKittrick Farm ($400), Collect Chemicals for Kyle ($1,000), then Buddy? in Chapter 3 ($0 or $5,000). Don't let Kyle die in his later missions. Counts toward Strangers & Freaks.",{sp:"Kyle has mutated. Siding with the police pays $5,000 and means taking him down; siding with Kyle pays nothing."});
+I(2,PG,'job',"Dunk's robbery tips","Marked the day after Slam Dunk: Scattered Pines (meth) and Lost Vista (pills); a third, Starlet Motel Room 8, comes late in Chapter 3. Sell the haul to Dunk.");
+I(2,PG,'job',"Billy and the Thrillbilly crew","Five jobs across Chapters 2 and 3: Thrillbillies, Twist Wrist Smash Grab, Mall Rats (solo, $12,000), The Impaler and Hometown Heroes ($10,000). Trophy: The Lone Rider.");
+I(2,LC,'job',"Veteran Hunted (Bret)","After Coffee Break, Jason only: a deer hunt in Lummox County. Pays $500 and the Killtelligence SM-69, and opens Bret's Target Decks (counted on the 100% tab).");
+I(2,LC,'wpn',"Killtelligence SM-69","Hunting sniper rifle, Bret's reward for Veteran Hunted.");
+I(2,LC,'wpn',"Dirty Drifter","Double-barrel shotgun in the trunk of a blue car stuck in a mudslide off the coastal road in Bonanza.");
+I(2,LC,'wpn',"Lyle's H&L .38","Revolver in the trunk of an abandoned car in an old barn at the end of a road in Bonanza. A different car from the Dirty Drifter's.");
+
+/* ---- Chapter 3 ---- */
+const BL="Bayside and La Perle", VC="Vice City", SC="Surrounding counties";
+I(3,BL,'col',"Passion B.C.","Beside the bathtub in the Bayside apartment. Spare copy: a motel room east of the Fast Cash pawn shop in Little Cuba.",{m:"Before Chapter 4"});
+I(3,BL,'col',"Two Pricks in the Bush","On the table in front of the TV. Spare copy: a house on the northwest road in Capri.",{m:"Before Chapter 4"});
+I(3,BL,'veh',"Vanessa's Growler and free garage","Laptop in the Bayside bedroom, password Muffins, Queen, 15 (clues in the apartment). The message gives garage code 92665: the Del Rio Boulevard Garage beside Auntie's Place in La Perle holds a free pink Pfister Growler.",{m:"Before The Cartel Heist"});
+I(3,BL,'job',"1010 murals","An Snapmatic post from the artist 1010 appears early in the chapter. Open it, then photograph all five murals (Vice City and Ocean Beach). Reward: the 1010 Cheetah in Southside Storage, a free garage in southern Salton (code 1010).",{m:"Before Sinfrontera National Bank"});
+I(3,BL,'veh',"Y Hotel driveway cars","Steal the high-end cars parked in the driveway before Chapter 4; you can't once the hotel is home. Several are on Randy's list.",{m:"Before Chapter 4"});
+I(3,BL,'job',"Dubious Provenance, parts 2 and 3","Call Halifax back and trust him at the motel. Rewards: cash and jewelry and a '32 Hustler.",{m:"Before Chapter 3 ends",f:'d',n:"One list says to say yes to Halifax; another says turning him down leaves an optional call open until the chapter ends. Either way, don't skip it."});
+I(3,BL,'gear',"Halifax's watch","Crowex Octane 'Bobby Ambrose', from Dubious Provenance.",{f:'s'});
+I(3,BL,'wpn',"Backdoor Hobo","Shotgun sold at Zenon's Pawn Shop in La Perle, $2,502.");
+I(3,VC,'job',"Race Against Yago","Timed hourglass job in Salton: talk to Santiago, pick Freeway Run, rent a car, race. Up to $3,800. Appears a few days after Join a Street Race and Bumper to Bumper.",{m:"The day the hourglass appears",f:'d',n:"Guides disagree whether missing it costs a trophy. Race it that day."});
+I(3,VC,'wpn',"Monty's 1922","As Lucia, on the floor of the photo room in The Missing Link. Grab it before leaving with Andrea.",{m:"During The Missing Link",f:'d',n:"Some guides call it Monty's 1992. One places it in the Breakwater Yard office in Watson Bay."});
+I(3,VC,'wpn',"Gil's Kalinga .50","Inside the practice safe in Safe Word, with $1,500. Finish all three stages before you quit out.",{m:"During Safe Word"});
+I(3,VC,'cash',"Boobie's red bag","Bricked Up: red bag near the end of the table in the first room. $3,500 and the Professional bonus.",{m:"During Bricked Up"});
+I(3,VC,'wpn',"Bae-Luxe's Bat","Reward for finishing Cooties.");
+I(3,VC,'wpn',"Iron & Oak WCR-1","Revolver sold at Iron & Oak, Vice City, $1,260.");
+I(3,VC,'wpn',"Honky Tonk Mustang .357","Revolver sold at Phil's Ammu-Nation in Southside, $3,780.");
+I(3,VC,'wpn',"Cargo H&L .38","Inside a yellow shipping container at the north end of the Port Vice City cargo yard. Climb the stacks.");
+I(3,VC,'wpn',"The Guardian ES18","Part of the haul at the Saber Shipping Yard operation, Little Cuba.");
+I(3,VC,'wpn',"GRX 556","Inside the Leonida Carrier Warehouse operation, Balsero.");
+I(3,VC,'wpn',"Tyrone's W-10","Tyrone's gold SMG, handed over after Spin On This.");
+I(3,VC,'job',"Tyrone's Kitty Litter labs","After Here, Kitty Kitty. Find the building leaking pink gas in a purple search area, wreck the gear with fire or explosives (a Snap Gun opens locked doors). At least $2,000 a lab. Destroy 15 and Tyrone calls with Spin On This at a diner outside Grayson, Lummox County.",{need:15});
+I(3,VC,'job',"Yago's strand (Jason only)","Join a Street Race (up to $3,000), Bumper to Bumper ($500), Race Against Yago, Brother to Brother (you keep his car). Counts toward Strangers & Freaks.",{sp:"Yago is an undercover cop. He dies at the end whichever way you go."});
+I(3,VC,'job',"Papa Audacity's stunts","Six jobs from the south end of Ocean Beach, ending with AudaCity's launch party. Quit Your Job, Sell Your House gives you the AudaCity Sandking (sell for over $10,000). Sell your DacityCoin in the phone app just before the final bike jump, for about $25,000. Counts toward Strangers & Freaks.");
+I(3,VC,'job',"Yasmani's jewelry jobs","After Boobie Time. Safe codes: Casa de Empeno 1680, Richardson Jewelry 6815, Donovan Banks & Co. 0104. Hand in the first piece to get the Snap Gun. Worth $20,000. Then ATM tips (three full ATMs, one in-game day, borrow his Rancher with a winch), payday loans ($1,000 tip), the Gold Blammer ($15,000, try Vice City Gun & Pawn first), and bank tips in Chapter 4.");
+I(3,VC,'tip',"Robbery unlocks","Credit Check opens small banks, payday loans and the Dye Pack Jammer. Steal the Zorrusso for Randy gives the key cloner. Yasmani's jewelry jobs open the jewelry stores. Pawn shops opened in Chapter 2.");
+I(3,VC,'veh',"Randy's wish list","Zorrusso (Ocean Beach). Coquette D10 (Waxman Island). Vitello (right garage of a mansion, Waning Sands). Infernus (Crosstown police car park, stairwell code 5270). Windsor Drop and Itali RSX (Status Auto Imports, Bayside). Jugular (locked garage, Belville). Banshee and Growler (Southside showrooms; drive the Banshee out through the window for Capital Offense). The rest: ask Randy or scan. Expect trackers. Jobs: Dale Mamba after about five cars ($12,110), Mansion Thrax on Dalton Island after the list ($31,510), Delivery Day ($25,000). Randy then gifts the Tempesta and the Domestic Timbers garage.",{need:20});
+I(3,VC,'veh',"Dale Mamba key location","Dale Mamba's Mamba GT is in a guarded mansion driveway at Leaf Links; its real key is in a red tray behind the living room couch. Completing it lets you register Advanced Tracker cars.");
+I(3,SC,'job',"Andy and Cellerica (Lucia only)","After Mami Knows Best and Car Service. Five jobs in Belville; the $5,000 fee comes back at the end. Last job unlocks Road to Rehabilitation.",{sp:"The vape sticks are laced and Cecilia fakes her video calls. It ends in a shootout at the mansion."});
+I(3,SC,'wpn',"CPD Moreland 850","Secret Capri mission By Invitation Only, no marker. Get a 1 or 2 star wanted level from Capri police in the middle of town and surrender. Wake in a cage, break out and take your gear and the shotgun from the open police car trunk before you leave.");
+I(3,SC,'veh',"Pilot Pete's airfield","See Chapter 4 for his strand. His hangar is at Sundown Private Airfield in Waning Sands, Leonard County.");
+
+/* ---- Chapter 4 ---- */
+const YH="Y Hotel and Ocean Beach", AL="Across Leonida";
+I(4,YH,'tip',"Room 701, Y Hotel","Your base from Ocean Beach. New outfits are in the suite wardrobe.");
+I(4,YH,'veh',"Company Cars: two free cars","Talk to the concierge and pick from the Comet S2, Kamacho, Baller ST-D, Carbonizzare and '88 Comet. The Y Hotel car service gives a free taxi.",{f:'s'});
+I(4,YH,'cash',"Pay Abe's fee ($75,000)","After Party Hard, send it through the BuckMe app. The story waits until you pay.");
+I(4,YH,'job',"Couple time in public","From the end of Making Gainz until VCIA Takedown the two can't be seen together outside the hotel room. Do date-style activities first, like It's A Date! at the Courtyard Bar in Stockyard (after Heavy Lifting).",{m:"Before Making Gainz"});
+I(4,YH,'job',"Eddie Acosta's party","A text a few days after you meet him. Go alone. Don't pay his $50,000.",{sp:"He locks you on the roof and asks for $50,000 for a fake NFT. His door is bulletproof; ride the bike off the roof to the next building instead."});
+I(4,YH,'veh',"KD's SFB 1000","Dre'Quan's gift, a few days after Photo/Shoot: race bike in the alley behind the Pay 'n' Spray in La Perle. Keep it or sell it.");
+I(4,YH,'wpn',"Roxy's W-10","Gold SMG for finishing Photo/Shoot.");
+I(4,YH,'wpn',"Bae-Luxe's W-10","Gold SMG for finishing Photo/Shoot.");
+I(4,YH,'wpn',"DWNPLY's K17","Reported pickup during Headliners. Its exact spot isn't confirmed.",{m:"During Headliners",f:'d',n:"Guides place Headliners in Chapter 3 or 4."});
+I(4,YH,'veh',"Shitzu Squalo (Ultimate)","Pink and blue fishing boat docked in a Washington Beach canal. Shows under Personal on the map.");
+I(4,AL,'job',"Bad Driver!","Andrea asks you to find Felipe at a bar in Millport, Lummox County. Kill him for $20,000, or spare him and get Collect Felipe's Gift later, which ends with his car.",{m:"Before Power Play",f:'d',n:"Guides disagree on exactly when it appears: just before or just after Party Hard."});
+I(4,AL,'job',"This Is a Free Call From…","Shayna's pickup, Lucia only, time-limited. Take it the moment the call or hourglass appears.",{m:"As soon as it appears",f:'d',n:"Placement differs: after Child's Play, after Lawyer Up near Hamlet, or late Chapter 3 depending on the guide. One guide says it can vanish once Lawyer Up is done."});
+I(4,AL,'wpn',"Francisco's LMG-6","Lies on the ground during the last fight of VCIA Takedown. Pick it up as Jason before you get in the van.",{m:"During VCIA Takedown"});
+I(4,AL,'wpn',"Pete's KZ-59","On the table behind the red door in the back office of Hangar 3 at Sundown Private Airfield, during Pilot Pete's first job, The Last Mile: Passing the Torch. The safe in the same room opens with 3718. Jason only.",{m:"During Passing the Torch"});
+I(4,AL,'wpn',"Raul's 1922","Upstairs in Raul's planning room in Stockyard, after VCIA Takedown.");
+I(4,AL,'wpn',"Raul's CQB 556","Locker on Raul's yacht during Sunset. You keep it.");
+I(4,AL,'wpn',"Raul's Heist 556","In the armory on Raul's yacht.",{f:'s',n:"Whether it's missable isn't confirmed. Check the armory while you're aboard."});
+I(4,AL,'job',"Pilot Pete's flying jobs","Jason only, by plane, starting after Pete calls following Pool Day. The first job pays $12,000; the later timed jobs pay about $20,000. Counts toward Strangers & Freaks.");
+I(4,AL,'job',"That's Where The Money Is…","Optional mission at the end of the chapter that opens the eight large-bank vaults. Play Yasmani's tips first or his strand can skip the Gold Blammer and the bank tip. Tail the Security Van afterwards pays about $100k.");
+I(4,AL,'tip',"Sunset starts at the front desk","It starts when you talk to the Y Hotel front desk, but one guide counts the earlier call from Valentina as the start. Save before calling Valentina back.");
+
+/* ---- Chapter 5 ---- */
+const TR="Tequesta Retreat", EG="Endgame";
+I(5,TR,'tip',"Tequesta Retreat penthouse","Home for the rest of the game, from Bird in the Hand.");
+I(5,TR,'veh',"'95 Grotti Cheetah (Ultimate)","In the Pegassi Residences Garage, Tequesta Retreat.");
+I(5,EG,'cash',"Pay Abe's office $150,000","Before Protective Custody. The game asks if you're ready to wrap up; Postpone keeps free roam.",{m:"Before Protective Custody"});
+I(5,EG,'cash',"Money for the best ending","$2,000,000 in Family Savings, plus Hot Together and clean Criminal Profiles. Hold off on Proceed until you have it.",{m:"Before the final missions",f:'d',n:"One guide says choosing Proceed too early loses it. Others say the credits put you back before the finale so you can change conditions and replay.",sp:"Two endings come from the final choice, and both earn the story trophy."});
+I(5,EG,'tip',"Relationship level locks","The couple's relationship level is fixed once the finale starts, and Hot Together is one of the best-ending conditions. Do couple activities before then.");
+I(5,EG,'tip',"Keep two manual saves","One before Protective Custody and one before The End of the Road. There is no mission replay.");
+
+/* ---- Garages ---- */
+const GAR = 'Garages';
+I(1,GAR,'veh',"Scuttlebutt Drive Garage","Key Lento. Reported reward for Cal's last fishing challenge, a cobia over 21 lb 1 oz. Holds an Imponte Blazin' Phoenix.",{f:'s'});
+I(2,GAR,'veh',"Port Gellhorn Station Garage","Free with Daily Driver. 1 space. The Vice City Real Estate app opens from the same mission.");
+I(2,GAR,'veh',"Paradise Garage","Paradise RV Park near Watson Bay. Comes with the '67 Dominator Buggy after the Mud Club race. 1 space. Ultimate Edition.");
+I(2,GAR,'veh',"Mitchell Auto Center","Buy for $4,000 in the Vice City Real Estate app. Port Gellhorn, Kelly County. 1 space. Cheapest garage.");
+I(2,GAR,'veh',"Persistence Road Garage","Buy for $7,600. Western Belville, Leonard County. 1 space.");
+I(2,GAR,'veh',"7th Avenue Garage","Buy for $12,000. Salton, Vice City. 1 space.");
+I(2,GAR,'veh',"Store n' Bolt","Buy for $16,800. Northern Ambrosia, Kelly County. 1 space.");
+I(2,GAR,'veh',"Wyatt Motors","Buy for $21,600. Allied Crystal, Ambrosia. 1 space.");
+I(2,GAR,'veh',"Vela Rota Drive Garage","Buy for $24,000. Capri, Mariana County. 1 space.");
+I(2,GAR,'veh',"Bonita Court Garage","Buy for $34,000. Washington Island, Vice Beach. 1 space.");
+I(2,GAR,'veh',"Atlantic Court Garage","Buy for $40,000. Ocean Beach, Vice Beach. 1 space. Owning all eight bought garages earns Little Boxes.");
+I(3,GAR,'veh',"Del Rio Boulevard Garage","Southern La Perle, next to Auntie's Place by a tattoo parlour (a bow is painted by the door). Code 92665 from Vanessa's laptop message. Holds the pink Growler. 1 space.",{m:"Before The Cartel Heist"});
+I(3,GAR,'veh',"Southside Storage (1010 garage)","Southern Salton, north of Slator Towing. Code 1010 once you've photographed all five 1010 murals. Holds the 1010 Cheetah. 1 space.",{m:"Open the 1010 post before Sinfrontera National Bank"});
+I(3,GAR,'veh',"Domestic Timbers","Balsero. Randy's gift after Delivery Day, holding the Tempesta. 1 space.");
+I(3,GAR,'veh',"Shore Court Garage","Shore Drive, Ocean Beach. Pre-order bonus from Welcome to Vice City, holding the '55 Vapid Stanier. 1 space.");
+I(3,GAR,'veh',"GTA+ Crosstown Garage","Caledonia Boulevard, Crosstown. GTA+ members from Chapter 3, holding the Venturas BLVD Elegy. 1 space.");
+I(4,GAR,'veh',"Thompson Court Garage","Ocean Beach. Free with Company Cars. 2 spaces.");
+I(5,GAR,'veh',"NE 15th Street Garage","Stockyard. Free with Operation Savage Glory. 2 spaces.");
+I(5,GAR,'veh',"Pegassi Residences Garage","Tequesta Retreat. Free with Operation Savage Glory. 3 spaces, the biggest. Ultimate Edition owners find the '95 Grotti Cheetah here.");
+I(5,GAR,'veh',"McClane Garage","East Hamlet, beside Big Shots. After the story, open the shutter: Jason's '70 Ganado with all its Chapter 1 mods, plus Brian's 1922 on a desk past the blue doors.");
+
+/* ---- Why a gun or car is worth the trip (keyed by item title) ---- */
+const WHY = {
+"Assassin Nipper .38":"Silenced pistol, and you get it with no fight.",
+"Cruel Huntsman's SM-69":"A sniper rifle long before you reach an Expanded Ammu-Nation.",
+"Francisco's LMG-6":"A machine gun, normally sold only at Expanded Ammu-Nations. Jason only, and one of the three confirmed missable guns.",
+"Killtelligence SM-69":"Hunting sniper rifle. Jason only.",
+"Mister Mangrove Laird 350":"Tranquilizer rifle, the reward for Kirk's last job.",
+"Gil's Kalinga .50":"One of the three confirmed missable guns. The safe also pays $1,500.",
+"Donnie's H&L .38":"One of the three confirmed missable guns.",
+"Pete's KZ-59":"Jason only. It sits inside the mission and there is no replay.",
+"Crabshack VF5":"SMG behind two code locks at a remote outpost.",
+"Marabunta Grande Hobo":"Sawed-off held by a gang that has the manager hostage.",
+"Monty's pistol":"Some guides count it as a fourth missable gun.",
+"CPD Moreland 850":"Hidden mission with no map marker. You have to get arrested to start it.",
+"Morgan revolvers (Ultimate)":"Ultimate Edition bonus.",
+"Roxy's W-10 and Bae-Luxe's W-10":"Gold SMGs, one each for Photo/Shoot.",
+"Tyrone's W-10":"Gold SMG, the reward for Spin On This.",
+"Couch Potato Mustang .357":"Shoot the rope first, then sit on the couch.",
+"Mahi Nipper .38":"Sold in this one shop only.",
+"Iron & Oak WCR-1":"Sold in this one shop only.",
+"Backdoor Hobo":"Sold in this one shop only.",
+"Honky Tonk Mustang .357":"Sold in this one shop only.",
+"Moses's Sultan":"One of a kind. It only appears after all six of Moses's cars are in.",
+"Huntress (Kenton's boat)":"The boat for the treasure dives. You need five of the seven sets for 100%.",
+"Military vehicles":"The only place to scan military vehicles for the 200 base-vehicle count.",
+"Dinka Enduro (Ultimate)":"Ultimate Edition bonus, and you only have it in Chapter 1.",
+"Crest Kayak (Ultimate)":"Ultimate Edition bonus, and you only have it in Chapter 1.",
+"Ganado Retro Build (Ultimate)":"Ultimate Edition bonus.",
+"'67 Dominator Buggy (Ultimate)":"Ultimate Edition bonus. It also gets you the Paradise Garage in Watson Bay.",
+"Wyman's classics (Ultimate)":"Ultimate Edition classics, $1,500 each.",
+"Randy's wish list":"Randy pays well for these, then gifts you a Tempesta and a garage.",
+"KD's SFB 1000":"A gift bike from Dre'Quan a few days after Photo/Shoot.",
+"Shitzu Squalo (Ultimate)":"Ultimate Edition boat.",
+"'95 Grotti Cheetah (Ultimate)":"Ultimate Edition car with its own garage.",
+"Vanessa's Growler and free garage":"A free car plus a free garage.",
+"Company Cars: two free cars":"Free cars from the concierge.",
+"'82 Crawler":"Deliver it undamaged for a $500 bonus.",
+"Y Hotel driveway cars":"High-end cars you can only steal before Chapter 4. Several are on Randy's list.",
+"Sanchez and Manchez":"Rental bikes for Billy's first race."
+};
+/* ---- Unique guns: G(class, name, source, where, how, [dmg,acc,hnd,rng], opts) ---- */
+const GUNS = [];
+function G(cls, t, src, where, d, st, o){ o=o||{}; GUNS.push({kind:'gun', cls, t, src, where, d, st:st||null, ch:o.ch||0, m:o.m||'', who:o.who||'', price:o.price||'', why:o.why||'', f:o.f||'', n:o.n||''}); }
+G('Pistols',"Assassin Nipper .38",'free',"Permit Keys, Mariana County","Hidden floor hatch inside a derelict spy boat at the south tip of the eastern Permit Keys island, near Mile Zero Air Station. No fight; Focus shows the hatch.",[2.8,3.5,8.7,2.7],{ch:1,why:"Built-in silencer. The earliest stealth pistol you can get without crafting one."});
+G('Pistols',"Turnt Nipper .38",'free',"Bobcat Bight, Mariana County","Hanging from a crashed paratrike in the trees at the tip of Bobcat Bight. Shoot the lines to drop it.",[2.8,3.2,8.8,3],{ch:1,why:"Its own finish, free in Chapter 1."});
+G('Pistols',"Mahi Nipper .38",'shop',"Chuck's Tackle & Shot, Key Lento","Sold only here. Needs a bank account (Buck Me) first.",[2.8,3,9,3],{ch:1,price:"About $1,050–1,160"});
+G('Pistols',"Low Point Nipper .38",'free',"Little Cuba, Vice City","On a flat roof by the payday loan shop. Listed for Lucia in Chapter 3.",[2.8,3,9,3],{ch:3,f:'s'});
+G('Pistols',"Zodiac Nipper .38",'gang',"Ocean Beach Lab","Key valuable in the Ocean Beach Lab operation.",[2.8,3.5,8.8,3]);
+G('Pistols',"Gil's Kalinga .50",'story',"Safe Word (Chapter 3)","In the practice safe, with $1,500. Finish all three safe-cracking stages before leaving the mission.",[7,4.3,7.9,5],{ch:3,m:"During Safe Word",why:"Gold .50. Beebom rates it the best pistol in the game; it edges out the Black Eagle Kalinga."});
+G('Pistols',"Black Eagle Kalinga .50",'free',"Black Eagle warehouse, Balsero","Office safe in the Black Eagle warehouse. The combination is on the office computer.",[7,4.2,7.6,5],{why:"Hits as hard as any pistol. The free fallback if you missed Gil's."});
+G('Pistols',"Convict Kalinga .50",'free',"Near Leonida State Prison","In a collapsed tunnel near the prison.",[7,4.2,7.4,5],{f:'s'});
+G('Pistols',"Quarter Mile ES9",'gang',"Chatfield Storage, Waxman Island","Key valuable in the Chatfield Storage operation.",[4.2,5.6,8.3,4.2],{why:"Most accurate unique pistol."});
+G('Pistols',"Sand Storm ES9",'shop',"Big Shots, East Hamlet","Sold only here.",[4.2,5.2,8.4,4.4],{price:"$1,470"});
+G('Pistols',"The Guardian ES18",'gang',"Saber Shipping Yard, Little Cuba","Workbench in the back storeroom of the Guardia Brothers' shipping yard operation.",[4.2,4.6,7.7,4.8],{why:"Burst-fire pistol."});
+G('Pistols',"Duval Signature ES9",'ed',"Jason's weapon locker","Ultimate Edition. Claim it from any Ammu-Nation weapon locker.",[4.2,5.5,8.2,4.7],{why:"Ultimate Edition engraved pistol."});
+G('Pistols',"Caminos Signature K17",'ed',"Lucia's weapon locker","Ultimate Edition. Claim it from any Ammu-Nation weapon locker from Chapter 2.",[4,4.2,8.5,3.8],{ch:2,why:"Ultimate Edition engraved pistol."});
+G('Pistols',"Stoner K17 MCD",'free',"Big Day Motel","Bedside table in Room 115.",[4,3.2,7.3,4.2],{why:"Fully automatic pistol."});
+G('Pistols',"Dumpster K17 MCD",'free',"Random encounter","From the man-in-the-dumpster street encounter.",[4,3.7,7.1,4.5],{f:'s',why:"Fully automatic pistol."});
+G('Pistols',"Nite Raptor K17",'shop',"Black Eagle, Balsero","Sold only here.",[4,4.9,8,4.1],{price:"$2,050"});
+G('Pistols',"PTT Youngin$ K17",'gang',"Kamar Devon Community Center, Vice City","Key valuable in the operation.",[4,4.5,7.9,4.1]);
+G('Pistols',"San4San K17",'gang',"Sound4Sound Studio, Stockyard","Key valuable in the operation.",[4,4.6,7.8,3.8]);
+G('Pistols',"EJ's K17",'free',"Manifest Canyon","Beside EJ's body on the railroad tracks.",[4,4.5,8.5,3.8],{f:'s'});
+G('Pistols',"DWNPLY's K17",'story',"Headliners","Reported pickup during Headliners. The exact spot isn't confirmed.",[4,4.5,8.2,4.1],{ch:4,m:"During Headliners",f:'d',n:"Guides place Headliners in Chapter 3 or 4."});
+G('Pistols',"The Patriarch DRX",'dive',"Kalaga Reservoir","Inside a submerged car in the reservoir.",[4,4.9,7.2,4.2]);
+G('Pistols',"Rogue Alpha DRX",'shop',"Quickscope, Downtown Vice City","Sold only here.",[4,4.4,8,4.2],{price:"$4,410"});
+G('Pistols',"The Silver 1922",'shop',"Big Shots, East Hamlet","Sold only here. Needs a bank account.",[5.5,5.1,8.1,4.6],{price:"About $2,000–2,210"});
+G('Pistols',"Monty's 1922",'story',"The Missing Link (Chapter 3)","As Lucia, grab it from the photo room floor before you leave.",[5.5,4.8,8,4.6],{ch:3,who:'L',m:"During The Missing Link",f:'d',n:"Some guides call it Monty's 1992. One places it in the Breakwater Yard office in Watson Bay."});
+G('Pistols',"Raul's 1922",'story',"Raul's planning room, Stockyard","Upstairs in Raul's planning room after VCIA Takedown.",[5.5,5.3,7.6,4.9],{ch:4,why:"Most accurate of the 1922 heavy pistols."});
+G('Pistols',"Russo's 1922",'secret',"Sharktooth Island bunker","President's bunker desk safe, code 2975. See Secrets.",[5.5,4.8,8,4.6]);
+G('Pistols',"Brainwasher 1922",'secret',"IAA Black Site, Big Pine","Next to the TV when you wake from the Project Rumba brainwashing. See Secrets.",[5.5,4.8,8,4.6]);
+G('Pistols',"Brian's 1922",'secret',"McClane Garage, East Hamlet","After the story, past the blue doors behind Jason's old Ganado, on a cluttered desk.",[5.5,5.1,8.1,4.6],{ch:5});
+G('Pistols',"Deadringer 1922",'free',"Moreau River, Lummox County","On the floor of a trailer by the river.",[5.5,4.8,8,4.6],{why:"Two unique 1922s in one trailer (see Money Bag)."});
+G('Pistols',"Money Bag 1922",'free',"Moreau River, Lummox County","On the couch in the Deadringer's trailer.",[5.5,4.8,8,4.6]);
+G('Pistols',"Martha's 1922",'free',"Outlaw's Cabin, Moreau","By the fireplace; get in through the cellar hatch on the south-east side.",[5.5,4.8,8,4.6]);
+
+G('Revolvers',"Kingfishers Akulus",'gang',"Sunrise RV Park, Cottonmouth Lake","Gun case on the trailer bed in the Kingfishers' RV park operation.",[7,5.3,7.2,6.4],{ch:1,why:"Hardest-hitting, longest-range unique revolver, and you can get it in Chapter 1."});
+G('Revolvers',"Swamp Bait Akulus",'free',"Pelican Valley, Mariana County","Floor of the wrecked hunter's cabin. No fight.",null,{ch:1,why:"Heavy revolver for free in Chapter 1."});
+G('Revolvers',"Couch Potato Mustang .357",'free',"Tanglewood Lane, Port Gellhorn","By Dunk's trailer: shoot the rope holding the couch in the tree, then sit on it.",[5.7,4.5,8.4,5.1],{ch:2,why:"A free .357 magnum in Chapter 2."});
+G('Revolvers',"Honky Tonk Mustang .357",'shop',"Phil's Ammu-Nation, Southside","Sold only here.",[5.7,5,7.2,5.9],{price:"$3,780"});
+G('Revolvers',"Donnie's H&L .38",'story',"Don Gone (Chapter 1)","Trunk of Donnie's red car. Open it before the car is destroyed.",[2.5,5,9,4.1],{ch:1,m:"During Don Gone",why:"One of the confirmed missable guns."});
+G('Revolvers',"Lyle's H&L .38",'free',"Bonanza, Lummox County","Trunk of an abandoned car in an old barn at the end of a road.",[2.5,5,9,4.1]);
+G('Revolvers',"Cargo H&L .38",'free',"Port Vice City","Inside a yellow SCOOP container at the north end of the cargo yard. Climb the stacks.",[2.5,5,8.6,4.5]);
+G('Revolvers',"Ride Free H&L .38",'gang',"Final Chapter biker hideout, Belville","Key valuable in the biker hideout.",[2.5,5.3,8.2,4.9]);
+G('Revolvers',"Jack Sheepe H&L .38",'shop',"Biff's Gun Supply, Ambrosia","Sold only here.",[2.5,5.2,8,4.9],{price:"$2,260"});
+G('Revolvers',"Iron & Oak WCR-1",'shop',"Iron & Oak, Stockyard","Sold only here.",[2.2,4.1,8.8,4.7],{price:"$1,260"});
+G('Revolvers',"Morgan revolvers (Ultimate)",'ed',"Any Ammu-Nation weapon locker","His-and-hers Hawk & Little pair from Chapter 2.",null,{ch:2,why:"Ultimate Edition pair, billed as coming from the Vercetti Estate."});
+
+G('SMGs',"Guardia Brothers VF5",'gang',"Saber Shipping Facility, Balsero","Key valuable in the operation.",[4.2,6.7,4.5,4.2],{why:"Most accurate unique SMG. A stealth SMG with good attachments."});
+G('SMGs',"Chronic Vatra",'gang',"Industrial Weed Grow, North Mariana County","Key valuable in the weed grow.",[4.2,5.5,4.6,3.6],{why:"Mobalytics calls it one of the best unique SMGs; fully kitted."});
+G('SMGs',"Chromium W-10",'gang',"La Perle Trap House","Key valuable in the trap house.",[4.2,3.1,6.9,3.2],{why:"Silenced, chrome finish, and it counts as a sidearm."});
+G('SMGs',"Scrapper VF5C",'gang',"La Cascara Motel, Port Gellhorn","Gun case on the top floor of the Kolts' motel operation.",[4.2,4.5,7.2,3.7],{ch:2,why:"Compact stealth SMG."});
+G('SMGs',"Crabshack VF5",'free',"Pelican Valley outpost","Crab lab outpost: computer password CLEAVES, safe 0072, boathouse door 0212.",null,{ch:1,why:"Crab and biohazard paint. A loud but solid early SMG."});
+G('SMGs',"Kolt & Associates Vatra",'gang',"June Warehouse, Port Gellhorn","Key valuable on the workbench.",[4.2,4.8,5.3,3.6],{ch:2});
+G('SMGs',"Conspiracist Type 9",'free',"Balsero, south-west of Griffin Range","Bunker under a trailer with a satellite dish. A free rocket launcher and grenades sit beside it.",[4.2,5,5.8,3.9],{why:"Machine pistol, found next to a free rocket launcher."});
+G('SMGs',"Marabunta Grande Type 9",'gang',"Weed grow, Lake Tallaloko","Key valuable in the operation.",[4.2,4.5,6.7,3.5]);
+G('SMGs',"Neon Sunset Type 9",'shop',"Vice City Firearms, Salton","Sold only here.",[4.2,4.3,6.6,3.9],{price:"$2,310"});
+G('SMGs',"Dazzler DW-9",'shop',"Iron & Oak, Stockyard","Sold only here.",[4.2,6.3,4.6,4.2],{price:"$3,680"});
+G('SMGs',"Furry DW-9",'story',"Furverts' garage, Starfish Island","Mission reward you can take instead of $20,000 cash.",[4.2,4.2,7.1,4],{f:'s'});
+G('SMGs',"Eris Fresh DSG",'gang',"Illegal Goods Store, Southside","Key valuable in the operation.",[4.2,3.8,7.3,4]);
+G('SMGs',"Pocketblast DSG",'shop',"Griffin Shooting Range, Balsero","Sold only here.",[4.2,5.2,5.9,4.4],{why:"Suppressed one-off design."});
+G('SMGs',"Double Cross Vatra",'dive',"Seabed west of Bobcat Key","On the seabed; scuba needed.",[4.2,3.8,6.5,3.6]);
+G('SMGs',"Spangled Vatra",'shop',"Jackson Firearms, Balsero","Sold only here.",[4.2,4,6.3,4],{price:"$2,520"});
+G('SMGs',"Little Friend W-10",'free',"Sunlite Motel, Shore Drive","In the crime-scene room.",[4.2,3.4,6.6,3.2]);
+G('SMGs',"Moneymaker W-10",'shop',"Tequesta Guns & Ammo","Sold only here.",[4.2,3.2,6.5,3.9],{price:"About $1,560–1,730"});
+G('SMGs',"Tyrone's W-10",'story',"Tyrone, Vice City","Reward for Spin On This after 15 Kitty Litter labs.",[4.2,4.7,5.4,3.5],{ch:3,why:"Gold W-10."});
+G('SMGs',"Roxy's W-10",'story',"Photo/Shoot (Chapter 4)","Reward for finishing Photo/Shoot.",[4.2,3.2,7.5,3.5],{ch:4,why:"Gold W-10 with the best handling of any unique SMG."});
+G('SMGs',"Bae-Luxe's W-10",'story',"Photo/Shoot (Chapter 4)","Reward for finishing Photo/Shoot.",[4.2,3.2,7.5,3.5],{ch:4,why:"Gold W-10 with the best handling of any unique SMG."});
+G('SMGs',"Midlife Crisis VF5",'free',"Kelly County airstrip","Reported at a night-only drug plane event near Ambrosia.",[4.2,5.3,6,4.5],{f:'s'});
+
+G('Shotguns',"Hostile Super400",'gang',"Mill Station Radar Base, north of Watson Bay","Key valuable in the operation.",[7.4,4.3,5.3,3.3],{why:"Mobalytics calls it by far the best unique shotgun. Longest range of any of them."});
+G('Shotguns',"Gutterball Moreland 850",'gang',"Kingpin Bowling, Port Gellhorn","Green pool table in the games area. Blow the office safe with sticky bombs too for Let's Go Bowling.",[7.5,6.3,3.1,2.9],{ch:2,why:"Most accurate unique shotgun."});
+G('Shotguns',"Final Chapter KVGA-12",'story',"Ambrosia","In the Western Nightblade search area during Moses's car job.",[7.2,5.5,4.5,2.1],{ch:2,f:'s',why:"Full-auto shotgun, good for gang hideouts and bank jobs."});
+G('Shotguns',"Nitepower AZ1200",'shop',"Black Eagle, Balsero","Sold only here.",[7.4,5.1,5.8,2.1],{price:"$4,830",why:"Semi-automatic."});
+G('Shotguns',"Bruiser Super400",'shop',"Vice City Gun & Pawn, Rockridge","Sold only here.",[7.4,4.2,5.3,2.5],{price:"$5,930"});
+G('Shotguns',"CPD Moreland 850",'secret',"Capri","Secret mission By Invitation Only: get 1–2 stars from Capri police and surrender, break out of the cage, then take it from the open police car trunk before you leave.",[7.5,4.9,4.9,2.5],{ch:3,why:"Hidden mission with no marker. You have to get arrested."});
+G('Shotguns',"Watcher Pro Moreland 850",'shop',"Tactical Outlet Guns, Belville","Sold only here.",[7.5,4.4,5,2.5],{price:"$1,470"});
+G('Shotguns',"Darknite Drifter",'shop',"Gellhorn Outfitters, Port Gellhorn","Sold only here.",[8,4.7,4.7,2.5],{price:"About $2,180–2,420",why:"Top damage, and the most accurate of the 8.0-damage shotguns."});
+G('Shotguns',"Dirty Drifter",'free',"Bonanza coast road","Trunk of a blue car stuck in a mudslide.",[8,4.3,4.8,2.5]);
+G('Shotguns',"Woodhatch Longshot",'shop',"Woodhatch, Capri","Sold only here.",[8,4.4,5,2.5],{price:"$2,990"});
+G('Shotguns',"Marabunta Grande Hobo",'free',"Hamlet Storage","Open gun case; a gang is holding the manager inside.",[8,3.6,6.4,2],{ch:1});
+G('Shotguns',"Backdoor Hobo",'shop',"Zenon's Pawn Shop, La Perle","Sold only here.",[8,3.6,6.4,2],{price:"About $2,500–2,780"});
+G('Shotguns',"Final Chapter Shortstraw",'gang',"Hog Stars Garage, Ambrosia","Key valuable in the biker operation.",[8,3.6,6,2.4]);
+G('Shotguns',"Unpacked Comshot 12",'free',"Key Lento, north-west coast","Upstairs bathroom of a house on the coast.",[7.7,4.5,3.7,2.5],{ch:1});
+G('Shotguns',"Hellspawn Comshot 12",'free',"North Kelly County mountain camp","Challenge reward on a carved throne. Pick it up before you leave the camp.",[7.7,4.2,4,2.5]);
+G('Shotguns',"Smuggler Gorse 425",'free',"Island east of Mile Zero","Beside a stranded smuggler's boat.",[7.5,3.8,6.2,2],{ch:1});
+G('Shotguns',"Basher Gorse 425",'shop',"Pawn & Gun, Port Gellhorn","Sold only here.",[7.5,4.1,5.9,2]);
+G('Shotguns',"San4San Gorse 425",'gang',"Parlor Apartments, Rockridge","Key valuable in the operation.",[7.5,3.6,6.7,2]);
+G('Shotguns',"Throttler Verro",'gang',"Farm Fix Meth Lab, Belville","Key valuable in the operation.",[7.4,4.2,6.6,2]);
+
+G('Assault rifles',"Copperheads W-14",'free',"Millport","In a shipping container of sports gear.",[5.8,7.9,5.2,6.3],{why:"Suppressed. Top damage and the best accuracy of any unique assault rifle."});
+G('Assault rifles',"Cockroach Xtreme 556",'free',"Sunrise Motel, Tequesta","In the courtyard garage.",[5,6.1,6.1,5.5],{why:"Comes with a suppressor and a 40-round mag. Mobalytics' pick for best stealth assault rifle."});
+G('Assault rifles',"Cold War 556",'secret',"IAA Black Site, Big Pine","Reward from the President's bunker quest. See Secrets.",[5,7.5,4,7.3],{why:"Longest range of any unique assault rifle."});
+G('Assault rifles',"Shack Attack W-14",'shop',"Richardson Hunting Supplies, Mariana County","Sold only here.",[5.8,7.2,5.5,6.8],{why:"Top damage with the best all-round numbers of the rifles. Highest total in its class."});
+G('Assault rifles',"Guardia Brothers FRA",'gang',"Casa Guardia, Little Cuba","Key valuable in the operation.",[5.8,4.6,6,6.5],{why:"Battle rifle with top damage."});
+G('Assault rifles',"Kolt & Associates 556",'gang',"Stash House, Port Gellhorn","Key valuable in the Kolts' Stash House.",[5,7.5,5.2,6.1],{ch:2,why:"A very accurate full-auto carbine as early as Chapter 2."});
+G('Assault rifles',"Vice City Heathen",'shop',"Prestige Firearms, Ocean Beach","Sold only here.",[5,7.4,5.1,6.2],{price:"$5,150"});
+G('Assault rifles',"Kingpin Heathen",'gang',"Vespucci Mansion","Key valuable in the operation.",[5,6.9,5.1,6.6],{why:"Bullpup."});
+G('Assault rifles',"Star Spangled 556",'shop',"Phil's Ammu-Nation, Southside","Sold only here.",[5,6.6,5.3,6.2],{price:"$3,050"});
+G('Assault rifles',"Raul's Heist 556",'story',"Raul's yacht","In the yacht armory.",[5,6.5,6.5,5.6],{ch:4,f:'s',n:"Whether it's missable isn't confirmed."});
+G('Assault rifles',"GRX 556",'gang',"Leonida Carrier Warehouse, Balsero","Key valuable in the operation.",[5,6.3,5.9,5.8],{why:"M4-style carbine with a good attachment set."});
+G('Assault rifles',"La Polilla Negra VF-G1",'gang',"Watson Bay Safehouse","Key valuable in the operation.",[5,6.2,6.2,5.6],{why:"Stealth carbine, close to the Cockroach."});
+G('Assault rifles',"Clunker 556",'gang',"Brooks Boatworks, Port Gellhorn","Black gun case upstairs in the office.",[5,5.8,6.8,5.8]);
+G('Assault rifles',"Raul's CQB 556",'story',"Sunset (Chapter 4)","Locker on Raul's yacht during Sunset. You keep it.",[5,5.7,6.9,5.6],{ch:4});
+G('Assault rifles',"Pete's KZ-59",'story',"Sundown Private Airfield","Table behind the red door in the Hangar 3 back office during Pilot Pete's first job. Safe code 3718 in the same room.",null,{ch:4,who:'J',m:"During Passing the Torch",why:"Only inside that mission, and there's no replay."});
+G('Assault rifles',"Nightmare KZ-59",'shop',"Rodgers Ranch","Get gold on every Rodgers Ranch range, then buy it there.",[5.4,6.3,4.8,5.9],{price:"$2,630",why:"Earned with range golds."});
+G('Assault rifles',"San4San KZ-59",'gang',"JanJak's Garage, La Perle","Key valuable in the operation.",[5.4,5.3,5.5,6.5]);
+G('Assault rifles',"La Polilla Negra KZ-59",'gang',"Palmer Fishing Warehouse, Bobcat Key","Open case on the top floor.",[5.4,5.2,5.2,6.5]);
+G('Assault rifles',"Marabunta Grande KZ-59",'gang',"Hamlet","Key valuable at a Marabunta Grande operation.",[5.4,4.5,6,6.5],{f:'d',n:"Listed at the Nova Auto Junkyard or the M7 Compound depending on the guide."});
+G('Assault rifles',"Drug Mule KZ-59",'dive',"Off Riquezas Keys","In a wrecked speedboat on the seabed.",[5.4,4.5,5.9,6.5]);
+G('Assault rifles',"Little Cuba Hind",'shop',"Martez Empeños, Little Cuba","Sold only here.",[5.4,2.5,7.8,4.5],{price:"$3,570",why:"Compact rifle with the best handling."});
+
+G('Marksman and small game',"Black Eagle M306 TMR",'free',"Black Eagle warehouse, Balsero","Behind crates. Lucia only; staff call the police.",[6.2,9.5,4.1,7.5],{who:'L',why:"Suppressor, scope and 20-round mag fitted. The most accurate unique gun in the game."});
+G('Marksman and small game',"Mossy Mediator",'shop',"Barrage Gun Supply, Southwind","Sold only here.",[4.8,8.1,5.1,7],{price:"$1,890"});
+G('Marksman and small game',"Kingfishers W-22",'gang',"Fishing Shacks, Wetman Bay","Gun case on the counter of the main shack.",[1.5,8.4,5.4,6.7],{ch:1,why:"Comes with a scope and suppressor. Made for small game."});
+G('Marksman and small game',"Redneck W-22",'free',"Moreau, Lummox County","In an abandoned yellow railcar on the north bank of the Moreau.",[1.5,8.3,5.6,7]);
+
+G('Sniper rifles',"Internal Affairs FF-SR",'free',"Northside Ave helipad roof","North-west edge of the helipad roof. Opens with story progress.",[8,9.3,2,8.7],{why:"Mobalytics' best unique sniper: the most accurate, big damage, good ammo capacity."});
+G('Sniper rifles',"Island Poacher FF-50",'free',"Hyde Island","Take it from the poacher in a world event.",[8.5,8.2,2.4,7.5],{why:"Hardest-hitting unique sniper."});
+G('Sniper rifles',"Fincredible Laird 350",'shop',"Guns Aplenty!, Mariana County","Sold only here.",[6.5,9.2,3.1,9.4],{price:"$2,000",why:"Highest combined stats of any gun in Dexerto's ranking, and cheap."});
+G('Sniper rifles',"Firebreak SM-69",'shop',"Rusty Willis Jr. Hunting Supplies, Lummox County","Sold only here.",[6.8,9.2,1.7,9.8],{why:"Longest range of any gun."});
+G('Sniper rifles',"Killtelligence SM-69",'story',"Bret Vogel, Lummox County","Reward for Veteran Hunted, with $500.",[6.8,9.2,1.8,9.3],{ch:2,who:'J'});
+G('Sniper rifles',"Cruel Huntsman's SM-69",'free',"Pelican Valley, Mariana County","Boardwalk outside the wrecked hunter's cabin, beside sniper ammo.",null,{ch:1,why:"A sniper rifle in Chapter 1, long before Expanded Ammu-Nations."});
+G('Sniper rifles',"FIB SM-69",'free',"Vice Beach rooftop","On a rooftop between the hospitals. Opens with story progress.",[6.8,8.6,2.2,8.8]);
+G('Sniper rifles',"Mister Mangrove Laird 350",'story',"Kirk's helicopter","Kirk hands it over when you board for Help Kirk Find Mr. Mangrove.",[6.5,9.2,3.8,8.7],{why:"Tranquilizer rifle. Accurate, with good handling for a sniper.",f:'d',n:"Guides say late Chapter 1 as Jason, or Chapter 2 handed to Lucia."});
+G('Sniper rifles',"Twin's Laird 350",'free',"East of Kalaga Reservoir","Under a hunting platform.",[6.5,9.1,3.7,8]);
+G('Sniper rifles',"Kingfishers Laird 350",'gang',"Manatee Motel, south of Hamlet","Second room of the Kingfishers' motel.",[6.5,8.6,3.9,8.4],{ch:1,f:'s',n:"One guide warns the motel can get boarded up later. Grab it early."});
+G('Sniper rifles',"Hunter's Laird 350",'free',"Random encounter","Reward for driving a wounded hunter to hospital.",[6.5,8.8,4,8],{why:"Best handling of the unique snipers."});
+G('Sniper rifles',"Gun Nut SMS-01",'free',"Key Lento beach house","On the kitchen counter. The owner is armed.",[6.8,8.6,3.2,8.3]);
+G('Sniper rifles',"IAA SMS-01",'free',"Aichi Condos roof, Washington Beach","Opens with story progress.",[6.8,8.8,2.8,8]);
+
+G('Machine guns',"Mercenary LMG-6",'free',"Port Vice City","In a yellow SCOOP container at the north end of the port.",[6.8,3.6,2.3,6.5],{why:"A free machine gun, no Expanded Ammu-Nation needed."});
+G('Machine guns',"Francisco's LMG-6",'story',"VCIA Takedown (Chapter 4)","On the ground during the last fight. Pick it up as Jason before the getaway van.",[6.8,3.9,2,6.5],{ch:4,who:'J',m:"During VCIA Takedown",why:"One of the confirmed missable guns."});
+
+G('Melee',"Brontasaurus Bat",'free',"Dino Golf, Frogswater","In the batting cages of the abandoned mini golf.",null,{ch:2});
+G('Melee',"Bae-Luxe's Bat",'story',"Cooties (Chapter 3)","Reward for Cooties.",null,{ch:3});
+G('Melee',"Cursed Knife",'secret',"Little Hardin Island","Ghost ship event at the St. Lucia Lighthouse at night. See Secrets.",null);
+G('Melee',"Shark Knife",'dive',"North of Saint Attaway","Inside a sunken shark cage in an underwater ravine.",null);
+G('Melee',"Explorer's Knife",'dive',"Emerald River cave","In an underwater cave.",null);
+G('Melee',"Soldier's Combat Knife",'free',"Bobcat shore","In the hatch of a half-sunken tank.",null);
+G('Melee',"Tallaloko Knife",'free',"Evergreen cabin","Locked upstairs room.",null);
+
+G('Not located yet',"Candy Suxxx Bat",'unk',"Unknown","No confirmed location yet.",null);
+G('Not located yet',"Donnie's Knife",'unk',"Unknown","No confirmed location yet.",null);
+G('Not located yet',"Deever Tech GLR40",'unk',"Unknown","The unique version isn't located. A standard grenade launcher is reported free at the Sunrise Motel in Tequesta.",null);
+
+/* ---- Cars: C(group, name, where, how, [speed,accel,handling], opts) ---- */
+const CARS = [];
+function C(g, t, where, d, st, o){ o=o||{}; CARS.push({kind:'car', g, t, where, d, st:st||null, ch:o.ch||0, m:o.m||'', reg:o.reg||'', why:o.why||'', f:o.f||'', n:o.n||''}); }
+const FR='Fastest and rarest', FREE='Free and reward vehicles', MIL='Military, aircraft and boats';
+C(FR,"Andrew Node's Thrax","Starfish Island","Scan 10 No Flusher toilet tags around Vice Beach with WAiNK. The trail leads to a hideout; the lock code is on the back of the note by its door. Evidence there points to Andrew Node's mansion on Starfish Island (gated, so arrive by boat). White garage code 8554013.",[9.2,8.9,7.5],{reg:"$70,000 · no tracker",why:"Fastest car in the game: a supercharged Thrax with a fully upgraded engine.",n:"Randy only pays about $20,000 for it."});
+C(FR,"Black Widow Emerus","Port Vice City dockyard","Locked SCOOP shipping container. Needs the Cut-Off Tool (Chapter 3).",[8.9,8.6,8.4],{reg:"$29,900",why:"Joint second fastest, the toughest Emerus, and cheap to register.",f:'d',n:"One guide says you also need the Key Cloner; another says not."});
+C(FR,"Seaspray Emerus","North-west Capri","Locked house garage: Snap Gun for the door, Key Cloner for the car.",[8.9,8.6,8.4],{reg:"$59,900 · Advanced tracker",why:"Joint second fastest; race-spec."});
+C(FR,"Honeycomb Emerus","Crosstown, Vice City","Parked at Dolos Exotic Car Rental across from the hospital. Key Cloner. It may not be there on your first visit.",[8.9],{why:"Joint second fastest and the easiest Emerus to find."});
+C(FR,"Status RSX","Gellhorn International Raceway","On a recovery truck or transporter near the raceway. Key Cloner. Come back later if it's missing.",[8.7,8.7,7],{why:"Stock Car racer, much faster than the stock Itali RSX (7.5)."});
+C(FR,"Dante's Vitello","Starfish Island","Garage at Dante Fresh's mansion on the west side, the second house on the left going clockwise. Guarded; easiest from the water. Key Cloner.",[8.6,8.9,8.6],{reg:"$43,750",why:"AWD. Beebom calls it the best all-round standout."});
+C(FR,"Dolce Vita RSX","Rialto Islands","Garage of a luxury villa. Key Cloner.",[8.6],{reg:"$40,650 · standard tracker",why:"AWD Italian supercar."});
+C(FR,"Royal Ruby Emerus","Vespucci Island","Small garage by the entrance of the guarded Vespucci Mansion; expect gang members.",[8.6],{reg:"$29,900 · no tracker",f:'d',n:"Another guide puts it in a shipping container at the Vice City County Dockyard."});
+C(FR,"Purple Drank Emerus","Waxman Island","Chatfield Storage & Logistics compound; jump the gap in the fence. Check the containers if it has moved.",[8.5],{reg:"$29,900 · no tracker",why:"No tracker and pearlescent paint."});
+C(FR,"Dragon Gate Furia","Y Hotel, Ocean Beach","A guest's car at the Y Hotel valet. Key Cloner.",[8.5,8.6,7.3],{ch:4,why:"Ultra-Luxe hypercar; the stock Furia is only 7.8."});
+C(FR,"Splattered Vitello","Capri","Parked outside a paint-covered house. Key Cloner.",[8.4,8.6,8.2],{reg:"$43,750 · Advanced tracker",why:"Great acceleration and handling for street racing."});
+C(FR,"Tsunami Zorrusso","Peacock Estates","Garage at a luxury property. Key Cloner.",[8.3],{why:"Pre-modified Street Racer."});
+C(FR,"Gold Rope Infernus","Reservoir Street, Ambrosia","Under the porch roof of a small house. Alarm and Advanced tracker; Key Cloner. Lose any wanted level straight away.",[8.3,8,6.6],{reg:"$34,750",why:"Getting in unlocks the Blingin' livery. Rear-wheel drive and a handful."});
+C(FR,"Devil's Rope Gauntlet","Hog Stars Garage, Ambrosia","Biker-held Final Chapter hideout on Acacia Street.",[8.3,8.3,6.4],{reg:"$8,500 · no tracker",why:"Fastest muscle car. Finish Randy's list first; delivering it to him loses it."});
+C(FR,"Burnished Alvino","Starfish Island","Open garage on the south-east of the island, behind a brown gate under a stone archway. Two guards.",[7.6,8.3,7.9],{reg:"$9,150 · no tracker",why:"Fastest motorcycle (8.0 with engine upgrades)."});
+C(FR,"Emilio's Lectro","Rockridge, Vice City","Garage at Emilio's Auto Center. Wait for a clear street; passers-by report you.",[7.4,8.1,7.5],{reg:"$5,400 · no tracker",why:"Custom race bike, cheap to keep."});
+C(FR,"Searing Zombie Bobber","Farm Fix Meth Lab","Ground floor of the Final Chapter meth lab.",null,{why:"Fastest Final Chapter chopper."});
+C(FR,"DriveShaft Gauntlet","Grayson, Lummox County","At Sid Thompson's house.",null,{why:"A nod to Dom's Charger from Fast & Furious."});
+C(FR,"Truffade Thrax","Boone Speedway, Hamlet","On the transporters outside the speedway; reload if a different car spawns. Randy also gives you one for the Mansion Thrax job.",[8.7,8.6],{reg:"$100,000 · Advanced tracker",why:"The stock Thrax, no side quest needed."});
+C(FR,"Progen Emerus","Wealthy areas","Random spawns. Also a postgame spawn once every vehicle challenge is done.",[8.3]);
+C(FREE,"Jason's '70 Ganado","McClane Garage, East Hamlet","After the story, open the shutter at the McClane Garage by Big Shots.",null,{ch:5,why:"A copy of Jason's Chapter 1 car with every mod you gave it, plus a free garage."});
+C(FREE,"Brian O'Conner's Eclipse","Vespucci Island","Locked villa garage. Break in, hotwire it and register it.",null,{why:"Fast & Furious nod and a big step up from early cars.",n:"One guide says Moses registers it free if you get it before you meet him in Chapter 2."});
+C(FREE,"Malibu Zombie Bobber","Retro Vice City","Reward from the Tommy Vercetti portal (see Secrets). Keep a garage space free.",null,{why:"Tommy Vercetti's bike."});
+C(FREE,"Hauners Ridgway","IAA Black Site hangar","Reward from the President's bunker quest (see Secrets). It respawns in the hangar.",null,{why:"Mini tank you can always go back for. Can't be registered."});
+C(FREE,"AudaCity Sandking","Papa Audacity","Reward for Quit Your Job, Sell Your House.",null,{ch:3,why:"Sells for over $10,000."});
+C(FREE,"Raul's Tempesta","Randy","Gift after Delivery Day, with the Domestic Timbers garage.",[8.1],{ch:3});
+C(FREE,"Mamba GT (Ultimate)","Wyman's scrapyard, east of Capri","Scan four wrecked '64 Mamba GTs (Kelly County and near Bonanza), then pay Wyman $1,500.",[7.8],{ch:2});
+C(FREE,"Imponte Blazin' Phoenix","Scuttlebutt Drive Garage, Key Lento","Reported reward for Cal's last fishing challenge.",null,{f:'s'});
+C(FREE,"Dubster","Freddie","Reported reward for Retest Freddie's Defenses.",null,{f:'s'});
+C(FREE,"Venturas BLVD Elegy","GTA+ Crosstown Garage","GTA+ member reward from Chapter 3.",null,{ch:3,why:"GTA+ only."});
+C(FREE,"'55 Vapid Stanier","Shore Court Garage, Ocean Beach","Vintage Vice City Pack pre-order bonus.",null,{ch:3});
+C(MIL,"Hauners Rhino tank","Mile Zero Air Station","Rows of tanks on the south side of the base. Parachute in, or use the dirt-mound jump on the south-east fence. Expect a six-star response.",null,{why:"Challenging Tank trophy: get in and shoot. Can't be registered."});
+C(MIL,"P-996 Lazer","Mile Zero Air Station","Fighter jet on the flight line and in the hangars. Steal the Maverick at Sherwin Boatworks in Southwind and fly over the fence.",null,{why:"The fighter jet. Aircraft can't be registered or stored."});
+C(MIL,"Bottcher Buzzard","Mile Zero, Port Gellhorn helipad, Maroon Key","Attack helicopter on military and police pads.",null,{why:"Armed helicopter."});
+C(MIL,"Buckingham Maverick","Sherwin Boatworks pier, Southwind","Helipad at the end of the pier. Also the Hamlet heliport, Watson Bay and the Rockridge Hospital roof.",null,{why:"The easiest helicopter to steal."});
+C(MIL,"Atlantic Volatus","Vice City International Airport","Hangar in the restricted area; expect police.",null,{why:"Ultra-Luxe standout helicopter in ocean camo. It counts as soon as you board."});
+C(MIL,"Nagasaki Sea Sparrow","Watson Bay, Ambrosia pier, Hyde Island dock","Float helicopter on the water.",null,{why:"Lands on water."});
+C(MIL,"Mammoth Dodo","Southwind coast","Floatplane on the water near the Keys.",null,{why:"Floatplane."});
+C(MIL,"Buckingham Luxor","Vice City International Airport","Private jet on the tarmac and in hangars. You get a tracker and fighter jets chase you.",null);
+
+/* ---- Secrets: E(name, where, how, reward, opts) ---- */
+const EGGS = [];
+function E(t, where, d, reward, o){ o=o||{}; EGGS.push({kind:'egg', t, where, d, reward:reward||'', ch:o.ch||0, sp:o.sp||'', f:o.f||'', n:o.n||''}); }
+E("UFO abduction","Kelly County roads near the Starlet Motel","Alone at night, look for a roadside car with open doors and flashing lights (random spawn). Follow the clothes to the woman, talk to her and drive her car over. After you're taken, sleep to dream the base: the code is shown as lines, and the light puzzle is set all red, then press buttons 2 and 4. Carry the milk from the left room to the machine on the right. Then do it for real at the fenced base in Pelican Valley, south of Hamlet: jump the wire with a truck, enter the code, repeat the puzzle and bring the alien up.","Permanent Health, Stamina and Focus boosts for both, plus The Truth Is Out There trophy.",{ch:2,f:'d',n:"Start time (around 2 AM, after 2 PM, or any night) and keypad code (2431 or 2314) differ by guide."});
+E("Tommy Vercetti portal","Badger R&D Tower, Key Lento","Climb to the TV room at the top, pull the wall lever and press the server button (the TV says Malibu). Then hit 13 LPL substations in order: Key Lento (lever, button), Downtown (D), Balsero (D), Key Lento near Kenton (•), Penmarch Isle (A), Crosstown by Tyrone's (lever •), Port Gellhorn (lever A), East Hamlet (A), Gloriana Key (A), West Hamlet (lever •), Port Gellhorn north of the track (lever W), South Hamlet (lever D), Grassrivers (lever W). Between 7 PM and 6 AM, pull the lever by the portal at the T.H. Power Station's southern reactor. In retro Vice City, dance and order a drink, then take the stairs behind the bar back. Don't die or fast travel; a mistake sends you back to the tower.","Malibu Zombie Bobber and Tommy's Hawaiian shirt for both. Keep a garage space free.",{f:'d',n:"Beebom counts 12 substations; Shacknews lists 13."});
+E("No Flusher tags","Vice Beach","Scan 10 No Flusher toilet tags with WAiNK. The trail leads to a hideout and on to Andrew Node's mansion on Starfish Island. Garage code 8554013. Full steps on the Cars tab.","The fastest car in the game.");
+E("The Final Flush","Corsair Key restroom","Scan a 'Stop! Don't Flush' QR flyer with WAiNK and text TRUTH. Meet Dr. Merle at Frank's Waffles in Tequesta at night, take his van to the sewage plant, solve the panel, flush him, then jump in.","Permanent max stamina increase. Counts toward Strangers & Freaks.");
+E("President's bunkers","Friends of Freedom memorial, Downtown Vice City","Ask Jose Bermudez 'What really happened?' then 'Russo?'. At his flat (NW 4th Ave, Little Cuba) check the blueprint, the recording and the Sharktooth Island photo. Sharktooth bunker: door 010317, restore power, desk safe 2975. Then a tree keypad near Big Pine: 085355. Restore power, crawl through to the control room and press the red button.","Russo's 1922, the Cold War 556 and the Hauners Ridgway mini tank.");
+E("Project Rumba","IAA Black Site, Big Pine","After the bunkers: reception keypad 090607. Save before you sit in the chair. Track the three candidates, log on as President Russo 0612, unlock the lab and take the Duke 1922. Shoot Russo in the head before he escapes or it resets.","Brainwasher 1922, a permanent max Focus boost and a tattoo.",{f:'s'});
+E("Marbelle Hotel","Southern Crosstown","Go in the back door and upstairs, through the door that opens by itself, up to the foggy roof. The old note there gives the ground-floor safe code 955214; opening it lifts the fog.","Cash, a luxury watch and a card. Some guides say it also gives The Truth Is Out There.",{f:'d'});
+E("Ghost ship","St. Lucia Lighthouse, Little Hardin Island","Go at night and look through binoculars at midnight, then finish the mission.","Cursed Knife.",{f:'s'});
+E("Giant crab","Pelican Valley crab lab","Unlock the computer (CLEAVES), read the files and log off: a giant crab you can't kill attacks. Safe 0072, boathouse 0212.","Crabshack VF5, about $1,000 from the safe and an $8,000–10,000 loot bag.",{ch:1});
+E("Bigfoot","Cottonmouth Lake marshes","Find him eating a deer, follow him to a tree effigy, investigate and black out. Kirk's Skunk Ape jobs are the full hunt.","Kirk's jobs pay up to $10,000 plus the Mister Mangrove Laird 350.",{ch:1,f:'d',n:"Some guides put him south of Watson Bay instead."});
+E("Jet ski dog","Open water off Gambit Bay","Swim far from shore until you're stranded and wait for barking. The dog leads you to a dog beach.","About $1,200 and some cosmetics.",{ch:1});
+E("Tony the parrot","Behind Three Sheets Liquor, Key Lento","Ask him about the Kingfishers' stash.","$1,000–2,000.",{ch:1,f:'s'});
+E("Saw hunt","Southern Hyde Island, near the Moreau River","Survive the Hunter and reach the boathouse.","$25,000.",{f:'s'});
+E("Vincent from Collateral","Vice Beach, as Jason","A random event on the roads around Vice Beach that ends at Harborside Park.","Cash and contraband from a stash house (two stars).",{f:'s'});
+E("Control shroom","Lake Tallaloko","Eat the mushroom from the box.","Max stamina increase and a tattoo design.",{f:'s'});
+E("Mario block","Ruins south of Moreau, north of Mount Kalaga","At the meditation spot with a purple tarp, jump into the invisible question block.","Mario cap for Jason, Luigi cap for Lucia.");
+E("Arthur Morgan's hat","Yard sale, south Port Gellhorn","On a guitar case on the couch at a blue house off Orchard Ave.","'Genuine Cowboy Hat' for $35, for both.",{ch:2});
+E("Tootsie the cow","West of Ambrosia, south of Frogswater","Chase the talking cow.","$500 from the farmer, if you want it.",{f:'s'});
+E("San Andreas house","South-west of Belville","Break into the garage for a wall of conspiracy notes.","Illuminaughty card and a Foiled magazine.",{f:'s'});
+E("Dexter's apartment","Trinity Apartments, Washington Island","The flat is locked; climb to the roof.","A kill-kit look, and a Slice of Life lookalike boat at the dock you can take.",{f:'s'});
+E("Mount Kalaga meteorite","Summit of Mount Kalaga","Pick it up by the stone ring.","A meteorite to sell.");
+E("Leonidan Monument","Manifest Canyon, north of Port Gellhorn","Inspect the symbols; a night storm brings lightning. A nod to the Mount Chiliad mystery.","A WAiNK sculpture scan.");
+E("A literal Easter egg","Radio tower north of Hamlet","Climb to the nest, take an egg and throw it hard off the edge.","A short splat cutscene.");
+E("Pennywise elevator","Haymarket Building, West Ocean Beach","Between 10 PM and 2 AM: an Out of Order sign, a red balloon and clown music at the left elevator.","A Carnival Ticket (a free-underwear coupon).",{f:'s'});
+E("Michael's boat","Moored by Jason's house, Key Lento","Board it; the GPS still shows Los Santos.","",{ch:1});
+E("Vercetti mansion","Starfish Island","Look only.","");
+E("SpongeBob's pineapple","Bus stop on Cicada Ave near Bluegrass","Walk inside; there's a bench.","");
+E("Tiny Arthur on a chihuahua","Wild West mini golf, Valentine Dr, Leonard County","On the boardwalk beside Hot Skidz.","");
+E("Red Dead book","Brian's Marina, Key Lento","Read the book.","",{ch:1});
+E("Carcer City signpost","Small offshore island with a grand piano","Deep in the trees.","");
+E("SOS island","Mangrove islet west of the Keys","Pick up the phone and watch the video.","");
+E("Satanic ritual","Abandoned warehouse by the railway, Capri","Put a body on the pentagram and burn it with Molotovs.","");
+E("Merman","White-sand beach near Gambit Bay","Interrupt his recording.","");
+E("Ninja turtles","Lake Tallaloko at dusk","Four turtles, a rat and pizza.","",{f:'s'});
+E("Cameos","Story missions","Watch for them in the story.","",{sp:"Niko Bellic in Taking Liberties (Chapter 5), Jimmy De Santa at the Jack of Hearts in Headliners, and a Sam Houser lookalike in Boobie Time."});
+
+const SRC = {free:'Free find', gang:'Gang op', story:'Story or side job', shop:'Shop only', dive:'Dive', secret:'Secret', ed:'Edition bonus', unk:'Not located'};
+const GUN_CLS = ['Pistols','Revolvers','SMGs','Shotguns','Assault rifles','Marksman and small game','Sniper rifles','Machine guns','Melee','Not located yet'];
+const CAR_GRP = [FR, FREE, MIL];
+const GUN_INTRO = "130 unique guns (127 without the Ultimate Edition). Each is a one-off version of a standard gun with its own name, finish and slightly different stats. You can't modify them, they don't count toward 100%, and Jason and Lucia share them. Lost one? Any Ammu-Nation weapon locker has it under the base gun's Variants. You carry one version of each base gun, so picking up a variant swaps out your modded copy.";
+const CAR_INTRO = "557 vehicles: 277 base models (scan 200 with WAiNK for 100%) and 281 one-off standouts in 25 sets, which don't count. A standout is logged the moment you drive it. Register cars to keep them: Moses takes cars with no tracker, Pay 'n' Spray handles standard and Advanced trackers. Aircraft and military vehicles can't be registered.";
+const EGG_INTRO = "Easter eggs and hidden quests, with where to go and what you get. Story spoilers are blurred.";
+
+/* link shared progress: a gun or car that also appears in a chapter uses the same tick */
+(function(){
+  const byT = {}; ITEMS.forEach(i=>{ byT[i.t]=i; });
+  GUNS.forEach(g=>{ const it=byT[g.t]; g.id = it ? it.id : 'g-'+slug(g.t); if(g.why) WHY[g.t]=g.why; });
+  CARS.forEach(c=>{ const it=byT[c.t]; c.id = it ? it.id : 'c-'+slug(c.t); if(c.why && !WHY[c.t]) WHY[c.t]=c.why; });
+  EGGS.forEach(e=>{ e.id='e-'+slug(e.t); });
+})();
+const BEST = {};
+GUNS.forEach(g=>{ if(!g.st) return; const b = BEST[g.cls] || (BEST[g.cls]={mx:[0,0,0,0], tot:0, n:0}); b.n++; g.st.forEach((v,k)=>{ if(v>b.mx[k]) b.mx[k]=v; }); g.tot = Math.round(g.st.reduce((a,v)=>a+v,0)*10)/10; if(g.tot>b.tot) b.tot=g.tot; });
+
+/* ---- 100% checklist: [group, title, need(0=check), firstOpens, note] ---- */
+const PCT = [
+["Story and tasks","Story completion",0,"","Appears after the credits. Finish every main mission."],
+["Story and tasks","Optional tasks completed",100,"Ch 1","Hundreds exist. Moses and Randy deliveries, Kitty Litter labs and meditations all count."],
+["Story and tasks","Gang operations cleared",39,"Ch 1","Loot every key valuable or it doesn't count. Yellow masked map icons."],
+["Story and tasks","Bank jobs fully completed",22,"Ch 3","14 small banks and 8 large. Opens after Credit Check."],
+["Story and tasks","Payday loan jobs",7,"Ch 3","Opens after Credit Check."],
+["Story and tasks","Smash 'N' Grabs (of 35)",34,"Ch 2","Pawn shops open after Coffee Break, jewelry stores after Yasmani's jobs. Loot the back-room safe too."],
+["Story and tasks","Stick ups (of 91)",50,"Ch 1","Convenience stores, fast food and liquor stores."],
+["Story and tasks","Narcotics fenced ($100,000)",0,"Ch 1","Mostly gang operations and cocaine flamingos."],
+["Story and tasks","Jewelry fenced ($100,000)",0,"Ch 3","From jewelry store Smash 'N' Grabs."],
+["Story and tasks","Marked bills fenced ($250,000)",0,"Ch 3","From banks and payday loans. Needs the Dye Pack Jammer."],
+["Story and tasks","Vaults hit",8,"Ch 4","The eight large banks. Opens with That's Where The Money Is…"],
+["Story and tasks","Vehicles fenced ($200,000)",0,"Ch 2","Sell cars to Moses, at Pay 'n' Spray or to Randy."],
+["Exploration and activities","Kenton sets completed (of 7)",5,"Ch 1","Shipwreck and dive-site treasure. Starts with Island Dreams."],
+["Exploration and activities","Collectible card sets (of 18)",15,"Ch 1","480 cards in 18 sets. Yellow boxes drop random loot, so don't plan around them."],
+["Exploration and activities","WAiNK locations scanned",100,"Ch 1","Landmarks, curiosities, sculptures, billboards and tags."],
+["Exploration and activities","Underwater discoveries",33,"Ch 1","29 of 33 are around the Keys."],
+["Exploration and activities","Magazines, books and comics (of 34)",30,"Ch 1","Duplicates don't count. Some are in homes you lose."],
+["Exploration and activities","Meditation spots (of 18)",15,"Ch 1","The trophy needs all 18."],
+["Exploration and activities","Cocaine flamingos (of 125)",100,"Ch 1","Pink ones with a black and white beak. Yellow and black beaks are decoration."],
+["Exploration and activities","Unique playlists",2,"Ch 3","Scan five posters in Vice City with WAiNK."],
+["Exploration and activities","Discovered styles (of 79)",70,"Ch 1","Style magazines (Jason 13, Lucia 15, 17 tattoos) and 34 luxury watches."],
+["Exploration and activities","Unique races won (of 40)",30,"Ch 2","The unofficial races, often off the beaten track."],
+["Exploration and activities","Race challenge gold medals (of 13)",10,"Ch 2",""],
+["Exploration and activities","Shooting range gold medals",42,"Ch 2","Griffin Shooting Range and Rodgers Ranch."],
+["Exploration and activities","Video games played",4,"Ch 1","Opens with Feng Shui (TV at home)."],
+["Exploration and activities","Pool opponents defeated (of 7)",5,"Ch 2","Usually in bars."],
+["Exploration and activities","Mini golf locations (of 3)",2,"Ch 2","Dino Golf, Frontier Adventure Golf, King Gator Adventure Golf."],
+["Exploration and activities","Basketball hoops (of 100)",90,"Ch 1","Score once at each. Each hoop has a ball nearby."],
+["Exploration and activities","Drone time trials (of 42)",42,"Ch 2","Three at each of 14 Top Fun locations."],
+["Exploration and activities","Stunts completed (of 397)",300,"Ch 1","Under the bridges are fastest: 202 of them."],
+["Exploration and activities","Challenges completed (of 80)",70,"Ch 1","Eight categories."],
+["Exploration and activities","Bret's target decks",15,"Ch 2","Jason only, from Veteran Hunted. The last three are legendary animals."],
+["Discovery","Base model vehicles (of 277)",200,"Ch 1","Scan with WAiNK: D-pad Up, aim, R1/RB. Boats and aircraft count; the 281 standouts don't."],
+["Discovery","Standard weapons (of 66)",50,"Ch 1","Variants don't count. Expanded Ammu-Nations sell snipers, launchers and machine guns."],
+["Discovery","Animals studied (of 255)",100,"Ch 1","Use the binoculars."]
+];
+const SNF = [
+["Kirk and the Skunk Ape","Ch 1-2","Three jobs in the Mariana swamps; two run at night."],
+["Kyle and McKittrick Farm","Ch 2-3","Flyer at the motel; last job mid-Chapter 3."],
+["Gellhorn's missing tourists","Ch 2","Posters in Port Gellhorn; second part after Coffee Break."],
+["Yago and the street races","Ch 3","Jason only. Race Against Yago is timed."],
+["Papa Audacity, the Unknown Stuntman","Ch 3","Six stunt jobs around Vice City."],
+["Pilot Pete's flying jobs","Ch 4","Jason only; starts with a phone call."],
+["Dr. Merle: The Final Flush","Any","Scan a No Flushers poster, answer TRUTH, meet him at Frank's Waffles in Tequesta. Permanently raises max stamina."],
+["Freddie: Retest Freddie's Defenses","Any","Compound north of Lake Leonida. Pays $10,000 per the Field Guide ($5,000 plus a Dubster per Beebom) and switches hurricanes on."],
+["Dodos Rising","Any","Purple Protest marker: Noah under a yellow canopy on the freeway south of the airport, or Rosebud at the Vice City Oceanarium. Four missions (Bring Out the Chimp, Sisters of the Sea, Twin Flames, Dodo, Rise!); $5,000 at the end."]
+];
+const COUNTIES = [
+["Mariana County","Ch 1","Key Lento and the swamps. 258 mapped: 95 cards, 26 WAiNK, 37 flamingos, 3 meditation spots, 29 underwater, 22 meteorites, 20 magazines, 18 hoops."],
+["Kelly County","Ch 2","Port Gellhorn and surroundings. 159 mapped: 80 cards, 19 WAiNK, 19 flamingos, 6 meditation, 14 hoops."],
+["Lummox County","Ch 2","Mount Kalaga, Moreau, Grayson, Bonanza. 99 mapped: 43 cards, 17 WAiNK, 17 flamingos, 7 meditation."],
+["Vice City","Ch 3","Downtown, Little Cuba, La Perle, Crosstown. 238 mapped: 114 cards, 11 WAiNK, 69 street art, 16 flamingos, 5 playlists."],
+["Vice Beach","Ch 3","Ocean Beach, Washington Beach, Dalton Island. 105 mapped: 44 cards, 9 WAiNK, 35 street art, 4 flamingos."],
+["Vice-Dale County","Ch 3","Southside, Hamlet, the airport. 117 mapped: 64 cards, 19 flamingos, 8 magazines."],
+["Leonard County","Ch 3","Belville, Waning Sands. 79 mapped: 40 cards, 13 flamingos, 2 meditation, 14 hoops."]
+];
+const DISAGREE = [
+"Mission count: 93 here (the in-game recap). Other guides say 91 or 94, and some list Honest Abe, Unfinished Business and Pay Abe's Fee as separate final steps.",
+"Balcony meditation: some guides say it isn't needed for Positive Mental Attitude, others still warn it may be. It's easy to do, so do it.",
+"Race Against Yago: guides disagree on a possible Strangers & Freaks trophy hit. Race it the day it appears.",
+"Starlet Motel cards: three guides say Victor Maravilla and Bryson Powers are lost; one reports finding both elsewhere later.",
+"Shayna's call: placed after Child's Play, after Lawyer Up, or late Chapter 3 depending on the guide.",
+"Bad Driver!: Andrea's tip lands just before or just after Party Hard. Do it early.",
+"Chapter 1 savings: how much of your cash survives isn't clearly documented. Up to $5,000 is the figure given.",
+"Best ending: whether you can still fix the $2,000,000 requirement after the credits is disputed.",
+"Chapter 3 cut-off: The Cartel Heist, or leaving for Ocean Beach in the next mission. One guide says choosing Hang Out keeps free roam.",
+"Garage prices: most guides give $160,000 for all eight. KeenGamer says that's after the 20% BuckMe Gold discount ($200,000 full price).",
+"Unique guns: 127 in the Standard Edition, 130 with the three Ultimate Edition guns. The stats come from one site (Space4Games) and may be slightly off in your game; best-in-class marks are worked out from those numbers.",
+"Mister Mangrove Laird 350: late Chapter 1 as Jason, or Chapter 2 handed to Lucia, depending on the guide.",
+"Monty's pistol: called Monty's 1922 or 1992. One guide places it in the Breakwater Yard office in Watson Bay.",
+"Strangers & Freaks: earlier lists had eight strands. PowerPyx now confirms nine, adding Dodos Rising.",
+"Freddie's reward: $10,000 (Field Guide) or $5,000 and a Dubster (Beebom).",
+"UFO: start time and keypad code (2431 or 2314) differ by guide.",
+"Vercetti portal: 13 substations per Shacknews, 12 per Beebom.",
+"Black Widow Emerus and Royal Ruby Emerus: guides disagree on the Key Cloner and the exact spot."
+];
+const SOURCES = [
+["VI Field Guide: walkthrough","https://vifieldguide.com/walkthrough/"],
+["VI Field Guide: missables","https://vifieldguide.com/guides/missables/"],
+["VI Field Guide: optional missions","https://vifieldguide.com/guides/optional-jobs/"],
+["VI Field Guide: side contacts","https://vifieldguide.com/guides/side-contacts/"],
+["VI Field Guide: unique weapons","https://vifieldguide.com/guides/unique-weapons/"],
+["VI Field Guide: vehicles","https://vifieldguide.com/vehicles/"],
+["VI Field Guide: 100% checklist","https://vifieldguide.com/guides/100-percent-checklist/"],
+["GTA6 Briefing: missables","https://gta6briefing.com/guides/gta-6-missables"],
+["PowerPyx walkthrough","https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"],
+["GTA Base: unique weapons map","https://www.gtabase.com/gta-6/map/?feature=unique-weapon"],
+["Screen Rant: chapter 1 secrets","https://screenrant.com/gta-6-secret-weapons-vehicles-chapter-1/"],
+["Screen Rant: chapter 3 missables","https://screenrant.com/gta-6-chapter-3-missable-items-quests-weapons/"],
+["Output Lag: all unique weapons","https://outputlag.com/guides/gta-6-unique-weapons-locations/"],
+["Space4Games: unique weapon stats","https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/"],
+["Mobalytics: best unique weapons","https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-best-unique-weapons-overview"],
+["Beebom: best weapons","https://beebom.com/gta-6-best-weapons/"],
+["KeenGamer: all 24 gun stores","https://www.keengamer.com/articles/guides/gta-6-all-24-gun-store-locations-and-where-to-buy-lmgs-snipers-and-launchers/"],
+["KeenGamer: all garages","https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/"],
+["GameLeap: safehouses and garages","https://www.gameleap.com/articles/gta-6-safehouses-properties"],
+["KeenGamer: Jason's Ganado","https://www.keengamer.com/articles/guides/how-to-get-jasons-car-back-in-gta-6-after-chapter-1-vapid-70-ganado/"],
+["KeenGamer: 15 best cars","https://www.keengamer.com/articles/guides/gta-6-15-best-supercars-and-where-to-find-them/"],
+["Beebom: best standout vehicles","https://beebom.com/best-gta-6-standout-vehicles/"],
+["AlcastHQ: standout vehicles","https://alcasthq.com/gta-6-standout-vehicles/"],
+["Gfinity: military, jets and helicopters","https://www.gfinityesports.com/article/gta-6-where-to-find-supercars-military-vehicles-jets-helicopters"],
+["PC Gamer: Andrew Node's Thrax","https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/"],
+["Beebom: Easter eggs","https://beebom.com/gta-6-easter-eggs/"],
+["VGC: UFO questline","https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/"],
+["VGC: President's bunker","https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"],
+["Shacknews: Tommy Vercetti portal","https://www.shacknews.com/article/151526/tommy-vercetti-shirt-bike-reactor-2-easter-egg-gta6"],
+["PowerPyx: trophy roadmap","https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"],
+["KeenGamer: Dodos Rising","https://www.keengamer.com/articles/guides/gta-6-dodos-rising-questline-walkthrough/"]
+];
+
+/* ============ STATE ============ */
+const LS = 'leonida-ledger-v1';
+let S = {t:0, done:{}, count:{}, set:{detail:0, spoil:0, hide:0, tab:'1', view:'story', filter:'all'}};
+const V = {open:{}, q:''};
+try{ const j = localStorage.getItem(LS); if(j){ const p = JSON.parse(j); S = Object.assign(S,p); S.set = Object.assign({detail:0,spoil:0,hide:0,tab:'1',view:'story',filter:'all'}, p.set||{}); } }catch(e){}
+let dbDoc=null, dbReady=false, dirty=false, flushing=false, timer=null;
+function persist(){ S.t = Date.now(); try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} dirty = true; clearTimeout(timer); timer = setTimeout(flush, 900); }
+async function flush(){
+  if(!dbDoc || !dbReady || !dirty) return;
+  if(flushing){ timer = setTimeout(flush, 900); return; }
+  flushing = true; dirty = false;
+  try{ await dbDoc.set(JSON.parse(JSON.stringify(S))); }catch(e){ dirty = true; }
+  flushing = false;
+}
+async function initDb(){
+  try{
+    if(!(window.claude && window.claude.use)) return;
+    const [db,user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if(!db || !user) return;
+    const id = await user.id(); if(!id) return;
+    const ref = db.doc('data/users/'+id+'/ledger');
+    const snap = await Promise.race([ref.get(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);
+    dbDoc = ref;
+    if(snap.exists){
+      const r = snap.data();
+      if((r.t||0) > (S.t||0)){ S = {t:r.t, done:r.done||{}, count:r.count||{}, set:Object.assign({detail:0,spoil:0,hide:0,tab:'1',view:'story',filter:'all'}, r.set||{})}; try{localStorage.setItem(LS, JSON.stringify(S));}catch(e){} render(); }
+      else if((S.t||0) > (r.t||0)) dirty = true;
+    } else if(S.t) dirty = true;
+    dbReady = true; flush();
+  }catch(e){}
+}
+
+/* ============ HELPERS ============ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WHO = {J:'Jason', L:'Lucia', B:'Both'};
+const KIND = {wpn:'Weapon', veh:'Vehicle', col:'Collectible', gear:'Gear', job:'Job', cash:'Money', tip:'Tip'};
+const FILT = [['all','All'],['wpn','Weapons'],['veh','Vehicles'],['col','Collectibles'],['job','Jobs'],['cash','Money']];
+const grp = k => k==='gear' ? 'col' : k;
+const MISS = {}; for(const ch in MIS){ MISS[ch] = MIS[ch].map(m => ({id:'m'+m[0], ch:+ch, n:m[0], t:m[1], who:m[2], fl:m[3], d:m[4], kind:'mission'})); }
+const isDone = it => it.need ? (S.count[it.id]||0) >= it.need : !!S.done[it.id];
+const sp = s => s;
+function rich(s){ return esc(s); }
+function spoilHTML(text){ return '<span class="sp" role="button" tabindex="0" aria-label="Spoiler, tap to reveal" data-act="sp">'+esc(text)+'</span>'; }
+function chStats(ch){
+  let d=0,t=0,ml=0;
+  for(const m of MISS[ch]){ t++; if(S.done[m.id]) d++; }
+  for(const it of ITEMS) if(it.ch===ch && it.kind!=='tip'){ t++; if(isDone(it)) d++; else if(it.m) ml++; }
+  return {d,t,ml};
+}
+function pctStats(){ let d=0,t=0; PCT.forEach((p,i)=>{ t++; const id='p'+i; if(p[2]? (S.count[id]||0)>=p[2] : S.done[id]) d++; }); SNF.forEach((s,i)=>{ t++; if(S.done['s'+i]) d++; }); return {d,t}; }
+function allStats(){ let d=0,t=0; for(const ch of [1,2,3,4,5]){ const s=chStats(ch); d+=s.d; t+=s.t; } const p=pctStats(); return {d:d+p.d, t:t+p.t}; }
+
+/* ============ ROWS ============ */
+function tagsFor(it, isMis){
+  let h='';
+  if(isMis){
+    h += '<span class="tag">'+WHO[it.who]+'</span>';
+    if(it.fl.includes('p')) h += '<span class="tag p">Point of no return</span>';
+    if(it.fl.includes('m')) h += '<span class="tag m">Has a missable</span>';
+    if(it.fl.includes('c')) h += '<span class="tag c">Choice</span>';
+    if(it.fl.includes('s')) h += '<span class="tag">Side job</span>';
+  } else {
+    h += '<span class="tag">'+KIND[it.kind]+'</span>';
+    if(it.m) h += '<span class="tag m">Missable</span>';
+    if(it.f==='s') h += '<span class="tag src">1 source</span>';
+    if(it.f==='d') h += '<span class="tag src">Sources differ</span>';
+  }
+  return '<div class="tags">'+h+'</div>';
+}
+function detailHTML(it, isMis){
+  let h='';
+  if(it.d) h += '<div class="d">'+rich(it.d)+'</div>';
+  if(it.n) h += '<div class="nt">'+rich(it.n)+'</div>';
+  if(it.sp) h += '<div class="d">'+spoilHTML(it.sp)+'</div>';
+  return h;
+}
+function rowHTML(it, o){
+  o = o||{};
+  const isMis = it.kind==='mission';
+  const done = isMis ? !!S.done[it.id] : isDone(it);
+  if(S.set.hide && done) return '';
+  const open = S.set.detail || V.open[it.id];
+  const cls = 'row'+(done?' done':'')+(!isMis&&it.m?' m':'')+(isMis&&it.fl.includes('p')?' pnr':'')+(it.need?' counter':'');
+  const place = o.where ? '<div class="ch-tag">'+esc(o.where)+'</div>' : '';
+  const title = (isMis ? '<span class="num">'+it.n+'</span>' : '') + esc(it.t);
+  const last = (!isMis && it.m) ? '<div class="last">Last chance: '+esc(it.m)+'</div>' : '';
+  const why = (!isMis && WHY[it.t]) ? '<div class="why">'+esc(WHY[it.t])+'</div>' : '';
+  const hasMore = it.d || it.n || it.sp;
+  let ctrl;
+  if(it.kind==='tip') ctrl = '<span class="chk" aria-hidden="true"></span>';
+  else if(it.need){
+    const c = S.count[it.id]||0;
+    ctrl = '';
+  } else ctrl = '<button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(it.t)+'"><i></i></button>';
+  let body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'">'+place+'<div class="t">'+title+'</div>'+tagsFor(it,isMis)+why+last+(open? detailHTML(it,isMis) : (hasMore? '' : ''))+'</div>';
+  if(it.need){
+    const c = S.count[it.id]||0;
+    const pct = Math.min(100, Math.round(c/it.need*100));
+    return '<li class="'+cls+'" data-id="'+it.id+'"><div style="flex:1;min-width:0;padding:6px 0">'+body.replace('class="body"','class="body" style="padding:4px 0"')+'<div class="stepper"><button data-act="dec" aria-label="Decrease '+esc(it.t)+'">−</button><output aria-live="polite">'+c+' / '+it.need+'</output><button data-act="inc" aria-label="Increase '+esc(it.t)+'">+</button></div><div class="mini"><i style="width:'+pct+'%"></i></div></div></li>';
+  }
+  return '<li class="'+cls+'" data-id="'+it.id+'">'+ctrl+body+'</li>';
+}
+function pctRowHTML(p, i, o){
+  const id = 'p'+i; const need = p[2];
+  const c = need ? (S.count[id]||0) : 0;
+  const done = need ? c>=need : !!S.done[id];
+  if(S.set.hide && done) return '';
+  const open = S.set.detail || V.open[id];
+  const cls = 'row'+(done?' done':'')+(need?' counter':'');
+  const place = o && o.where ? '<div class="ch-tag">'+esc(o.where)+'</div>' : '';
+  const tags = '<div class="tags"><span class="tag">'+(p[3]?('Opens '+p[3]):'Anytime')+'</span></div>';
+  const note = (open && p[4]) ? '<div class="d">'+esc(p[4])+'</div>' : '';
+  const body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'" '+(need?'style="padding:4px 0"':'')+'>'+place+'<div class="t">'+esc(p[1])+'</div>'+tags+note+'</div>';
+  if(need){
+    const pct = Math.min(100, Math.round(c/need*100));
+    return '<li class="'+cls+'" data-id="'+id+'"><div style="flex:1;min-width:0;padding:6px 0">'+body+'<div class="stepper"><button data-act="dec" aria-label="Decrease">−</button><output aria-live="polite">'+c+' / '+need+'</output><button data-act="inc" aria-label="Increase">+</button></div><div class="mini"><i style="width:'+pct+'%"></i></div></div></li>';
+  }
+  return '<li class="'+cls+'" data-id="'+id+'"><button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(p[1])+'"><i></i></button>'+body+'</li>';
+}
+function snfRowHTML(s, i){
+  const id = 's'+i; const done = !!S.done[id];
+  if(S.set.hide && done) return '';
+  const open = S.set.detail || V.open[id];
+  return '<li class="row'+(done?' done':'')+'" data-id="'+id+'"><button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(s[0])+'"><i></i></button><div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'"><div class="t">'+esc(s[0])+'</div><div class="tags"><span class="tag">'+esc(s[1])+'</span></div>'+(open?'<div class="d">'+esc(s[2])+'</div>':'')+'</div></li>';
+}
+
+/* ============ VIEWS ============ */
+function bannerHTML(ch){
+  const c = CH[ch], s = chStats(ch), pct = s.t? Math.round(s.d/s.t*100):0;
+  return '<section class="banner"><div><h2>Chapter '+ch+': '+esc(c.name)+'</h2><div class="base">Base: '+esc(c.base)+'</div></div>'
+   + '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Chapter progress"><i style="width:'+pct+'%"></i></div>'
+   + '<div class="stats"><span>'+s.d+' of '+s.t+' done</span><span class="left">'+(s.ml? s.ml+' missable'+(s.ml>1?'s':'')+' left' : 'No missables left')+'</span></div>'
+   + '<div class="callout pnr"><b>Point of no return: '+esc(c.pnr[0])+'</b><span>'+esc(c.pnr[1])+'</span></div></section>';
+}
+function toolsHTML(){
+  const b = (k,l) => '<button class="tog" data-act="set" data-k="'+k+'" aria-pressed="'+(!!S.set[k])+'">'+l+'</button>';
+  return '<div class="tools">'+b('detail','Show details')+b('spoil','Show spoilers')+b('hide','Hide done')+'</div>';
+}
+function groupHTML(title, rows, extra){
+  const html = rows.join('');
+  if(!html) return '';
+  return '<section class="group"><h3><span>'+esc(title)+'</span>'+(extra?'<em>'+extra+'</em>':'')+'</h3><ul class="list">'+html+'</ul></section>';
+}
+function storyView(ch){
+  const rows = MISS[ch].map(m => rowHTML(m));
+  return bannerHTML(ch)+toolsHTML()+groupHTML('Mission order', rows, MISS[ch].filter(m=>S.done[m.id]).length+' / '+MISS[ch].length) || bannerHTML(ch)+toolsHTML();
+}
+function missView(ch){
+  const list = ITEMS.filter(i=>i.ch===ch && i.m);
+  const rows = list.map(i=>rowHTML(i)).join('');
+  const left = list.filter(i=>!isDone(i)).length;
+  return bannerHTML(ch)+toolsHTML()+'<section class="group"><h3><span>Missables, in the order they come up</span><em>'+(list.length-left)+' / '+list.length+'</em></h3>'+(rows? '<ul class="list">'+rows+'</ul>' : '<div class="empty">Nothing missable in this chapter.</div>')+'</section>';
+}
+function areasView(ch){
+  const f = S.set.filter;
+  const chips = '<div class="chips" role="group" aria-label="Filter">'+FILT.map(([k,l])=>'<button class="chip" data-act="filter" data-k="'+k+'" aria-pressed="'+(f===k)+'">'+l+'</button>').join('')+'</div>';
+  const areas = []; ITEMS.filter(i=>i.ch===ch).forEach(i=>{ if(!areas.includes(i.area)) areas.push(i.area); });
+  let out = '';
+  for(const a of areas){
+    const its = ITEMS.filter(i=>i.ch===ch && i.area===a && (f==='all' || (i.kind!=='tip' && grp(i.kind)===f)));
+    const real = its.filter(i=>i.kind!=='tip');
+    const extra = real.length ? real.filter(isDone).length+' / '+real.length : '';
+    out += groupHTML(a, its.map(i=>rowHTML(i)), extra);
+  }
+  return bannerHTML(ch)+toolsHTML()+chips+(out||'<div class="empty">Nothing here for that filter.</div>');
+}
+function statLine(st, names, best){
+  if(!st) return '';
+  return '<div class="st4">'+st.map((v,k)=>{ const top = best && Math.abs(v-best[k])<0.001; return '<span'+(top?' class="top"':'')+'>'+names[k]+' '+v.toFixed(1)+'</span>'; }).join('')+'</div>';
+}
+function xRowHTML(x, o){
+  o = o||{};
+  const done = isDone(x);
+  if(S.set.hide && done) return '';
+  const open = S.set.detail || V.open[x.id];
+  let tags = '';
+  if(x.kind==='gun'){
+    tags += '<span class="tag">'+SRC[x.src]+'</span>';
+    if(x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
+    const b = BEST[x.cls]; if(b && b.n>2 && x.tot && Math.abs(x.tot-b.tot)<0.001) tags += '<span class="tag c">Top stats in class</span>';
+  }
+  if(x.kind==='car' && x.reg) tags += '<span class="tag">'+esc(x.reg)+'</span>';
+  if(x.ch) tags += '<span class="tag">Ch '+x.ch+'</span>';
+  if(x.who) tags += '<span class="tag">'+WHO[x.who]+' only</span>';
+  if(x.m) tags += '<span class="tag m">Missable</span>';
+  if(x.f==='s') tags += '<span class="tag src">1 source</span>';
+  if(x.f==='d') tags += '<span class="tag src">Sources differ</span>';
+  const why = x.kind==='egg' ? (x.reward ? '<div class="why">Reward: '+esc(x.reward)+'</div>' : '') : (x.why ? '<div class="why">'+esc(x.why)+'</div>' : '');
+  const st = x.kind==='gun' ? statLine(x.st, ['DMG','ACC','HND','RNG'], BEST[x.cls] && BEST[x.cls].n>1 ? BEST[x.cls].mx : null) : x.kind==='car' ? statLine(x.st, ['SPD','ACC','HND'], null) : '';
+  const last = x.m ? '<div class="last">Last chance: '+esc(x.m)+'</div>' : '';
+  const det = open ? ((x.d?'<div class="d">'+esc(x.d)+'</div>':'')+(x.n?'<div class="nt">'+esc(x.n)+'</div>':'')+(x.sp?'<div class="d">'+spoilHTML(x.sp)+'</div>':'')) : (x.sp && !x.d ? '<div class="d">'+spoilHTML(x.sp)+'</div>' : '');
+  return '<li class="row'+(done?' done':'')+(x.m?' m':'')+'" data-id="'+x.id+'"><button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(x.t)+'"><i></i></button><div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'"><div class="ch-tag">'+esc(o.where || x.where)+'</div><div class="t">'+esc(x.t)+'</div><div class="tags">'+tags+'</div>'+why+st+last+det+'</div></li>';
+}
+function chipsHTML(opts, f){ return '<div class="chips" role="group" aria-label="Filter">'+opts.map(([k,l])=>'<button class="chip" data-act="gf" data-k="'+k+'" aria-pressed="'+(f===k)+'">'+l+'</button>').join('')+'</div>'; }
+function pickF(opts){ const f = S.set.gf || 'all'; return opts.some(o=>o[0]===f) ? f : 'all'; }
+function tabBanner(title, intro, list){
+  const done = list.filter(isDone).length, left = list.filter(x=>x.m && !isDone(x)).length, pct = list.length ? Math.round(done/list.length*100) : 0;
+  return '<section class="banner"><div><h2>'+title+'</h2><div class="base">'+esc(intro)+'</div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="stats"><span>'+done+' of '+list.length+' done</span><span class="left">'+(left? left+' missable'+(left>1?'s':'')+' left' : 'No missables left')+'</span></div></section>';
+}
+const EMPTY = '<div class="empty">Nothing here for that filter.</div>';
+function gunsView(){
+  const opts = [['all','All'],['miss','Missable'],['todo','Not done'],['free','Free finds'],['gang','Gang ops'],['shop','Shops']];
+  const f = pickF(opts);
+  const keep = g => f==='all' || (f==='miss' && g.m) || (f==='todo' && !isDone(g)) || (f==='free' && ['free','dive','secret','story','ed'].includes(g.src)) || (f==='shop' && g.src==='shop') || (f==='gang' && g.src==='gang');
+  let out = '';
+  for(const c of GUN_CLS){ const all = GUNS.filter(g=>g.cls===c); out += groupHTML(c, all.filter(keep).map(g=>xRowHTML(g)), all.filter(isDone).length+' / '+all.length); }
+  const shops = '<section class="group"><h3><span>Where to buy heavy guns</span></h3><ul class="ref">'
+    + [["Woodhatch","Capri, Mariana County"],["Big Shots","East Hamlet"],["Phil's Ammu-Nation","Southside, Vice City"],["Black Eagle","Balsero (Griffin range next door)"],["Iron & Oak","Stockyard"],["Prestige Firearms","North Ocean Beach"]].map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')
+    + '</ul><p class="legend">The six Expanded Ammu-Nations, the only shops with machine guns, sniper rifles and launchers. The Fortune & Son Laird 350 ($950) is also sold at Chuck\'s Tackle & Shot and the two hunting stores. Rows tagged Shop only above name the one store that sells each one-off gun.</p></section>';
+  return tabBanner('Guns', GUN_INTRO, GUNS)+'<p class="legend">Stats are out of 10: damage, accuracy, handling, range. An <b>underlined</b> number is the best of the unique guns in that class.</p>'+toolsHTML()+chipsHTML(opts,f)+(out||EMPTY)+(f==='all'||f==='shop'?shops:'');
+}
+function carsView(){
+  const opts = [['all','All'],['gar','Garages'],['todo','Not done'],['miss','Missable']];
+  const f = pickF(opts);
+  const gar = ITEMS.filter(i=>i.area==='Garages');
+  const story = ITEMS.filter(i=>i.kind==='veh' && i.area!=='Garages');
+  const keep = x => f==='all' || f==='gar' || (f==='todo' && !isDone(x)) || (f==='miss' && x.m);
+  let out = '<p class="legend">20 garages. The eight bought in the Vice City Real Estate app (after Daily Driver) cost $160,000 together and earn Little Boxes. KeenGamer says that price is after a 20% BuckMe Gold discount, unlocked at $100,000 in Family Savings, so it may pay to hit that first. Safehouses add no garage spaces.</p>';
+  out += groupHTML('Garages', gar.filter(keep).map(i=>rowHTML(i,{where:'Chapter '+i.ch})), gar.filter(isDone).length+' / '+gar.length);
+  if(f!=='gar'){
+    for(const g of CAR_GRP){ const all = CARS.filter(c=>c.g===g); out += groupHTML(g, all.filter(keep).map(c=>xRowHTML(c)), all.filter(isDone).length+' / '+all.length); }
+    out += groupHTML('Story and chapter vehicles', story.filter(keep).map(i=>rowHTML(i,{where:'Chapter '+i.ch+' · '+i.area})), story.filter(isDone).length+' / '+story.length);
+    out += '<section class="group"><h3><span>Tools you need</span></h3><ul class="ref">'
+      + [["Key Cloner","From Steal the Zorrusso for Randy (Ch 3)"],["Snap Gun","Yasmani, for your first jewelry piece (Ch 3)"],["Cut-Off Tool","Chapter 3; opens SCOOP containers"],["Advanced trackers","Registrable after Randy's Dale Mamba job"]].map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')
+      + '</ul></section>';
+  }
+  return tabBanner('Cars', CAR_INTRO, CARS.concat(gar, story))+'<p class="legend">Speed, acceleration and handling are the in-game ratings out of 10.</p>'+toolsHTML()+chipsHTML(opts,f)+out;
+}
+function eggsView(){
+  const opts = [['all','All'],['reward','With rewards'],['todo','Not done']];
+  const f = pickF(opts);
+  const keep = e => f==='all' || (f==='reward' && e.reward) || (f==='todo' && !isDone(e));
+  const r = EGGS.filter(e=>e.reward), l = EGGS.filter(e=>!e.reward);
+  return tabBanner('Secrets', EGG_INTRO, EGGS)+toolsHTML()+chipsHTML(opts,f)
+    + groupHTML('Secrets with rewards', r.filter(keep).map(e=>xRowHTML(e)), r.filter(isDone).length+' / '+r.length)
+    + groupHTML('Just for the look', l.filter(keep).map(e=>xRowHTML(e)), l.filter(isDone).length+' / '+l.length);
+}
+function pctView(){
+  const s = pctStats(), pct = Math.round(s.d/s.t*100);
+  let out = '<section class="banner"><div><h2>100% checklist</h2><div class="base">All 35 lines the game counts. It appears after the credits; everything can be done in free roam afterwards. Nothing on it is permanently missable.</div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="stats"><span>'+s.d+' of '+s.t+' tracked</span></div></section>'+toolsHTML();
+  const groups = ['Story and tasks','Exploration and activities','Discovery'];
+  for(const g of groups){
+    const rows = []; PCT.forEach((p,i)=>{ if(p[0]===g) rows.push(pctRowHTML(p,i)); });
+    out += groupHTML(g, rows);
+  }
+  out += groupHTML('Strangers and Freaks (trophy needs 8 of these 9)', SNF.map((s,i)=>snfRowHTML(s,i)));
+  out += '<p class="legend">PowerPyx confirms these nine count. Moses, Tyrone, Yasmani, Andy, Billy and Eddie don\'t (some have their own trophies).</p>';
+  out += '<section class="group"><h3><span>Collectibles by county</span></h3><ul class="ref">'+COUNTIES.map(c=>'<li><span><b>'+esc(c[0])+'</b><br><span style="color:var(--muted);font-size:13px">'+esc(c[2])+'</span></span><span>'+esc(c[1])+'</span></li>').join('')+'</ul></section>';
+  return out;
+}
+function notesView(){
+  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
+   + '<section class="note-sec"><h3>Where guides disagree</h3><ul>'+DISAGREE.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></section>'
+   + '<section class="note-sec"><h3>Sources</h3><ul>'+SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join('')+'</ul><p class="foot">Compiled from fan guides in December 2026, rewritten in short form. Game update 1.003 (Nov 30) did not change what is missable. Unofficial; not affiliated with Rockstar or Take-Two.</p></section>'
+   + '<section class="note-sec"><h3>Backup and move</h3><p class="sync">Make a code to carry your ticks to another phone or browser. Restoring adds the code\'s ticks to what is already here.</p><textarea class="bk" id="bkbox" aria-label="Backup code" placeholder="Your code appears here. To restore, paste a code here."></textarea><div class="bkrow"><button class="bk-btn" data-act="bkmake">Make code</button><button class="bk-btn" data-act="bkrestore">Restore from code</button></div><p class="sync" id="bkmsg">'+esc(V.bkmsg||'')+'</p></section>'
+   + '<section class="note-sec"><h3>Progress</h3><p class="sync" id="sync"></p><button class="danger-btn" data-act="reset" id="resetBtn">Reset all progress</button></section>';
+}
+function searchView(q){
+  const ql = q.toLowerCase(); const out = [];
+  const hit = s => s.toLowerCase().includes(ql);
+  for(const ch of [1,2,3,4,5]) for(const m of MISS[ch]) if(hit(m.t+' '+m.d)) out.push(rowHTML(m,{where:'Chapter '+ch+' · Mission'}));
+  const seen = new Set();
+  for(const it of ITEMS) if(hit([it.t,it.d,it.n,it.area,it.m].join(' '))){ seen.add(it.id); out.push(rowHTML(it,{where:'Chapter '+it.ch+' · '+it.area})); }
+  for(const g of GUNS) if(!seen.has(g.id) && hit([g.t,g.cls,g.where,g.d,g.why,g.n].join(' '))){ seen.add(g.id); out.push(xRowHTML(g,{where:g.cls+' · '+g.where})); }
+  for(const c of CARS) if(!seen.has(c.id) && hit([c.t,c.g,c.where,c.d,c.why,c.n].join(' '))){ seen.add(c.id); out.push(xRowHTML(c,{where:'Car · '+c.where})); }
+  for(const e of EGGS) if(hit([e.t,e.where,e.d,e.reward,e.n].join(' '))) out.push(xRowHTML(e,{where:'Secret · '+e.where}));
+  PCT.forEach((p,i)=>{ if(hit(p[1]+' '+p[4])) out.push(pctRowHTML(p,i,{where:'100% checklist'})); });
+  const rows = out.filter(Boolean);
+  return '<section class="group"><h3><span>'+rows.length+' result'+(rows.length===1?'':'s')+' for “'+esc(q)+'”</span></h3>'+(rows.length? '<ul class="list">'+rows.join('')+'</ul>' : '<div class="empty">Nothing found. Try a place, a weapon or a mission name.</div>')+'</section>';
+}
+
+/* ============ RENDER ============ */
+function renderNav(){
+  const tabs = ['1','2','3','4','5','wpn','veh','egg','100','notes'];
+  document.getElementById('pills').innerHTML = tabs.map(t=>{
+    let a, b;
+    if(t==='wpn'){ a='Guns'; b=GUNS.filter(isDone).length+'/'+GUNS.length; }
+    else if(t==='veh'){ const l=CARS.concat(ITEMS.filter(i=>i.kind==='veh')); a='Cars'; b=l.filter(isDone).length+'/'+l.length; }
+    else if(t==='egg'){ a='Secrets'; b=EGGS.filter(isDone).length+'/'+EGGS.length; }
+    else if(t==='100'){ const s=pctStats(); a='100%'; b=s.d+'/'+s.t; }
+    else if(t==='notes'){ a='Notes'; b='info'; }
+    else { const s=chStats(+t); a='Ch '+t; b=s.d+'/'+s.t; }
+    return '<button class="pill" data-act="tab" data-k="'+t+'" aria-pressed="'+(S.set.tab===t)+'"><b>'+a+'</b><span>'+b+'</span></button>';
+  }).join('');
+  const isCh = /^[1-5]$/.test(S.set.tab) && !V.q;
+  const seg = document.getElementById('seg');
+  seg.hidden = !isCh;
+  seg.innerHTML = [['story','Story'],['miss','Missables'],['areas','Areas']].map(([k,l])=>'<button data-act="view" data-k="'+k+'" aria-pressed="'+(S.set.view===k)+'">'+l+'</button>').join('');
+  const a = allStats();
+  document.getElementById('overall').innerHTML = '<b>'+Math.round(a.d/a.t*100)+'%</b>'+a.d+' / '+a.t;
+}
+function render(){
+  const y = window.scrollY;
+  document.body.classList.toggle('show-sp', !!S.set.spoil);
+  renderNav();
+  const main = document.getElementById('main');
+  let h;
+  if(V.q.trim().length>=2) h = searchView(V.q.trim());
+  else if(S.set.tab==='wpn') h = gunsView();
+  else if(S.set.tab==='veh') h = carsView();
+  else if(S.set.tab==='egg') h = eggsView();
+  else if(S.set.tab==='100') h = pctView();
+  else if(S.set.tab==='notes') h = notesView();
+  else { const ch = +S.set.tab; h = S.set.view==='miss' ? missView(ch) : S.set.view==='areas' ? areasView(ch) : storyView(ch); }
+  main.innerHTML = h;
+  const sy = document.getElementById('sync');
+  if(sy) sy.textContent = dbReady ? 'Saved to your account and to this device.' : 'Saved on this device.';
+  window.scrollTo(0,y);
+  const pill = document.querySelector('.pill[aria-pressed="true"]'); if(pill && pill.scrollIntoView && !V._pillSeen){ pill.scrollIntoView({inline:'center',block:'nearest'}); V._pillSeen=true; }
+}
+
+/* ============ EVENTS ============ */
+const find = id => id[0]==='m' ? MISS[1].concat(MISS[2],MISS[3],MISS[4],MISS[5]).find(m=>m.id===id) : ITEMS.find(i=>i.id===id);
+let resetArmed = false;
+function bkMsg(t){ V.bkmsg = t; const m = document.getElementById('bkmsg'); if(m) m.textContent = t; }
+function bkMake(){ return 'LL1.' + btoa(unescape(encodeURIComponent(JSON.stringify({d:S.done, c:S.count})))); }
+function bkRead(s){
+  s = String(s||'').trim(); const i = s.indexOf('LL1.'); if(i<0) throw new Error('prefix');
+  const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(i+4).replace(/\s+/g,'')))));
+  if(!o || typeof o.d!=='object' || typeof o.c!=='object') throw new Error('shape');
+  return o;
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const act = el.dataset.act;
+  const row = el.closest('[data-id]'); const id = row && row.dataset.id;
+  if(act==='sp'){ el.classList.toggle('on'); e.stopPropagation(); return; }
+  if(act==='tab'){ S.set.tab = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
+  if(act==='view'){ S.set.view = el.dataset.k; persist(); render(); return; }
+  if(act==='gf'){ S.set.gf = el.dataset.k; persist(); render(); return; }
+  if(act==='filter'){ S.set.filter = el.dataset.k; persist(); render(); return; }
+  if(act==='set'){ const k = el.dataset.k; S.set[k] = S.set[k]?0:1; persist(); render(); return; }
+  if(act==='tick' && id){ if(S.done[id]) delete S.done[id]; else S.done[id]=1; persist(); render(); const b=document.querySelector('[data-id="'+id+'"] .chk'); if(b) b.focus({preventScroll:true}); return; }
+  if(act==='inc'||act==='dec'){
+    let need = 0;
+    if(id[0]==='p') need = PCT[+id.slice(1)][2]; else { const it = find(id); need = it? it.need:0; }
+    let c = (S.count[id]||0) + (act==='inc'?1:-1); c = Math.max(0, Math.min(need, c));
+    if(c) S.count[id]=c; else delete S.count[id];
+    persist(); render(); const b=document.querySelector('[data-id="'+id+'"] [data-act="'+act+'"]'); if(b) b.focus({preventScroll:true}); return;
+  }
+  if(act==='open' && id){ V.open[id] = !V.open[id]; render(); return; }
+  if(act==='bkmake'){
+    const code = bkMake(); const ta = document.getElementById('bkbox'); ta.value = code; ta.focus(); ta.select();
+    let p; try{ p = navigator.clipboard.writeText(code); }catch(err){ p = null; }
+    if(p && p.then) p.then(()=>bkMsg('Code copied. Paste it into a note or message to yourself.'), ()=>bkMsg('Copy the selected code above.')); else bkMsg('Copy the selected code above.');
+    return;
+  }
+  if(act==='bkrestore'){
+    try{
+      const o = bkRead(document.getElementById('bkbox').value); let n = 0;
+      for(const k in o.d){ if(k.length<=40 && o.d[k] && !S.done[k]){ S.done[k]=1; n++; } }
+      for(const k in o.c){ const v = Math.min(999, Math.floor(+o.c[k])); if(k.length<=40 && v>0 && v>(S.count[k]||0)){ S.count[k]=v; n++; } }
+      persist(); V.bkmsg = n ? 'Restored. Added or raised '+n+' items.' : 'Nothing new in that code. Your ticks already include it.'; render();
+    }catch(err){ bkMsg('That code did not work. Paste the whole code, starting with LL1.'); }
+    return;
+  }
+  if(act==='reset'){
+    const btn = document.getElementById('resetBtn');
+    if(!resetArmed){ resetArmed = true; btn.textContent = 'Tap again to erase all progress'; setTimeout(()=>{ resetArmed=false; const b=document.getElementById('resetBtn'); if(b) b.textContent='Reset all progress'; }, 5000); return; }
+    S.done = {}; S.count = {}; resetArmed = false; persist(); render(); return;
+  }
+});
+document.addEventListener('keydown', e => {
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="button"][data-act]')){ e.preventDefault(); e.target.click(); }
+});
+let qt; document.getElementById('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(()=>{ V.q = e.target.value; render(); }, 150); });
+
+render();
+initDb();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+</script>
+</body></html>
