@@ -586,6 +586,74 @@ C(MIL,"Nagasaki Sea Sparrow","Watson Bay, Ambrosia pier, Hyde Island dock","Floa
 C(MIL,"Mammoth Dodo","Southwind coast","Floatplane on the water near the Keys.",null,{why:"Floatplane."});
 C(MIL,"Buckingham Luxor","Vice City International Airport","Private jet on the tarmac and in hangars. You get a tracker and fighter jets chase you.",null);
 
+
+/* ---- Looks: hair, style magazines, famous looks, hidden clothing: L(group, name, where, how, opts) ---- */
+const LOOKS = [];
+const LG = {hair:'Locked and special hair', mj:'Style magazines: Jason', ml:'Style magazines: Lucia', fj:'Famous looks: Jason', fl:'Famous looks: Lucia', hid:'Hidden and missable clothing'};
+const LOOK_FILT = {hair:['hair'], mag:['mj','ml'], fam:['fj','fl'], hid:['hid']};
+function L(g, t, where, d, o){ o=o||{}; LOOKS.push({kind:'look', g, t, where, d, why:o.why||'', price:o.price||'', ch:o.ch||0, who:o.who||'', m:o.m||'', sp:o.sp||'', f:o.f||'', n:o.n||''}); }
+
+/* Locked and special hair */
+L('hair',"Sara's Unisex Salon","Hamlet, Vice-Dale County","Ultimate Edition only. The salon opens in Chapter 1 and holds Creative cuts such as the Blue Snakeskin Buzz Cut and Neon Pink Brain Buzz Cut. Without that edition the door stays shut.",{ch:1,why:"Home of the edition-locked cuts."});
+L('hair',"Sara's extra signature cuts","Sara's Unisex Salon, Hamlet","More Signature styles appear at Sara's in Chapter 2. Check the Special and Signature tabs; a style can sit on the other tab.",{ch:2,f:'s',why:"Ultimate Edition only."});
+L('hair',"Vice City Style hair and beards","Sara's Unisex Salon, Hamlet","Opens in Chapter 4, at Sara's only. Designer Stubble ($29) is one of the beard styles. Vice City Style tattoos open the same chapter in a special section of most tattoo parlors.",{ch:4,why:"Ultimate Edition only."});
+L('hair',"Vintage Vice City Pack: Layered Flow and Voluminous Curly Lob","Any salon, Special tab","Reach Chapter 3 and collect the '55 Vapid Stanier at the Ocean View Hotel in Vice Beach. Then open the Special tab at a salon. Jason gets Layered Flow, Lucia gets Voluminous Curly Lob (plus an 80s Soft Smoky Glam makeup look). Free. The pack's outfits claim at a clothing store with a yellow price tag.",{ch:3,price:"Free",why:"Pre-order bonus. Both editions, if bought before Nov 20, 2026.",n:"The Nov 20 cutoff comes from Rockstar Support as relayed by one guide."});
+L('hair',"Ultimate Edition badge styles","Any salon","Jason: Beachy Waves, Messy Mullet, Designer Stubble. Lucia: Short Slick Back, Undercut Curly Bob, Dutch Braid Cornrows, Sleek Braided Cornrows, plus the Leopard Print, Cream Paisley and Cherry Hearts makeup looks.",{f:'s',why:"Edition bonus. No other way to get them."});
+L('hair',"Lucia's Chapter 2 starting cut","Cellerica area, A Better You (Belville)","Players call it the Cellerica cut. Some say it came back at A Better You in Belville or in the Cellerica area; others say it is gone. Treat it as lost unless you find it.",{ch:2,f:'d',who:'L',n:"Five commenters on one guide say they recovered it, four comments and the original post say it isn't sold anywhere."});
+L('hair',"The Viking cut (shaved head, huge beard)","Barbers, Magazine Styles tab","Needs two magazines: a haircut one on a Key Lento rooftop (jump the fence, climb up, scan with WAiNK) and a beard one on a couch in a Balsero trailer. Then apply both from Magazine Styles at any salon. The guide never shows the in-game names or a price.",{f:'s',who:'J',n:"One guide (Vice & Cinema, Dec 8) only. It may just be the Red Braided Cornrows Top Knot magazine plus the Lumberjack beard magazine; nobody has confirmed that."});
+L('hair',"Beard growth and the mirror","Home bathroom mirror, Key Lento","Beards grow back over a few in-game days. The longest beard styles show Current hair is too short until they do. The mirror at home can trim a beard shorter for free, but it only trims down.",{who:'J',f:'d',n:"Player reports differ: some say beards grow back, others saw no growth by mid Chapter 3."});
+
+/* Style magazines. Scan with WAiNK (hold Up on the D-pad), then buy the style from Magazine Styles at any salon. Magazine styles can't be recolored. */
+L('mj',"Platinum Undercut Mullet","Port Gellhorn","Upper balcony of the tan square house on the corner of Ignatius Rd and Gellhorn Ave, under the lawn chair by the cooler.",{price:"$105",who:'J',f:'s'});
+L('mj',"Red Braided Cornrows Top Knot","Key Lento","Roof of the octagon-shaped hotel off Dolphin Dr, on the ground between a side table and a lawn chair.",{price:"$175",who:'J',f:'s',n:"KeenGamer calls the building circular. Same spot."});
+L('mj',"Green and Red Triangle Buzz Cut","Southside","Alley between Mrs B's and Phil's Ammu-Nation off El Joven Blvd, outside the maintenance room door.",{price:"$245",who:'J',f:'s',n:"One site names it Green and Red Shards Buzz Cut."});
+L('mj',"Blonde-Brown Side Part Curtains","Ocean Beach","West end of The Emerald's roof on Thompson Ave, under the lawn chair.",{price:"$65",who:'J',f:'s'});
+L('mj',"Light Blonde Wavy Spikes","Catalan Key","Lounge bed by the pool of the big waterfront mansion off Ocean Sound Rd.",{price:"$110",who:'J',f:'s'});
+L('mj',"Rainbow Leopard Buzz Cut","Bayside","Chess table under the green awnings in the park off Delphino Cir.",{price:"$215",who:'J',f:'s'});
+L('mj',"Rose Buzz Cut","Balsero","Living room table of the blue house on the corner of NW 25th Pl and NW 26th St.",{price:"$85",who:'J',f:'s'});
+L('mj',"Square Goatee","Key Lento","Trailer east of The Rusty Anchor, near Peach Palm Dr and Egret Ln. The magazine is on the bed past the left turn to the bedroom.",{price:"$45",who:'J',f:'s'});
+L('mj',"Cowboy Horseshoe Mustache","Watson Bay","Brown and green waterfront house on Kingston Rd, northeast of Jim's Mini Mart. Take the outside stairs; it's on a white armchair in the back bedroom.",{price:"$55",who:'J',f:'s'});
+L('mj',"Mutton Chops","Watson Bay","Plaza Island Motel north of Jim's Mini Mart. On a wooden table in the reception area, to the right as you walk in.",{price:"$60",who:'J',f:'s'});
+L('mj',"Hipster Mustache","Tequesta","Outdoor terrace of Eternity Apartments behind the police station. Take the elevator to Terrace; it's on a white outdoor sofa near the entrance.",{price:"$45",who:'J',f:'s'});
+L('mj',"Lumberjack","Balsero","White trailer on NW 22nd Pl. On the couch just inside, to the right.",{price:"$90",who:'J',f:'s'});
+L('mj',"Van Dyke","Vice Decor District, Vice City","Decor Plaza. On the ledge beside the fountains around the big sculpture, near the circular staircase.",{price:"$50",who:'J',f:'s'});
+L('ml',"High Bun and MyMy Clip","Capri","Magazine is in Capri. The exact spot isn't given in the guides I found.",{price:"$78",who:'L',f:'s'});
+L('ml',"Pixie Cut","Washington Beach","Magazine is in Washington Beach. Exact spot not given.",{price:"$62",who:'L',f:'s'});
+L('ml',"Rose High Twin Buns","La Perle","Magazine is in La Perle. Exact spot not given.",{price:"$143",who:'L',f:'s'});
+L('ml',"Lilac-Brown 90s Beachy Waves","Port Gellhorn","Next to the pool of the Starlet Motel.",{price:"$156",who:'L',f:'s'});
+L('ml',"Sunset Blush (makeup)","Key Lento","Magazine is in Key Lento. Exact spot not given.",{who:'L',f:'s'});
+L('ml',"Gothic Garnet (makeup)","Hamlet","Magazine is in Hamlet. Exact spot not given.",{who:'L',f:'s'});
+L('ml',"Tiger Eyes (makeup)","Stockyard","Magazine is in Stockyard. Exact spot not given.",{who:'L',f:'s'});
+L('ml',"Three more Lucia hair magazines","Not located yet","Black Ear Web Buzz Cut ($55), Floral Bun and Wavy Framing ($95) and Spiky Bun and Framing ($77) have no location in the guides I found. Track them under Progress, Collections, Discovered Styles.",{who:'L',f:'s'});
+L('ml',"Five more Lucia makeup magazines","Not located yet","KeenGamer counts 15 Lucia magazine styles (7 hair and 8 makeup). Only three makeup magazines have a place so far.",{who:'L',f:'s'});
+
+/* Famous looks */
+L('fj',"John Wick","Capri, Ocean Beach, Decor District, Waning Sands","All black. Slim-fit long sleeve shirt (Nola, or This / That), fitted suit jacket and pressed crease pants (easiest as the Ferruccio Tucci Finery suit, $2,899, black variants), black leather wingtip brogues (Callus). Hair: Wavy Center Part at Barnacle Beauties in Key Lento.",{who:'J',why:"Ferruccio Tucci and Nola carry the black suits.",n:"Barnacle Beauties is the only salon any guide lists for the hair."});
+L('fj',"Tony Montana","Ocean Beach","Cream and brown pinstripe blazer, burgundy satin long-sleeve shirt, pinstripe trousers (Nola), black snakeskin double monk strap shoes (Callus or Ferruccio Tucci), gold Sovereign pendant (Mid). One guide adds it up to about $1,715.",{who:'J',f:'d',why:"Sources differ on the jacket, the trousers and the shoe shop.",n:"RockstarINTEL and Leonida Hub disagree on where the trousers and shoes are sold. Check the rack before you buy."});
+L('fj',"Manny Ribera, cream suit","Ocean Beach","Oyster satin blazer and pressed crease pants (Ferruccio Tucci), blue and white striped Cuban shirt (Little Cuba Souvenirs), double monk strap shoes (Callus), gold Sovereign pendant (Mid).",{who:'J',f:'d',n:"The shoe shop differs by guide, Callus or Ferruccio Tucci."});
+L('fj',"Alejandro Sosa, all white","Ocean Beach","Ivory double pocket zip jacket and ivory loose linen pants (This / That), white silk Cuban shirt (Ferruccio Tucci), black snakeskin double monk strap shoes.",{who:'J',f:'s'});
+L('fj',"Scarface red Hawaiian shirt","Ocean Beach, then Waxman Island boatyard","Trigger the Scarface motel scene in Ocean Beach during the day. Afterward a red Albany Cereza Manana shows up at the Waxman Island boatyard with a red Hawaiian shirt in the trunk. Free.",{who:'J',price:"Free",sp:"The motel scene is an Easter egg. Details are hidden until you tap.",f:'d',n:"Two guides report it; a third site describes a different Scarface apartment egg."});
+L('fj',"Tommy Vercetti","Slinger, Alpha Sports, Key Lento","Teal Palms Hawaiian shirt, Slinger skinny jeans (Medium Faded Indigo), almond and white basketball low tops (Alpha Sports in Downtown, Ocean Beach or Waning Sands), dull silver classic curb chain (an early Chapter 1 unlock). Optional gold and green Crowex Octane watch from Dubious Provenance.",{who:'J',sp:"The shirt is the prize from the Retro Vice City Easter egg. See the Secrets tab.",why:"The shirt can't be bought."});
+L('fj',"Arthur Morgan","Port Gellhorn, Hamlet, Ocean Beach","Genuine Cowboy Hat ($35, Port Gellhorn yard sale on Orchard Ave, Chapter 2 or later), tan canvas chore jacket (Hamlet Thrift), baby blue pinstripe slim-fit shirt (This / That), brown leather Chelsea boots (Ferruccio Tucci). Add Light Growth facial hair.",{who:'J',ch:2});
+L('fj',"Billy Butcher","Oomph!, Eris, Bargain World, Dr Froogal","Textured spiky hair (Oomph! or Sara's), Medium Growth beard, black ripstop Eris Elite Windbreaker (Eris), black and gray floral Hawaiian shirt (Bargain World), black worn leather jeans (Dr Froogal), black leather logger boots (This / That).",{who:'J',f:'s'});
+L('fj',"Forrest Gump: army era","Barbers, This / That, Alpha Sports","Crew Cut ($38) or Buzz Cut ($35), a clean-shaven face, a short sleeve button shirt (This / That), plain pants and white sneakers (Alpha Sports). A guide-listed pair is the almond and white basketball low tops.",{who:'J',f:'b',why:"My build. No guide covers this look.",n:"I picked items from stores the guides name. Check the racks for the exact shirt and pants."});
+L('fj',"Forrest Gump: running look","Barbers, Bargain World","Shaggy Side Fringe cut ($44) and a Woolly Full Beard ($28) or Unkempt Full Beard ($37). Add a plain cap (Bargain World) and white sneakers.",{who:'J',f:'b',why:"My build. No guide covers this look.",n:"The salon prices are from KeenGamer. The cap and shoes are my picks, not guide-listed items."});
+L('fj',"Punisher, Tyler Durden, Leon Kennedy","Iron & Oak (Stockyard), thrift stores, Ferruccio Tucci","Punisher: Iron & Oak tactical boots with black outerwear and skull gear. Tyler Durden: vintage red jacket, patterned shirt and tinted shades from thrift stores. Leon S. Kennedy: tactical bottoms, boots, and a shearling or bomber jacket.",{who:'J',f:'s',n:"GTAFits lists the stores and item types only, not exact pieces."});
+L('fl',"Letty Ortiz (Fast and Furious)","Bargain World, Mid, Slinger","Don't Trip Leather Jacket (a story reward near the end of Chapter 1), black cropped bandeau (Bargain World or Mid), washed black denim jeans (Bargain World or Slinger), optional black leather boots.",{who:'L',ch:1});
+L('fl',"Vice City cover art","Downtown Vice City, Ocean Beach","Vice City Manatees #9 jersey (Eris, Downtown) and a white high-cut bikini bottom (De'Luge Swimwear, Ocean Beach). Optional sunglasses and white sneakers.",{who:'L'});
+L('fl',"Vintage Vice City dress","Clothing store with a yellow price tag","Red sequin mini dress from the Vintage Vice City Pack. Pair it with the Voluminous Curly Lob and glossy red star nail art.",{who:'L',ch:3,why:"Needs the pack. See Locked and special hair."});
+L('fl',"Gold sequin dress","Mattia's yacht, during Day Release","Free. During Day Release Lucia picks from three dresses in the bedroom wardrobe on the yacht. Brown and black are also offered; the choice doesn't change the story.",{who:'L',price:"Free",m:"Do it during Day Release",f:'s'});
+L('fj',"Jason's black tactical set","Phil's Ammu-Nation, Iron & Oak, Dr Froogal","Black army cap, black camo cargo pants and dark bandana (Phil's Ammu-Nation, Southside), gray camo tactical shirt, black tactical boots and black body armor (Iron & Oak, Stockyard), dark sunglasses (Dr Froogal).",{who:'J'});
+L('fj',"Big Shots Tactical Gear","Big Shots, Hamlet","The $96 set for Jason (cargo pants, tee, cap, boots), bought during Unwanted Attention in Chapter 1. Add brown body armor ($250) and a dark olive neck gaiter ($35). Lucia's set is $87 at the same shop.",{who:'J',ch:1,price:"$96"});
+
+/* Hidden and missable clothing (items already on the Chapter tabs aren't repeated: Donnie's aviators, Rusty Anchor tee and cap, the Cowboy Hat) */
+L('hid',"Key Lento yard sale","Key Lento","Gator Howling Moon T-shirt, retro low-top sneakers and round tinted glasses. The sale vanishes after Chapter 1.",{m:"End of Chapter 1",f:'s',ch:1});
+L('hid',"J and L baseball caps","Lawton Co. Paper Mill Ruins, Moreau","Southwest of McAllister Gold Mine. Use the bong on the blue-tarp table, wait for the effect to wear off, then climb to the see-through block in the upper ruins and shoot or jump into it. One cap each for Jason and Lucia.",{f:'s'});
+L('hid',"US flag aviators","Permit Keys","Small hut over the water on a sandbar near the Keys. They're on the table.",{f:'s'});
+L('hid',"Peewees promo gear","Belville","Open Snapmatic, find the Peewees post, then scan four billboards with WAiNK. The clues point to Belville. Talk to the manager at the Peewees restaurant for the Mr Enigma x Peewees tee and cap.",{f:'s'});
+L('hid',"Luchador mask","Backyard Wrestling, Hamlet","Knock on The Gentrifier's trailer, throw something at the door to bring him out, then beat him in the match. The mask is on a table in his trailer.",{f:'s'});
+L('hid',"Lucia's yacht sunglasses","Mattia's yacht, during Day Release","Talk to the couple near the stairs to the lower deck before you leave the yacht.",{who:'L',m:"Before leaving the yacht in Day Release",f:'s'});
+
 /* ---- Secrets: E(name, where, how, reward, opts) ---- */
 const EGGS = [];
 function E(t, where, d, reward, o){ o=o||{}; EGGS.push({kind:'egg', t, where, d, reward:reward||'', ch:o.ch||0, sp:o.sp||'', f:o.f||'', n:o.n||''}); }
@@ -638,6 +706,7 @@ const EGG_INTRO = "Easter eggs and hidden quests, with where to go and what you 
   GUNS.forEach(g=>{ const it=byT[g.t]; g.id = it ? it.id : 'g-'+slug(g.t); if(g.why) WHY[g.t]=g.why; });
   CARS.forEach(c=>{ const it=byT[c.t]; c.id = it ? it.id : 'c-'+slug(c.t); if(c.why && !WHY[c.t]) WHY[c.t]=c.why; });
   EGGS.forEach(e=>{ e.id='e-'+slug(e.t); });
+  LOOKS.forEach(l=>{ l.id='l-'+slug(l.g+'-'+l.t); });
 })();
 const BEST = {};
 GUNS.forEach(g=>{ if(!g.st) return; const b = BEST[g.cls] || (BEST[g.cls]={mx:[0,0,0,0], tot:0, n:0}); b.n++; g.st.forEach((v,k)=>{ if(v>b.mx[k]) b.mx[k]=v; }); g.tot = Math.round(g.st.reduce((a,v)=>a+v,0)*10)/10; if(g.tot>b.tot) b.tot=g.tot; });
@@ -701,6 +770,12 @@ const COUNTIES = [
 ["Leonard County","Ch 3","Belville, Waning Sands. 79 mapped: 40 cards, 13 flamingos, 2 meditation, 14 hoops."]
 ];
 const DISAGREE = [
+"Hair: the Green and Red Triangle Buzz Cut is also called Green and Red Shards. Magazine locations come from guides that mark them unverified, and prices come from one site.",
+"Lucia's Chapter 2 starting cut: five players say it is recoverable at A Better You or near Cellerica, others say it is gone for good.",
+"Salon styles open at different times by guide, from after Coffee Break in Chapter 2 to Chapter 3. Which salon sells which Signature style also varies by guide.",
+"Scarface looks: guides disagree on the Tony Montana jacket name, the trousers' shop and the shoe shop (Callus or Ferruccio Tucci).",
+"The Viking cut is from one guide and was never shown in a salon menu.",
+"Forrest Gump rows are my own builds from store stock the guides name. No guide covers that look.",
 "Mission count: 93 here (the in-game recap). Other guides say 91 or 94, and some list Honest Abe, Unfinished Business and Pay Abe's Fee as separate final steps.",
 "Balcony meditation: some guides say it isn't needed for Positive Mental Attitude, others still warn it may be. It's easy to do, so do it.",
 "Race Against Yago: guides disagree on a possible Strangers & Freaks trophy hit. Race it the day it appears.",
@@ -721,6 +796,22 @@ const DISAGREE = [
 "Black Widow Emerus and Royal Ruby Emerus: guides disagree on the Key Cloner and the exact spot."
 ];
 const SOURCES = [
+["KeenGamer: 18 salons and hairstyles","https://www.keengamer.com/articles/guides/gta-6-all-18-hair-salon-locations-and-hairstyles/"],
+["KeenGamer: facial hair and magazine locations","https://www.keengamer.com/articles/guides/gta-6-all-facial-hair-styles-and-magazine-locations/"],
+["Output Lag: hairstyles, barbers, tattoos","https://outputlag.com/guides/gta-6-hairstyles-barbers-tattoos/"],
+["GameBrief: barber unlocks and hair growth","https://www.gamebrief.net/gta-6/gta-6-barber-shop-hairstyles-unlock-does-hair-grow"],
+["GTA6Info: Jason hairstyles","https://gta6info.com/wiki/Jason_Hairstyles"],
+["Dalil Games: salons and magazines","https://dalilgames.com/en/guides/gta-6-hair-salons-barber-shops-magazine-hairstyles/"],
+["GameTA: hairstyles and facial hair","https://gameta.gg/gta6/guides/hairstyles/"],
+["Vice: how to get braids","https://www.vice.com/en/article/how-to-get-braids-in-gta-6-hair-salon-locations/"],
+["KeenGamer: best outfits for Lucia and Jason","https://www.keengamer.com/articles/guides/gta-6-best-outfits-for-lucia-and-jason-and-where-to-get-them/"],
+["KeenGamer: tactical and military outfits","https://www.keengamer.com/articles/guides/gta-6-all-tactical-and-military-outfit-locations/"],
+["Beebom: best Jason outfits","https://beebom.com/best-gta-6-jason-outfits/"],
+["GTANews: Scarface outfits","https://gtanews.fr/en/articles/gta-6-scarface-outfits-tony-montana-manny-sosa/"],
+["RockstarINTEL: Scarface outfits","https://rockstarintel.com/how-to-create-iconic-scarface-outfits-in-gta-vi/"],
+["GTAFits: cosplay outfits","https://gtafits.com/guides/gta-6-best-cosplay-outfits-punisher-john-wick"],
+["IGGM: hidden outfits","https://www.iggm.com/news/gta-6-how-to-unlock-hidden-outfits"],
+["GameLeap: clothes and outfits","https://www.gameleap.com/articles/gta-6-clothes-outfits"],
 ["VI Field Guide: walkthrough","https://vifieldguide.com/walkthrough/"],
 ["VI Field Guide: missables","https://vifieldguide.com/guides/missables/"],
 ["VI Field Guide: optional missions","https://vifieldguide.com/guides/optional-jobs/"],
@@ -936,11 +1027,13 @@ function xRowHTML(x, o){
     const b = BEST[x.cls]; if(b && b.n>2 && x.tot && Math.abs(x.tot-b.tot)<0.001) tags += '<span class="tag c">Top stats in class</span>';
   }
   if(x.kind==='car' && x.reg) tags += '<span class="tag">'+esc(x.reg)+'</span>';
+  if(x.kind==='look' && x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
   if(x.ch) tags += '<span class="tag">Ch '+x.ch+'</span>';
   if(x.who) tags += '<span class="tag">'+WHO[x.who]+' only</span>';
   if(x.m) tags += '<span class="tag m">Missable</span>';
   if(x.f==='s') tags += '<span class="tag src">1 source</span>';
   if(x.f==='d') tags += '<span class="tag src">Sources differ</span>';
+  if(x.f==='b') tags += '<span class="tag src">My build</span>';
   const why = x.kind==='egg' ? (x.reward ? '<div class="why">Reward: '+esc(x.reward)+'</div>' : '') : (x.why ? '<div class="why">'+esc(x.why)+'</div>' : '');
   const st = x.kind==='gun' ? statLine(x.st, ['DMG','ACC','HND','RNG'], BEST[x.cls] && BEST[x.cls].n>1 ? BEST[x.cls].mx : null) : x.kind==='car' ? statLine(x.st, ['SPD','ACC','HND'], null) : '';
   const last = x.m ? '<div class="last">Last chance: '+esc(x.m)+'</div>' : '';
@@ -991,6 +1084,24 @@ function eggsView(){
     + groupHTML('Secrets with rewards', r.filter(keep).map(e=>xRowHTML(e)), r.filter(isDone).length+' / '+r.length)
     + groupHTML('Just for the look', l.filter(keep).map(e=>xRowHTML(e)), l.filter(isDone).length+' / '+l.length);
 }
+
+const LOOK_INTRO = "Hair and beards you have to unlock, style magazines with where to scan them, movie and game looks with the stores for each piece, and clothing that is easy to miss. Tick a row when you own it.";
+function looksView(){
+  const opts = [['all','All'],['hair','Hair'],['mag','Magazines'],['fam','Famous looks'],['hid','Hidden clothing'],['todo','Not done']];
+  const f = pickF(opts);
+  const keep = x => f==='all' || (f==='todo' && !isDone(x)) || (LOOK_FILT[f] && LOOK_FILT[f].includes(x.g));
+  let out = '';
+  for(const g in LG){ const all = LOOKS.filter(x=>x.g===g); out += groupHTML(LG[g], all.filter(keep).map(x=>xRowHTML(x)), all.filter(isDone).length+' / '+all.length); }
+  const ref = (title, rows, note) => '<section class="group"><h3><span>'+title+'</span></h3><ul class="ref">'+rows.map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')+'</ul>'+(note?'<p class="legend">'+esc(note)+'</p>':'')+'</section>';
+  if(f==='all'||f==='hair'||f==='mag'){
+    out += ref('How hair works', [["Standard cuts","Same 9 at every salon. Buzz Cut $35, Caesar $34, Crew $38, Quiff $46, Messy Fringe $52, Wavy Slick Back $66, Shaggy Side Fringe $44, Side Part $55, Long Slick Back $63"],["Colors","About $30 to $45 for standard colors. Magazine styles can't be recolored"],["Not permanent","You pay again to go back to a style. Head hair doesn't grow back on its own"],["Tabs","Check Standard, Signature and Special. A style can be on the other tab"],["Magazines","Hold Up on the D-pad for WAiNK, scan, then buy it from Magazine Styles at any salon. Track them in Progress, Collections, Discovered Styles"],["Tattoo removal","About $250 each at a tattoo parlor counter. Starting tattoos can't be removed"]], "Prices are KeenGamer's. Style counts by guide: 13 Jason and 15 Lucia magazine styles.");
+    out += ref('Salons and barbers (18)', [["Barnacle Beauties","Key Lento. The first one. Early Lucia braids and Wavy Center Part"],["Lori Scott Hair and Beauty","Watson Bay"],["Hair By Clair","Capri. About 9 styles"],["Kurt's Barber Shop","Hamlet. About 5 styles"],["Sara's Unisex Salon","Hamlet. Ultimate Edition only"],["AU Courant","Peacock Bay. Reportedly sells the goatee (unconfirmed)"],["Salon Perez","Little Cuba. The biggest list, about 18 styles"],["Bellissima Hair Salon","Balsero"],["Salon Belle","Rockridge. Braids, cornrows"],["Fabiola's Unisex Salon","Rockridge. Braids, cornrows"],["Crosstown Cutz","Crosstown. About 13 styles, Lucia's Goddess Box Braids ($210)"],["Clip and Fade","Stockyard. About 14 styles"],["Onyx Salon","Vice Decor District"],["Oomph!","Washington Beach. Textured spiky hair"],["Gabriel Wexler","Ocean Beach"],["A Better You","Belville, Leonard County"],["Pearl House Hair Salon","Port Gellhorn. 1 listed style"],["Captain Starlings Barber Shop","Ambrosia. About 13 styles"]], "Style counts are where two guides agree. Shops with none listed haven't been confirmed.");
+  }
+  if(f==='all'||f==='fam'){
+    out += ref('Clothing stores named above', [["Ferruccio Tucci","Formal. Capri, Ocean Beach, Decor District, Waning Sands"],["Nola","Formal. Capri, Decor District, Ocean Beach, Peacock Bay"],["This / That","Casual. Decor District, Ocean Beach, Waning Sands"],["Mid","Casual. Ocean Beach, Waning Sands"],["Callus","Shoes. Capri, Decor District, Ocean Beach, Waning Sands"],["Slinger","Denim. Ocean Beach, Downtown, Peacock Bay, Tequesta, Southside, Decor District"],["Alpha Sports","Sportswear. Downtown, Ocean Beach, Waning Sands"],["Eris","Sportswear. Downtown Vice City"],["Hamlet Thrift","Thrift. Hamlet"],["Bargain World","Thrift. Port Gellhorn"],["Dr Froogal","Thrift. Stockyard"],["Big Shots","Tactical gear. Hamlet"],["Iron & Oak","Tactical gear. Stockyard"]], "The 15 favorite outfit slots and a five-outfit car trunk let you swap looks fast. Cops lose your clothes only after they lose sight of you; a hat, glasses or a haircut is needed to change what they track.");
+  }
+  return tabBanner('Looks', LOOK_INTRO, LOOKS)+toolsHTML()+chipsHTML(opts,f)+out;
+}
 function pctView(){
   const s = pctStats(), pct = Math.round(s.d/s.t*100);
   let out = '<section class="banner"><div><h2>100% checklist</h2><div class="base">All 35 lines the game counts. It appears after the credits; everything can be done in free roam afterwards. Nothing on it is permanently missable.</div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="stats"><span>'+s.d+' of '+s.t+' tracked</span></div></section>'+toolsHTML();
@@ -1020,6 +1131,7 @@ function searchView(q){
   for(const g of GUNS) if(!seen.has(g.id) && hit([g.t,g.cls,g.where,g.d,g.why,g.n].join(' '))){ seen.add(g.id); out.push(xRowHTML(g,{where:g.cls+' · '+g.where})); }
   for(const c of CARS) if(!seen.has(c.id) && hit([c.t,c.g,c.where,c.d,c.why,c.n].join(' '))){ seen.add(c.id); out.push(xRowHTML(c,{where:'Car · '+c.where})); }
   for(const e of EGGS) if(hit([e.t,e.where,e.d,e.reward,e.n].join(' '))) out.push(xRowHTML(e,{where:'Secret · '+e.where}));
+  for(const l of LOOKS) if(hit([l.t,l.where,l.d,l.why,l.n,l.price,LG[l.g]].join(' '))) out.push(xRowHTML(l,{where:'Looks · '+l.where}));
   PCT.forEach((p,i)=>{ if(hit(p[1]+' '+p[4])) out.push(pctRowHTML(p,i,{where:'100% checklist'})); });
   const rows = out.filter(Boolean);
   return '<section class="group"><h3><span>'+rows.length+' result'+(rows.length===1?'':'s')+' for “'+esc(q)+'”</span></h3>'+(rows.length? '<ul class="list">'+rows.join('')+'</ul>' : '<div class="empty">Nothing found. Try a place, a weapon or a mission name.</div>')+'</section>';
@@ -1027,11 +1139,12 @@ function searchView(q){
 
 /* ============ RENDER ============ */
 function renderNav(){
-  const tabs = ['1','2','3','4','5','wpn','veh','egg','100','notes'];
+  const tabs = ['1','2','3','4','5','wpn','veh','look','egg','100','notes'];
   document.getElementById('pills').innerHTML = tabs.map(t=>{
     let a, b;
     if(t==='wpn'){ a='Guns'; b=GUNS.filter(isDone).length+'/'+GUNS.length; }
     else if(t==='veh'){ const l=CARS.concat(ITEMS.filter(i=>i.kind==='veh')); a='Cars'; b=l.filter(isDone).length+'/'+l.length; }
+    else if(t==='look'){ a='Looks'; b=LOOKS.filter(isDone).length+'/'+LOOKS.length; }
     else if(t==='egg'){ a='Secrets'; b=EGGS.filter(isDone).length+'/'+EGGS.length; }
     else if(t==='100'){ const s=pctStats(); a='100%'; b=s.d+'/'+s.t; }
     else if(t==='notes'){ a='Notes'; b='info'; }
@@ -1054,6 +1167,7 @@ function render(){
   if(V.q.trim().length>=2) h = searchView(V.q.trim());
   else if(S.set.tab==='wpn') h = gunsView();
   else if(S.set.tab==='veh') h = carsView();
+  else if(S.set.tab==='look') h = looksView();
   else if(S.set.tab==='egg') h = eggsView();
   else if(S.set.tab==='100') h = pctView();
   else if(S.set.tab==='notes') h = notesView();
