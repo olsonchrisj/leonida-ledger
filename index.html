@@ -266,7 +266,13 @@ I(2,SM,'job',"Impounded Vehicle","After Coffee Break: drive through the fence of
 I(2,SM,'job',"Hit Avery Pawn","After Coffee Break. Rob the Port Gellhorn pawn shop; it opens the Smash 'N' Grabs.");
 I(2,SM,'job',"Hit Kingpin Bowling","After Coffee Break. Needs sticky bombs from Ammu-Nation for the office safe; take the Gutterball Moreland 850 from the pool table. Trophy: Let's Go Bowling.");
 I(2,SM,'tip',"Bank $15,000 before Checking Out","Best kept in the BuckMe app. Checking Out only appears once the other Chapter 2 story missions are done.");
-I(2,PG,'job',"Steal Vehicles for Moses","Six cars, one at a time, each only after the last is delivered. Yosemite 1500 $1,850 (on a tow truck, Bastion St). Futo $1,500 (Draper Island Docks lockup). Hellion $1,400 (Orchard Ave driveway). BF Bandito $3,350 (Buckskin Swamp; one seat only). Vamos $4,200 (shed NE of Grayson, keypad 2727). Nightblade $6,310 (Final Chapter club, Ambrosia). Drive the last stretch gently for the condition bonus.",{need:6});
+I(2,PG,'job',"Steal Vehicles for Moses","Six cars, one at a time, each only after the last is delivered. Each car has its own row below. Yosemite 1500 $1,850 (on a tow truck, Bastion St). Futo $1,500 (Draper Island Docks lockup). Hellion $1,400 (Orchard Ave driveway). BF Bandito $3,350 (Buckskin Swamp; one seat only). Vamos $4,200 (shed NE of Grayson, keypad 2727). Nightblade $6,310 (Final Chapter club, Ambrosia). Drive the last stretch gently for the condition bonus.",{need:6});
+I(2,PG,'job',"Moses car 1: Declasse Yosemite 1500","Bastion St, south-west Port Gellhorn. It's already hooked to a tow truck in a driveway on the east side of the search area. Knock out the driver and lower it off the hook. If the truck starts to leave, block it.");
+I(2,PG,'job',"Moses car 2: Karin '85 Futo","Draper Island Docks, south edge of the island. In the lockup garage at the west end of the building. Leave your car outside the gate, climb the fences and press the button by the shutter.");
+I(2,PG,'job',"Moses car 3: Annis '95 Hellion","Orchard Ave, south Port Gellhorn, in the driveway of the house in the middle of the search area. Calm the barking dog. The owner may come out with a shotgun.");
+I(2,PG,'job',"Moses car 4: BF '77 Bandito","Buckskin Swamp, south-east Kelly County. The silver buggy among the off-roaders. It has one seat, so send your partner off first. The owner's friends may chase you.",{n:"Player trick: park, do the swamp meditation spot nearby, and a second Bandito may spawn that Moses also buys."});
+I(2,PG,'job',"Moses car 5: Declasse '74 Vamos","Keypad shed east of a run-down trailer homestead, north-east of Grayson (Rockledge Rd). The code, 2727, is on signs inside the main trailer. Expect armed locals.",{n:"One guide says a collectible card is in the shed's toolbox."});
+I(2,PG,'job',"Moses car 6: Western Nightblade","Final Chapter gang base, Ambrosia. The orange bike is downstairs in the middle garage. Bring armor and a long gun; the Final Chapter KVGA-12 shotgun is there too. To slip out, climb the green container on the north side and hop the fence.",{n:"Guides list the pay as $6,310 or $6,330."});
 I(2,PG,'veh',"Moses's Sultan","One-of-a-kind street racer in the small garage by his shop once all six cars are in. Register it to keep it.");
 I(2,PG,'veh',"'82 Crawler","The white jeep Moses sends Lucia for in Daily Driver. Deliver it undamaged for a $500 bonus.");
 I(2,PG,'veh',"Sanchez and Manchez","Rented at the Thrillbilly Mud Club for Billy's first race. The Sanchez is the better pick.");
@@ -398,6 +404,12 @@ const WHY = {
 "Backdoor Hobo":"Sold in this one shop only.",
 "Honky Tonk Mustang .357":"Sold in this one shop only.",
 "Moses's Sultan":"One of a kind. It only appears after all six of Moses's cars are in.",
+"Moses car 1: Declasse Yosemite 1500":"Pays $1,850, plus a bonus for a clean car.",
+"Moses car 2: Karin '85 Futo":"Pays $1,500, plus a bonus for a clean car.",
+"Moses car 3: Annis '95 Hellion":"Pays $1,400, plus a bonus for a clean car.",
+"Moses car 4: BF '77 Bandito":"Pays $3,350, plus a bonus for a clean car.",
+"Moses car 5: Declasse '74 Vamos":"Pays $4,200, plus a bonus for a clean car.",
+"Moses car 6: Western Nightblade":"Pays about $6,310, the most of the six.",
 "Huntress (Kenton's boat)":"The boat for the treasure dives. You need five of the seven sets for 100%.",
 "Military vehicles":"The only place to scan military vehicles for the 200 base-vehicle count.",
 "Dinka Enduro (Ultimate)":"Ultimate Edition bonus, and you only have it in Chapter 1.",
@@ -722,7 +734,7 @@ O('c1',"Donnie's Lost Drugs","Off Corsair Key","After Swamped, dive the sunken b
 O('c2',"Pick Up A Gun","Gellhorn Outfitters, Port Gellhorn","After Girls' Trip, take a locker gun or buy one.",{link:"Pick Up A Gun"});
 O('c2',"Hit Avery Pawn and Hit Kingpin Bowling","Port Gellhorn","Two robberies after Coffee Break. The bowling one opens with sticky bombs on the office safe.",{r:"Gutterball Moreland 850, a luxury watch, Let's Go Bowling trophy",link:"Hit Kingpin Bowling"});
 O('c2',"Impounded Vehicle","Port Gellhorn police lot","Crash the fence, take Lucia's car, lose two stars.",{link:"Impounded Vehicle"});
-O('c2',"Moses: Steal Vehicles and Collect Moses' Gift","Moses's garage, Port Gellhorn","Six cars without trackers, one at a time, then his gift.",{r:"Cash per car and a final gift",link:"Steal Vehicles for Moses"});
+O('c2',"Moses: Steal Vehicles and Collect Moses' Gift","Moses's garage, Port Gellhorn","Six cars in a fixed order, one at a time: Yosemite 1500, Futo, Hellion, Bandito, Vamos, Nightblade. Each has its own row on the Chapter 2 tab with where and how. A couple of days after the last one, his gift is in the small garage beside his shop.",{r:"$18,610 in total plus clean-car bonuses, then Moses's Sultan",link:"Steal Vehicles for Moses"});
 O('c2',"Kyle and McKittrick Farm","Flyer outside the Starlet Motel","Check Out McKittrick Farm, Collect Chemicals for Kyle, then Buddy? in Chapter 3. Keep Kyle alive.",{r:"Up to about $6,400 and a stamina boost",sf:true,link:"Kyle and McKittrick Farm"});
 O('c2',"Billy: Thrillbillies","Thrillbilly Mud Club, Kelly County","After Coffee Break. Thrillbillies, Twist Wrist Smash Grab, Mall Rats, The Impaler, Hometown Heroes (runs into Chapter 3).",{r:"About $26,500, The Lone Rider trophy",link:"Billy and the Thrillbilly crew"});
 O('c2',"Bret Vogel: Veteran Hunted and the hunting decks","Lummox County","Jason only, after Coffee Break.",{who:'J',r:"Killtelligence SM-69, Fair Game trophy",link:"Veteran Hunted (Bret)"});
@@ -1035,6 +1047,8 @@ const DISAGREE = [
 "Black Widow Emerus and Royal Ruby Emerus: guides disagree on the Key Cloner and the exact spot."
 ];
 const SOURCES = [
+["Glory Days: Moses vehicle list","https://glorydays.gg/guides/moses-vehicle-list"],
+["The Leonida: Steal Vehicles for Moses","https://theleonida.com/guides/gta-6-steal-vehicles-for-moses-walkthrough"],
 ["Beat Cop: meditation spots","https://beatcopgame.com/all-gta-6-meditation-spots-locations/"],
 ["U7BUY: underwater discoveries","https://www.u7buy.com/blog/gta-6-underwater-discovery-locations/"],
 ["Screenhype: magazines, books and comics","https://www.screenhype.co.uk/?p=33204"],
