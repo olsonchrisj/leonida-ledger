@@ -715,7 +715,7 @@ L('hid',"Reel neck gaiter","Chuck's Tackle & Shot, Key Lento","About $35 in the 
 
 /* ---- Optional: every side job in one list. O(group, name, where, what, opts). link = title of a row elsewhere, so both share one tick ---- */
 const OPT = [];
-const OG = {c1:'Chapter 1', c2:'Chapter 2', c3:'Chapter 3', c4:'Chapter 4', any:'Hidden, any chapter', re:'Random events'};
+const OG = {c1:'Chapter 1', c2:'Chapter 2', c3:'Chapter 3', c4:'Chapter 4', any:'Hidden, any chapter', unl:'Unlockable mods and rewards', re:'Random events'};
 function O(g, t, where, d, o){ o=o||{}; OPT.push({kind:'opt', g, t, where, d, why:o.r?'Reward: '+o.r:'', ch:o.ch||0, who:o.who||'', m:o.m||'', sp:o.sp||'', f:o.f||'', n:o.n||'', link:o.link||'', sf:!!o.sf}); }
 
 O('c1',"Shirley: Get Shirley's Rum","Key Lento","Neighbor Shirley waves you down early in the chapter. Buy her rum at Three Sheets Liquor.",{who:'J',r:"Focus boost",m:"Before Tourist Trap",link:"Get Shirley's Rum"});
@@ -772,6 +772,12 @@ O('any',"Mushroom Trip","Lake Tallaloko, south-east shore","Eat from the box in 
 O('any',"President Russo's bunkers","Friends of Freedom memorial, Downtown","Leads on to Project Rumba at the IAA black site.",{r:"Weapons, a tank, and a focus boost from Project Rumba",link:"President's bunkers"});
 O('any',"PTT Youngin$ illegal goods store","Southside, Vice City","Ultimate Edition only. Raid the walled compound and get out with the contraband. It doesn't count for 100% or Pest Control.",{r:"Special items and contraband",f:'s'});
 
+O('unl',"Coal Roll (rolling coal)","Thrillbilly Mud Club, Kelly County","Get gold in all six Mud Club challenges; they open after Coffee Break. Gold times: Drag 8 s, Hill Climb 20 s, Oval 20 s, Swamp Run 32 s, Dirt Track 2:45, Air Time Stunt Run 1,600 points. Then take a diesel pickup (the Vapid Sandking XT works) to Wasteland Off-Road, north of Port Gellhorn, or One-Eyed Willie's: Bodywork, Exhaust, Emission Effects, Coal Roll. In the truck, floor it and tap the brake for the smoke.",{ch:2,r:"Coal Roll exhaust effect, about $310 to fit",n:"Every guide agrees on the unlock. Gold times are from one guide; the board at the club shows the real targets. Only some vehicles take it, mostly diesel pickups."});
+O('unl',"Front and back underglow","Hit 'n' Run VC races, Vice City","Finish top three in all nine Hit 'n' Run VC races (Chapter 3). Side underglow needs nothing. Fit it at Vice Auto Customs, Vice Vinyl or Euroform Automotive, under Cosmetics, Underglow. Eleven colors, and you can mix them.",{ch:3,r:"Front and back underglow ($250 each; sides $500 each)",f:'s'});
+O('unl',"Red LED headlights","Race challenges across Leonida","Win gold in every race challenge outside the Mud Club.",{r:"Red LED headlights",f:'s'});
+O('unl',"Gellhorn International Raceway plate","Gellhorn Raceway, Port Gellhorn","Finish top three in every supercar race at the track.",{r:"A raceway license plate",f:'s'});
+O('unl',"Pro Builds and top performance parts","Any mod shop","Paid through BuckMe, not with cash. Open a BuckMe account first.",{f:'s'});
+O('unl',"Cheat codes","Phone, after the story","Cheats open once the story is finished, and most also need a challenge. For example, 50 stunt jumps unlocks unlimited nitrous and fuel, and 10 race wins across Gellhorn Raceway, the Mud Club and Boone Speedway unlocks instant repair. Using any cheat turns off saving for that session, so save first.",{r:"61 cheats in total"});
 O('re',"Injured hunters","Dirt roads south of Hamlet","Drive the hurt hunter to the hospital's ambulance bay in their pickup.",{r:"Hunter's Laird 350 and about +3% focus",link:"Hunter's Laird 350"});
 O('re',"No Paws Clause (fox suit)","Crosstown, Vice City, 9 PM to 4 AM","Chapter 3 on. Give the man in the fox suit a ride and get him to the hideout before police shoot him.",{r:"Furry DW-9 or cash",m:"Fails if the police kill him",f:'d',n:"Cash figures differ: $12,500, $15,000 or $20,000."});
 O('re',"Drunk Jimmy's speargun","The Cheeky Mutineer, Goose Key, Key Lento","2 to 4 AM, after BuckMe. Refuse his price and it drops to $5.",{r:"Arras Bullhead speargun to keep (Kenton's from Island Dreams goes back)"});
@@ -1047,6 +1053,9 @@ const DISAGREE = [
 "Black Widow Emerus and Royal Ruby Emerus: guides disagree on the Key Cloner and the exact spot."
 ];
 const SOURCES = [
+["RaidDex: mod shops and unlocks","https://raiddex.com/en/gta-6/guides/car-customization"],
+["GTA Dojo: rolling coal","https://gtadojo.com/guides/how-to-unlock-rolling-coal"],
+["PowerPyx: all cheats","https://powerpyx.com/gta-6-all-cheats"],
 ["Glory Days: Moses vehicle list","https://glorydays.gg/guides/moses-vehicle-list"],
 ["The Leonida: Steal Vehicles for Moses","https://theleonida.com/guides/gta-6-steal-vehicles-for-moses-walkthrough"],
 ["Beat Cop: meditation spots","https://beatcopgame.com/all-gta-6-meditation-spots-locations/"],
@@ -1381,13 +1390,15 @@ function eggsView(){
 }
 
 
+const MODSHOPS = [["Vice Auto Customs","Tuners, street racing, drift. Sells underglow","Balsero"],["Capri Classic","Muscle cars","Capri"],["Euroform Automotive","Luxury and supercars. Sells underglow","Little Cuba"],["Lowballers Customs","Lowriders","Balsero"],["Vice Vinyl","Wraps, 36 designs. Sells underglow","South Stockyard"],["Stockyard Speedshop","Hot rods","North Stockyard"],["Whisler Motorsport","Race cars","By Gellhorn Raceway"],["Wasteland Off-Road","Off-roaders and pickups. Fits Coal Roll","North of Port Gellhorn"],["Coastal Auto Care","Retro","Key Lento"],["Rideout Customs","Donks. Ultimate Edition","Crosstown"],["One-Eyed Willie's","Off-road. Fits Coal Roll. Ultimate Edition","North of Lake Leonida"],["Two Wheel Fury Motorsport","Sport bikes","Southside"],["Dirt Merchants","Dirt bikes","South of Port Gellhorn"],["Ledford Motorcycle Workshop","Choppers and classics","Grayson"]];
 const OPT_INTRO = "Every side job, hidden quest and paying random event, by chapter. Rows that also sit on a chapter tab share the same tick. Hourglass jobs vanish if you wait, so take them when they appear.";
 function optView(){
-  const opts = [['all','All'],['miss','Missable'],['todo','Not done'],['hid','Hidden'],['re','Random events']];
+  const opts = [['all','All'],['miss','Missable'],['todo','Not done'],['hid','Hidden'],['unl','Mod unlocks'],['re','Random events']];
   const f = pickF(opts);
-  const keep = x => f==='all' || (f==='miss' && x.m) || (f==='todo' && !isDone(x)) || (f==='hid' && x.g==='any') || (f==='re' && x.g==='re');
+  const keep = x => f==='all' || (f==='miss' && x.m) || (f==='todo' && !isDone(x)) || (f==='hid' && x.g==='any') || (f==='unl' && x.g==='unl') || (f==='re' && x.g==='re');
   let out = '';
   for(const g in OG){ const all = OPT.filter(x=>x.g===g); out += groupHTML(OG[g], all.filter(keep).map(x=>xRowHTML(x)), all.filter(isDone).length+' / '+all.length); }
+  if(f==='all') out += '<section class="group"><h3><span>Mod shops (14)</span></h3><ul class="ref">'+MODSHOPS.map(s=>'<li><span><b>'+esc(s[0])+'</b><br><span style="color:var(--muted);font-size:13px">'+esc(s[1])+'</span></span><span>'+esc(s[2])+'</span></li>').join('')+'</ul></section>';
   out += '<p class="legend">Strangers & Freaks rows are marked. Random events have no map icon and turn up at random, so the places are where players have seen them.</p>';
   return tabBanner('Optional', OPT_INTRO, OPT)+toolsHTML()+chipsHTML(opts,f)+(out||EMPTY);
 }
