@@ -135,6 +135,23 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 .ref li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ref li span:last-child{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 .empty{padding:28px 8px;text-align:center;color:var(--muted)}
+.here-btn{margin-top:8px;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 12px var(--text)}
+.row.here{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 16px var(--glow)}
+.tag.here{background:var(--accent);color:var(--on-accent)}
+.tag.ahead{background:transparent;border:1px dashed var(--line)}
+.now-card{display:flex;flex-direction:column;gap:10px}
+.now-card label{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.now-card select,.money input{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 15px var(--text)}
+.now-title{font:400 22px/1.2 var(--display)}
+.now-title .num{font-size:15px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.money label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.msum{font-size:14px;line-height:1.5}
+.msum b{color:var(--ink)}
+.msum .risk{color:var(--danger)}
+.tag.st{background:var(--surface2);color:var(--accent)}
+.grouplink{font-size:13px;margin:6px 0 0;display:inline-block;color:var(--accent)}
+
 .note-sec{margin-top:22px}
 .note-sec h3{font-size:18px;margin-bottom:8px}
 .note-sec ul{padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px}
@@ -759,6 +776,105 @@ O('re',"Smuggler plane crash","Grassrivers, follow the smoke","Loot the wreck an
 O('re',"Armored truck attack","Vice City","Take out the gunmen hitting the van.",{r:"About $10,800",f:'s'});
 O('re',"Fisherman's fish bomb","Fishing spots near Washington Beach","Dive after his fish bomb. Lie to the Coast Guard to avoid a chase.",{r:"The Finbuster",f:'s'});
 
+
+/* ---- 100% item lists: P(group, name, where, how, opts). link = title elsewhere, shared tick ---- */
+const LOCS = [];
+const LOCG = {med:['Meditation spots','10 places, 18 meditations. 100% needs 15; the trophy needs all 18.'], mag:['Magazines, books and comics','27 titles. 100% needs 30 reads out of these plus the 7 book swaps. One copy of each title counts.'], swap:['Book swaps','7 little roadside libraries. They count toward the same 30.'], uw:['Underwater discoveries','33. All are needed for 100%. Swim close and it logs.'], ken:['Kenton treasure sets','7 sets. 100% needs 5.'], pool:['Pool opponents','7 bars. 100% needs 5 different wins.']};
+const LOCURL = {med:'https://beatcopgame.com/all-gta-6-meditation-spots-locations/', mag:'https://www.screenhype.co.uk/?p=33204', swap:'https://rankedboost.com/gta/collectibles/book-swaps/', uw:'https://www.gtabase.com/gta-6/map?feature=underwater', ken:'https://www.powerpyx.com/?p=381158', pool:'https://www.gtabase.com/gta-6/map/?feature=pool'};
+function P(g, t, where, d, o){ o=o||{}; LOCS.push({kind:'loc', g, t, where, d, ch:o.ch||0, who:o.who||'', m:o.m||'', f:o.f||'', n:o.n||'', why:o.why||'', link:o.link||''}); }
+
+P('med',"Jason's balcony","Jason's house, Key Lento","The morning after Down to Earth, follow Lucia out and accept. One meditation.",{ch:1,who:'J',m:"Before Tourist Trap",link:"Balcony meditation"});
+P('med',"Smooth Sand","Sandbar off western Capri, Mariana County","Small sandbar in the Gulf by Belpoint. Two meditations: once as each.");
+P('med',"Swamp","Buckskin Swamp, Kelly County","Wooden dock in the middle of the swamp. Bring a boat; there are gators.");
+P('med',"Camp Moonflower","Emerald River, Kelly County","On the riverbank, north-west of the swamp.");
+P('med',"Red Rocks","Manifest Canyon, Manifest County","Near where the train tracks and highway run past the canyon.");
+P('med',"Water Wheel","South Moreau, Lummox County","The ruined paper mill. The prompt is on the far side of the wheel.");
+P('med',"Jutting Cliff","Mount Kalaga National Park","On a cliff above the mine tower. Walk the cliff edge from the tower.");
+P('med',"Waterfall","North-west of Tallaloko, Lummox County","River platforms; the falls are on your right as you face the river. Not the Water Wheel.");
+P('med',"Seaside","Waning Sands, Leonard County","Follow the shore east from the county line until the purple icon shows.");
+P('med',"Ascent","Summit of Mount Kalaga","Shows on the map only after every other spot is done. One meditation, the 18th.");
+
+P('mag',"Ashes of Glory","Jason's house, Key Lento","Bedside table.",{ch:1,link:"Ashes of Glory"});
+P('mag',"Body Copy","Jason's house, Key Lento","Back deck by the weights, under the parasol.",{ch:1,link:"Body Copy"});
+P('mag',"Lethal By Design","Jason's house, Key Lento","Glass table in the living room.",{ch:1,link:"Lethal By Design"});
+P('mag',"Orca: A Whole Different Animal","Jason's house, Key Lento","Wooden table under the living room window.",{ch:1,link:"Orca: A Whole Different Animal"});
+P('mag',"Off the Hook","Jason's house, Key Lento","Workbench in the tool shed. Spare at the Key Lento 247 rack.",{ch:1,link:"Off the Hook"});
+P('mag',"Help Me, Help You, Help Me","Starlet Motel, Port Gellhorn","Table by the reception door.",{ch:2,link:"Help Me Help You Help Me"});
+P('mag',"Children of Wizard Wang","Starlet Motel, Port Gellhorn","Table by the cafeteria door.",{ch:2,link:"The Wizard Wang"});
+P('mag',"Passion B.C.","Bayside apartment, Vice City","Beside the bathtub.",{ch:3,link:"Passion B.C."});
+P('mag',"Two Pricks in the Bush","Bayside apartment, Vice City","Glass table in front of the TV.",{ch:3,link:"Two Pricks in the Bush"});
+P('mag',"Remote Strike","Ajax Gym, Oldby Island, Vice Beach","Pool table near the lockers, upper level. Lucia, during Blood Sweat and Gear.",{ch:4,who:'L',m:"During Blood Sweat and Gear",f:'s'});
+P('mag',"Lights, Camera, Affirmative Action","Pegassi Residences, Tequesta Retreat","Living room table in the level 3 penthouse.",{ch:5,f:'s'});
+P('mag',"RX Men","247 off Sunbelt Hwy, north Key Lento","Magazine rack.");
+P('mag',"Trigger Happy","Stilt house on Sunset Dr, Key Lento","White house north of the Mini Mart. Break in; dining table.");
+P('mag',"Foiled","Fishing hut, Pelican Valley","On the dock by a folding chair, south of the Watson Bay bridge. Also in a Grace St garage in Belville.");
+P('mag',"11:59 Survivalist Culture","Palladia Lane, Peacock Estates","Garage workbench of the mansion. Also at a lookout east of Kalaga Reservoir.");
+P('mag',"Drive Shaft","Dolos Exotic Car Rental, Crosstown","Office desk, through the garage. Also on the Alpha Gas rack in Belville.");
+P('mag',"Pêche","Palladia Lane, Peacock Bay","Detached garage at the end of the lane, by blue storage boxes.");
+P('mag',"High Rollerz","Jack of Hearts, Crosstown","In the recording studio, left of the keyboard.");
+P('mag',"Endowed","Neptune Circular, Vespucci Island","Top floor of the glass-walled house. Also a bookshelf on Mamey Cir, Waning Sands.");
+P('mag',"Ratface","Xero Food Mart, La Perle","Magazine rack.");
+P('mag',"Special Friends Force","Xero Food Mart, La Perle","Same rack as Ratface.");
+P('mag',"¡BOMBAZO!","Alpha Gas, Belville","Rack. Also at Ron Stop'n'Snack, Washington Beach.");
+P('mag',"D*cked Down Deep in Space","Trailer at Lost Vista, Port Gellhorn","Table by the radio. Easy to grab during Dunk's Lost Vista tip.");
+P('mag',"The Johnsons","Alpha Gas, Port Gellhorn","Magazine rack.");
+P('mag',"Manly Gaze","Farmer Scrumpy's orchard, Manifest Canyon","On a barrel in the back room of the red farmhouse.");
+P('mag',"The Cowboy's Prayer Is to Die Young","Moreau","Reception table at the Grayson Motel.",{f:'d',n:"Another guide puts it in a building north of Taco Bomb, West Kalaga."});
+P('mag',"One more title","Not located yet","Guides have found 26 of the 27 so far.",{f:'s'});
+
+P('swap',"Killer Prom","Dolphin Dr, Key Lento","Turtle-shaped shelf outside a blue house.");
+P('swap',"The Wizard's Ruin: Loud Clap of the Night","Watson Bay","Near Jim's Mini Mart.",{f:'s'});
+P('swap',"Badlands Revenge: Ride Like Hell","Capri","In the coffin outside the Halloween House (Fortuna St and Viola St). Scan the house too.");
+P('swap',"Thighlander: A Tale of True Scotsmen","Southside, Vice City","Outside a red house at SW 3rd Ave and SW 12th Ave.");
+P('swap',"Goodnight, Dollface, Goodnight","Vespucci Island","Exact spot not given.",{f:'s'});
+P('swap',"Outback Gas Junkie","Mamey Circle, Waning Sands","Mushroom-shaped box outside a cream house.");
+P('swap',"Humanity vs Space","Reservoir St, Ambrosia","Roadside shelf.");
+
+const UW = [["BURG Facility 1","West of Mile Zero Air Station"],["Wrecked Galleon","Far south of Abismo Key"],["Downed Private Jet","Offshore south-west of Key Lento"],["Coral Farm","Southern Keys waters"],["Nuestra Señora de la Ética Laxa","South of Abismo Key"],["Nuestra Señora de la Noche","South of Key Lento"],["Sunken Fishing Vessel","Leonida Straits, south of Key Lento"],["Nuestra Señora Lujuriosa","South-east of Key Lento, by small islands"],["Urca de Cinco Torres","Islands south-east of Key Lento"],["Wrecked Submarine","Deep water south-east of Key Lento"],["Urca de Santa Sierra","Offshore east of Key Lento"],["BURG Facility 5","East of Key Lento, under a yellow platform"],["Sunken Passenger Jet","East-south-east of Key Lento"],["Old Shipwreck","East of Key Lento, past the islets"],["Submerged Fishing Boat","North-west of the Old Shipwreck"],["Freighter Wreck","Eastern waters off Key Lento"],["Sunken Helicopter","East of Key Lento"],["Wrecked Sailing Ship","South of Corsair Key"],["Sunken Yacht","North-east of Key Lento"],["Sailboat Wreck","South of Corsair Key"],["Sunken Fighter Plane","North-east of Key Lento, south of Peregrine Bay"],["Nuestra Señora del Ocio","By Corsair Key. Logged during Island Dreams"],["Underwater Hotel","West of Key Lento"],["Trolley Car Reefs","West of Key Lento, north of Maroon Key"],["BURG Facility 4","North of Mile Zero Air Station"],["Leonida Bay Carcass","South-west of Watson Bay"],["Bobcat Key Carcass","North-west of Watson Bay, below Bobcat Key's airstrip"],["Aquatic Bones","Offshore south-west of Bobcat Key"],["Capri Sound Carcass","East of southern Belpoint"],["BURG Facility 3","West of Wild Hog Point, Kelly County"],["Selfie Circle","East of the Crude Islands, Borrachero Sound"],["Kraken Sculpture","South-east of Gloriana Key, Vice-Dale"],["BURG Facility 2","East of Little Hardin Island, Leonard County"]];
+UW.forEach(u=>P('uw',u[0],u[1],'',{}));
+
+P('ken',"Nuestra Señora de la Ética Laxa","First batch after Island Dreams","5 treasures.",{ch:1,who:'J'});
+P('ken',"Nuestra Señora de la Noche","First batch after Island Dreams","7 treasures.",{ch:1,who:'J'});
+P('ken',"Urca de Cinco Torres","After the first two sets and Check in with Kenton","6 treasures.",{who:'J'});
+P('ken',"Nuestra Señora Lujuriosa","Same batch as Cinco Torres","6 treasures.",{who:'J'});
+P('ken',"Urca de Santa Sierra","Same batch as Cinco Torres","6 treasures.",{who:'J'});
+P('ken',"Bobcat Dive Site","After Maritime Dispute (Chapter 3)","6 treasures, west along the Mariana coast. Kenton texts the spot.",{ch:3,who:'J'});
+P('ken',"Belpoint Strait","Same batch as Bobcat","5 treasures.",{ch:3,who:'J'});
+
+P('pool',"The Rusty Anchor","Key Lento","Cal's bar. The opponent isn't always there; come back later.");
+P('pool',"Skeeter's","Hamlet","South side of the bar, at the south edge of town.");
+P('pool',"Zotico's","Balsero, Vice City","East side of the building.");
+P('pool',"The Thirsty Wolf","Belville","North-west edge of the area.");
+P('pool',"Jacob's Tavern","Millport","East side of town, beside the Pay 'n' Spray.");
+P('pool',"Delights","Port Gellhorn","Table in the middle of the club. Closed for a while after Checking Out, then reopens.");
+P('pool',"Kowaachobee Cafe & Bar","Buckskin Swamp","West side of the building, off the highway.");
+
+/* ---- Permanent stat boosts: B(name, stats, where, how, opts) ---- */
+const BOOSTS = [];
+function B(t, st, where, d, o){ o=o||{}; BOOSTS.push({kind:'boost', t, st, where, d, who:'', ch:o.ch||0, m:o.m||'', f:o.f||'', n:o.n||'', why:o.r||'', link:o.link||'', both:o.both||''}); }
+B("Alien Dreams (UFO)","HSF","Kelly County, Chapter 2 on","Bring your partner for the final rescue and both get the boosts.",{r:"Health, stamina and focus",both:"Both, if you go together",link:"Alien Dreams (UFO)"});
+B("Circles of Hell","H","Gellhorn Ave, Port Gellhorn","Go alone, at night.",{r:"Max health",both:"The character you take",link:"Circles of Hell (Defeat Satan)"});
+B("Mushroom Trip","S","Lake Tallaloko","Finish the maze.",{r:"Max stamina",both:"The character you take",link:"Mushroom Trip"});
+B("The Final Flush","S","Frank's Waffles, Tequesta","Solo mission.",{r:"Max stamina",both:"The character you take",link:"Dr. Merle: The Final Flush"});
+B("Kyle's giant strawberry","S","McKittrick Farm","Eat the strawberry he offers at the end of Collect Chemicals for Kyle.",{r:"Max stamina",f:'s',link:"Kyle and McKittrick Farm"});
+B("Project Rumba","F","IAA black site, Big Pine","After the President's bunkers.",{r:"Max focus",f:'s',link:"President Russo's bunkers"});
+B("Shirley's Rum","F","Key Lento, Chapter 1","",{r:"Focus",ch:1,m:"Before Tourist Trap",f:'d',n:"Guides disagree on whether this boost is permanent.",link:"Shirley: Get Shirley's Rum"});
+B("Cal's big fish","F","Gambit Bay","",{r:"Focus",link:"Cal: Catch a Bigger Fish"});
+B("Merman photo shoot","F","Shoeless Keys","",{r:"About +3% focus",f:'d',link:"Merman photo shoot"});
+B("Injured hunters","F","South of Hamlet","",{r:"About +3% focus",f:'s',link:"Injured hunters"});
+B("Sahara delivery driver","F","Vice City highway, Chapter 3","Random event: help the crashed Sahara driver finish three drops. Killing the tigers brings the police.",{r:"Focus boost and about $438",ch:3,f:'s'});
+
+/* ---- Money ---- */
+const TIERS = [[5000,"Buckin' Broke","Checking limit $15,000","Opens after the BuckMe mission"],[10000,"BuckeDry","Checking limit $100,000 and 20% off RydeMe rides","Later in Chapter 1"],[100000,"BuckMe Gold","Checking limit $500,000 and 20% off garages","Later in the story"],[500000,"BuckMe Premium","Checking limit $2,000,000 and 10% off liveries","Start of Chapter 4"],[1000000,"Rich as Buck","","Later chapters"],[2000000,"Top goal","Needed for one of the endings","Endgame"]];
+const MONEY_STEPS = [
+ [1,"Before Tourist Trap","Pocket cash, BuckMe checking and the floor stash at Jason's house are all wiped. Only Family Savings carries over, and it can never be withdrawn. Put at least $5,000 in it, spend the rest on things you keep, and don't mod the Ganado."],
+ [2,"Before Checking Out","Pay Linda's rent: $900, or $1,080 if Lucia shops first. The move to Vice City needs $15,000."],
+ [3,"Garages","Eight garages cost $4,000 to $40,000. BuckMe Gold takes 20% off, so buy after reaching it if you can wait."],
+ [4,"Party Hard","Abe's firm wants $75,000 through BuckMe before the story moves on. Don't pay Eddie Acosta's $50,000."],
+ [5,"The $2 million goal","",'Holding off on Meet Abe until Family Savings reaches $2,000,000 keeps one ending open. Choosing Proceed starts the last mission.']
+];
+const EARNERS = [["Large bank vaults","The biggest payouts in the game (Chapter 4)"],["Pilot Pete's jobs","About $92,000 in total"],["Randy's Wish List","About $20,000 to $30,000 a car"],["Billy's Thrillbillies","About $26,500"],["Yasmani's jewelry jobs","About $20,000, then the ATM and loan jobs"],["Bad Driver!","$20,000 if you kill Felipe"],["Armored truck event","About $10,800"],["Freddie, Andy, Tyrone","$10,000 each"],["Burned man's lawsuit","About $10,000"]];
+
 /* ---- Secrets: E(name, where, how, reward, opts) ---- */
 const EGGS = [];
 function E(t, where, d, reward, o){ o=o||{}; EGGS.push({kind:'egg', t, where, d, reward:reward||'', ch:o.ch||0, sp:o.sp||'', f:o.f||'', n:o.n||''}); }
@@ -873,7 +989,12 @@ const SNF = [
   const pool = {}; [...ITEMS, ...EGGS, ...GUNS].forEach(x=>{ if(!pool[x.t]) pool[x.t]=x.id; });
   SNF.forEach((s,i)=>{ const k=s[0].split(':')[0]; if(!pool[s[0]]) pool[s[0]]='s'+i; if(!pool[k]) pool[k]='s'+i; });
   OPT.forEach(o=>{ o.id = (o.link && pool[o.link]) || 'o-'+slug(o.g+'-'+o.t); });
+  OPT.forEach(o=>{ if(!pool[o.t]) pool[o.t]=o.id; });
+  LOCS.forEach(l=>{ l.id = (l.link && pool[l.link]) || 'q-'+slug(l.g+'-'+l.t); });
+  BOOSTS.forEach(b=>{ b.id = (b.link && pool[b.link]) || 'b-'+slug(b.t); });
 })();
+function hereIx(){ const h = S.set.here; return (h && ORDIX[h]!=null) ? ORDIX[h] : -1; }
+function hereCh(){ const i = hereIx(); return i<0 ? 0 : ORDER[i].ch; }
 const COUNTIES = [
 ["Mariana County","Ch 1","Key Lento and the swamps. 258 mapped: 95 cards, 26 WAiNK, 37 flamingos, 3 meditation spots, 29 underwater, 22 meteorites, 20 magazines, 18 hoops."],
 ["Kelly County","Ch 2","Port Gellhorn and surroundings. 159 mapped: 80 cards, 19 WAiNK, 19 flamingos, 6 meditation, 14 hoops."],
@@ -914,6 +1035,15 @@ const DISAGREE = [
 "Black Widow Emerus and Royal Ruby Emerus: guides disagree on the Key Cloner and the exact spot."
 ];
 const SOURCES = [
+["Beat Cop: meditation spots","https://beatcopgame.com/all-gta-6-meditation-spots-locations/"],
+["U7BUY: underwater discoveries","https://www.u7buy.com/blog/gta-6-underwater-discovery-locations/"],
+["Screenhype: magazines, books and comics","https://www.screenhype.co.uk/?p=33204"],
+["RankedBoost: book swaps","https://rankedboost.com/gta/collectibles/book-swaps/"],
+["PowerPyx: Kenton sets","https://www.powerpyx.com/?p=381158"],
+["The Click: pool opponents","https://www.theclick.gg/?p=128703"],
+["GamesFuze: permanent stat boosts","https://gamesfuze.com/locations/gta-6-all-permanent-stat-increase-missions-locations/"],
+["Rosenberry Rooms: Family Savings goals","https://www.rosenberryrooms.com/?p=377003"],
+["All Things How: what you lose after Chapter 1","https://allthings.how/gta-6-lose-money-after-chapter-1/"],
 ["KeenGamer: all side missions and questlines","https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/"],
 ["Duuro: side missions by chapter","https://duuro.net/blog/gta-6-side-missions"],
 ["GTA Town: side questline tracker","https://gtatown.com/track/side-missions"],
@@ -1028,6 +1158,9 @@ const KIND = {wpn:'Weapon', veh:'Vehicle', col:'Collectible', gear:'Gear', job:'
 const FILT = [['all','All'],['wpn','Weapons'],['veh','Vehicles'],['col','Collectibles'],['job','Jobs'],['cash','Money']];
 const grp = k => k==='gear' ? 'col' : k;
 const MISS = {}; for(const ch in MIS){ MISS[ch] = MIS[ch].map(m => ({id:'m'+m[0], ch:+ch, n:m[0], t:m[1], who:m[2], fl:m[3], d:m[4], kind:'mission'})); }
+const ORDER = []; [1,2,3,4,5].forEach(ch=>MISS[ch].forEach(m=>ORDER.push(m)));
+const ORDIX = {}; ORDER.forEach((m,i)=>{ ORDIX[m.id]=i; });
+
 const isDone = it => it.need ? (S.count[it.id]||0) >= it.need : !!S.done[it.id];
 const sp = s => s;
 function rich(s){ return esc(s); }
@@ -1068,10 +1201,13 @@ function detailHTML(it, isMis){
 function rowHTML(it, o){
   o = o||{};
   const isMis = it.kind==='mission';
+  const hx = hereIx(), mx = isMis ? ORDIX[it.id] : -1;
+  const isHere = isMis && hx>=0 && mx===hx, ahead = isMis && hx>=0 && mx>hx;
+  if(ahead && it.d && !S.set.spoil) it = Object.assign({}, it, {d:'', sp:it.d});
   const done = isMis ? !!S.done[it.id] : isDone(it);
   if(S.set.hide && done) return '';
   const open = S.set.detail || V.open[it.id];
-  const cls = 'row'+(done?' done':'')+(!isMis&&it.m?' m':'')+(isMis&&it.fl.includes('p')?' pnr':'')+(it.need?' counter':'');
+  const cls = 'row'+(isHere?' here':'')+(done?' done':'')+(!isMis&&it.m?' m':'')+(isMis&&it.fl.includes('p')?' pnr':'')+(it.need?' counter':'');
   const place = o.where ? '<div class="ch-tag">'+esc(o.where)+'</div>' : '';
   const title = (isMis ? '<span class="num">'+it.n+'</span>' : '') + esc(it.t);
   const last = (!isMis && it.m) ? '<div class="last">Last chance: '+esc(it.m)+'</div>' : '';
@@ -1083,7 +1219,7 @@ function rowHTML(it, o){
     const c = S.count[it.id]||0;
     ctrl = '';
   } else ctrl = '<button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(it.t)+'"><i></i></button>';
-  let body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'">'+place+'<div class="t">'+title+'</div>'+tagsFor(it,isMis)+why+last+(open? detailHTML(it,isMis) : (hasMore? '' : ''))+'</div>';
+  let body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'">'+place+'<div class="t">'+title+'</div>'+tagsFor(it,isMis).replace(/<\/div>$/, (isHere?'<span class="tag here">You are here</span>':'')+(ahead?'<span class="tag ahead">Ahead</span>':'')+'</div>')+why+last+(isMis && !isHere && S.set.tab!=='now' ? '<button class="here-btn" data-act="here" aria-label="Set '+esc(it.t)+' as where I am">I\'m here</button>' : '')+(open? detailHTML(it,isMis) : (hasMore? '' : ''))+'</div>';
   if(it.need){
     const c = S.count[it.id]||0;
     const pct = Math.min(100, Math.round(c/it.need*100));
@@ -1258,6 +1394,67 @@ function looksView(){
   }
   return tabBanner('Looks', LOOK_INTRO, LOOKS)+toolsHTML()+chipsHTML(opts,f)+out;
 }
+
+function money$(n){ return '$'+Math.round(n||0).toLocaleString('en-US'); }
+function moneySum(){
+  const m = S.set.money || {}, fs = +m.fs||0, ck = +m.ck||0, cash = +m.cash||0;
+  const next = TIERS.find(t=>t[0]>fs);
+  let s = 'Family Savings <b>'+money$(fs)+'</b>. ';
+  s += next ? '<b>'+money$(next[0]-fs)+'</b> to '+esc(next[1])+(next[2]?' ('+esc(next[2])+')':'')+'.' : 'Every savings goal reached.';
+  const ch = hereCh();
+  if(ch<=1 && (ck+cash)>0) s += '<br><span class="risk">At risk at Tourist Trap: '+money$(ck+cash)+'.</span> Move it to Family Savings or spend it.';
+  return s;
+}
+function nowView(){
+  const hx = hereIx();
+  const opts = ORDER.map(m=>'<option value="'+m.id+'"'+(m.id===S.set.here?' selected':'')+'>Ch '+m.ch+' · '+m.n+'. '+esc(m.t)+'</option>').join('');
+  const pick = '<label for="herePick">Where are you in the story?</label><select id="herePick"><option value="">Pick your next mission…</option>'+opts+'</select>';
+  if(hx<0) return '<section class="banner now-card"><h2>Now</h2><div class="base">Pick the next story mission you have to play. This tab then shows what is open, what you can still miss before the next point of no return, and blurs mission notes past where you are. You can also tap "I\'m here" on any mission in a chapter\'s Story view.</div>'+pick+'</section>';
+  const cur = ORDER[hx], ch = cur.ch, c = CH[ch];
+  let out = '<section class="banner now-card"><div><div class="base">You are here · Chapter '+ch+': '+esc(c.name)+'</div><div class="now-title"><span class="num">'+cur.n+'</span>'+esc(cur.t)+'</div></div>'+pick
+    + '<div class="bkrow"><button class="bk-btn" data-act="hereNext">Done, next mission</button><button class="bk-btn" data-act="hereDone">Tick all earlier missions</button></div>'
+    + '<div class="callout pnr"><b>Next point of no return: '+esc(c.pnr[0])+'</b><span>'+esc(c.pnr[1])+'</span></div></section>';
+  out += groupHTML('Coming up', ORDER.slice(hx, hx+4).map(m=>rowHTML(m,{where:'Chapter '+m.ch})));
+  const miss = ITEMS.filter(i=>i.ch===ch && i.m && !isDone(i)).map(i=>rowHTML(i,{where:i.area}));
+  const omiss = OPT.filter(o=>o.g==='c'+ch && o.m && !isDone(o) && !ITEMS.some(i=>i.id===o.id)).map(o=>xRowHTML(o));
+  out += groupHTML('Missables still open in Chapter '+ch, miss.concat(omiss)) || '<section class="group"><h3><span>Missables</span></h3><div class="empty">Nothing missable left in this chapter.</div></section>';
+  const gs = []; for(let k=1;k<=ch;k++) gs.push('c'+k); gs.push('any');
+  const side = OPT.filter(o=>gs.includes(o.g) && !o.m && !isDone(o));
+  out += groupHTML('Side jobs you can do now', side.map(o=>xRowHTML(o,{where:OG[o.g]+' · '+o.where})), side.length+' left');
+  const sb = BOOSTS.filter(b=>!isDone(b) && (!b.ch || b.ch<=ch));
+  if(sb.length) out += '<p class="legend"><b>'+sb.length+' stat boosts</b> still open. See the Plan tab.</p>';
+  return out;
+}
+function boostRowHTML(b){
+  const x = Object.assign({}, b, {who:''});
+  const stl = {H:'Health',S:'Stamina',F:'Focus'};
+  let r = xRowHTML(x, {where:b.where});
+  const tags = b.st.split('').map(k=>'<span class="tag st">'+stl[k]+'</span>').join('') + (b.both?'<span class="tag">'+esc(b.both)+'</span>':'');
+  return r.replace('<div class="tags">', '<div class="tags">'+tags);
+}
+function planView(){
+  const m = S.set.money || {};
+  const inp = (k,l) => '<label for="m_'+k+'">'+l+'<input id="m_'+k+'" inputmode="numeric" type="number" min="0" step="100" value="'+(m[k]||'')+'" placeholder="0"></label>';
+  let out = '<section class="banner"><div><h2>Plan</h2><div class="base">Money goals and cash wipes, plus every permanent stat boost. Type your balances; they stay on this phone.</div></div>'
+    + '<div class="money">'+inp('fs','Family Savings')+inp('ck','Checking')+inp('cash','Cash')+'</div><div class="msum" id="msum">'+moneySum()+'</div></section>';
+  const fs = +m.fs||0;
+  out += '<section class="group"><h3><span>Family Savings goals</span></h3><ul class="ref">'+TIERS.map(t=>'<li><span><b>'+money$(t[0])+' · '+esc(t[1])+'</b><br><span style="color:var(--muted);font-size:13px">'+esc([t[2],t[3]].filter(Boolean).join('. '))+'</span></span><span>'+(fs>=t[0]?'Done':money$(t[0]-fs)+' to go')+'</span></li>').join('')+'</ul><p class="legend">Goal names and perks come from one guide; the first goal is confirmed by two. A goal can also need story progress, not just the balance.</p></section>';
+  out += '<section class="group"><h3><span>When money matters</span></h3><ul class="ref">'+MONEY_STEPS.map(s=>'<li><span><b>Ch '+s[0]+' · '+esc(s[1])+'</b><br><span style="color:var(--muted);font-size:13px">'+(s[2]?esc(s[2]):'')+(s[3]?spoilHTML(s[3]):'')+'</span></span></li>').join('')+'</ul></section>';
+  out += '<section class="group"><h3><span>Biggest earners</span></h3><ul class="ref">'+EARNERS.map(e=>'<li><span><b>'+esc(e[0])+'</b></span><span>'+esc(e[1])+'</span></li>').join('')+'</ul></section>';
+  out += groupHTML('Permanent stat boosts', BOOSTS.map(boostRowHTML), BOOSTS.filter(isDone).length+' / '+BOOSTS.length);
+  out += '<p class="legend">Not stat boosts: meditation spots raise focus as you do them, gym cardio builds stamina and weights build strength. Lucia\'s steroids in Making Gainz change her body, not her stats.</p>';
+  return out;
+}
+function locsHTML(){
+  let out = '';
+  for(const g in LOCG){
+    const all = LOCS.filter(l=>l.g===g);
+    const rows = all.map(l=>xRowHTML(l));
+    const html = rows.join('');
+    out += '<section class="group"><h3><span>'+esc(LOCG[g][0])+'</span><em>'+all.filter(isDone).length+' / '+all.length+'</em></h3><p class="legend" style="margin:0 0 8px">'+esc(LOCG[g][1])+' <a class="grouplink" href="'+LOCURL[g]+'" target="_blank" rel="noopener">Open a map or guide</a></p>'+(html?'<ul class="list">'+html+'</ul>':'')+'</section>';
+  }
+  return out;
+}
 function pctView(){
   const s = pctStats(), pct = Math.round(s.d/s.t*100);
   let out = '<section class="banner"><div><h2>100% checklist</h2><div class="base">All 35 lines the game counts. It appears after the credits; everything can be done in free roam afterwards. Nothing on it is permanently missable.</div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="stats"><span>'+s.d+' of '+s.t+' tracked</span></div></section>'+toolsHTML();
@@ -1267,12 +1464,13 @@ function pctView(){
     out += groupHTML(g, rows);
   }
   out += groupHTML('Strangers and Freaks (trophy needs 8 of these 9)', SNF.map((s,i)=>snfRowHTML(s,i)));
+  out += '<section class="banner" style="margin-top:24px"><div><h2>Where to find them</h2><div class="base">Item-by-item lists. Ticks here are separate from the counters above, so bump the counter too.</div></div></section>' + locsHTML();
   out += '<p class="legend">PowerPyx confirms these nine count. Moses, Tyrone, Yasmani, Andy, Billy and Eddie don\'t (some have their own trophies).</p>';
   out += '<section class="group"><h3><span>Collectibles by county</span></h3><ul class="ref">'+COUNTIES.map(c=>'<li><span><b>'+esc(c[0])+'</b><br><span style="color:var(--muted);font-size:13px">'+esc(c[2])+'</span></span><span>'+esc(c[1])+'</span></li>').join('')+'</ul></section>';
   return out;
 }
 function notesView(){
-  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
+  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
    + '<section class="note-sec"><h3>Game updates</h3><ul><li><b>Dec 8 (930.087.001, 1.003.001 on PS5):</b> fixes Fully Catered listing twice and crashing, Power Play\'s photos and whiteboard, and The Cartel Heist losing the explosive bags after a death. Better autosave, Wanted levels applied correctly, Joey\'s Mod Shop soft-lock fixed.</li><li><b>Nov 30:</b> 117 fixes. Stuck optional missions and story missions that never appeared, the switch after Missing Tourists, the It\'s a Date! blip, the stunt-jump reward not unlocking, BuckMe interest, Chapter 2 time of day, and Ultimate Edition items missing from stores. If Fully Catered shows twice, restart the game.</li><li><b>Nov 23:</b> seven fixes, mainly autosave.</li><li>No patch so far has changed what is missable. Update before you chase 100%.</li></ul></section>'
    + '<section class="note-sec"><h3>Where guides disagree</h3><ul>'+DISAGREE.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></section>'
    + '<section class="note-sec"><h3>Sources</h3><ul>'+SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join('')+'</ul><p class="foot">Compiled from fan guides in December 2026, rewritten in short form. Last checked December 18, 2026. Unofficial; not affiliated with Rockstar or Take-Two.</p></section>'
@@ -1289,6 +1487,7 @@ function searchView(q){
   for(const c of CARS) if(!seen.has(c.id) && hit([c.t,c.g,c.where,c.d,c.why,c.n].join(' '))){ seen.add(c.id); out.push(xRowHTML(c,{where:'Car · '+c.where})); }
   for(const e of EGGS) if(hit([e.t,e.where,e.d,e.reward,e.n].join(' '))) out.push(xRowHTML(e,{where:'Secret · '+e.where}));
   for(const o of OPT) if(!seen.has(o.id) && hit([o.t,o.where,o.d,o.why,o.n,o.m,OG[o.g]].join(' '))){ seen.add(o.id); out.push(xRowHTML(o,{where:'Optional · '+o.where})); }
+  for(const l of LOCS) if(!seen.has(l.id) && hit([l.t,l.where,l.d,l.n,LOCG[l.g][0]].join(' '))){ seen.add(l.id); out.push(xRowHTML(l,{where:LOCG[l.g][0]+' · '+l.where})); }
   for(const l of LOOKS) if(hit([l.t,l.where,l.d,l.why,l.n,l.price,LG[l.g]].join(' '))) out.push(xRowHTML(l,{where:'Looks · '+l.where}));
   PCT.forEach((p,i)=>{ if(hit(p[1]+' '+p[4])) out.push(pctRowHTML(p,i,{where:'100% checklist'})); });
   const rows = out.filter(Boolean);
@@ -1297,11 +1496,13 @@ function searchView(q){
 
 /* ============ RENDER ============ */
 function renderNav(){
-  const tabs = ['1','2','3','4','5','opt','wpn','veh','look','egg','100','notes'];
+  const tabs = ['now','1','2','3','4','5','opt','plan','wpn','veh','look','egg','100','notes'];
   document.getElementById('pills').innerHTML = tabs.map(t=>{
     let a, b;
     if(t==='wpn'){ a='Guns'; b=GUNS.filter(isDone).length+'/'+GUNS.length; }
     else if(t==='veh'){ const l=CARS.concat(ITEMS.filter(i=>i.kind==='veh')); a='Cars'; b=l.filter(isDone).length+'/'+l.length; }
+    else if(t==='now'){ const i=hereIx(); a='Now'; b= i<0 ? 'set' : 'Ch '+ORDER[i].ch+' · '+ORDER[i].n; }
+    else if(t==='plan'){ a='Plan'; b=BOOSTS.filter(isDone).length+'/'+BOOSTS.length; }
     else if(t==='opt'){ a='Optional'; b=OPT.filter(isDone).length+'/'+OPT.length; }
     else if(t==='look'){ a='Looks'; b=LOOKS.filter(isDone).length+'/'+LOOKS.length; }
     else if(t==='egg'){ a='Secrets'; b=EGGS.filter(isDone).length+'/'+EGGS.length; }
@@ -1326,6 +1527,8 @@ function render(){
   if(V.q.trim().length>=2) h = searchView(V.q.trim());
   else if(S.set.tab==='wpn') h = gunsView();
   else if(S.set.tab==='veh') h = carsView();
+  else if(S.set.tab==='now') h = nowView();
+  else if(S.set.tab==='plan') h = planView();
   else if(S.set.tab==='opt') h = optView();
   else if(S.set.tab==='look') h = looksView();
   else if(S.set.tab==='egg') h = eggsView();
@@ -1368,6 +1571,9 @@ document.addEventListener('click', e => {
     if(c) S.count[id]=c; else delete S.count[id];
     persist(); render(); const b=document.querySelector('[data-id="'+id+'"] [data-act="'+act+'"]'); if(b) b.focus({preventScroll:true}); return;
   }
+  if(act==='here' && id){ S.set.here = id; persist(); render(); return; }
+  if(act==='hereNext'){ const i=hereIx(); if(i>=0){ S.done[ORDER[i].id]=1; if(i+1<ORDER.length) S.set.here = ORDER[i+1].id; persist(); render(); } return; }
+  if(act==='hereDone'){ const i=hereIx(); for(let k=0;k<i;k++) S.done[ORDER[k].id]=1; persist(); render(); return; }
   if(act==='open' && id){ V.open[id] = !V.open[id]; render(); return; }
   if(act==='bkmake'){
     const code = bkMake(); const ta = document.getElementById('bkbox'); ta.value = code; ta.focus(); ta.select();
@@ -1378,8 +1584,8 @@ document.addEventListener('click', e => {
   if(act==='bkrestore'){
     try{
       const o = bkRead(document.getElementById('bkbox').value); let n = 0;
-      for(const k in o.d){ if(k.length<=40 && o.d[k] && !S.done[k]){ S.done[k]=1; n++; } }
-      for(const k in o.c){ const v = Math.min(999, Math.floor(+o.c[k])); if(k.length<=40 && v>0 && v>(S.count[k]||0)){ S.count[k]=v; n++; } }
+      for(const k in o.d){ if(k.length<=90 && o.d[k] && !S.done[k]){ S.done[k]=1; n++; } }
+      for(const k in o.c){ const v = Math.min(999, Math.floor(+o.c[k])); if(k.length<=90 && v>0 && v>(S.count[k]||0)){ S.count[k]=v; n++; } }
       persist(); V.bkmsg = n ? 'Restored. Added or raised '+n+' items.' : 'Nothing new in that code. Your ticks already include it.'; render();
     }catch(err){ bkMsg('That code did not work. Paste the whole code, starting with LL1.'); }
     return;
@@ -1393,6 +1599,8 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="button"][data-act]')){ e.preventDefault(); e.target.click(); }
 });
+document.addEventListener('change', e => { if(e.target && e.target.id && e.target.id.startsWith('m_')){ render(); return; } if(e.target && e.target.id==='herePick'){ S.set.here = e.target.value || undefined; if(!S.set.here) delete S.set.here; persist(); render(); } });
+document.addEventListener('input', e => { const t=e.target; if(t && t.id && t.id.startsWith('m_')){ const m = S.set.money || (S.set.money={}); const v = Math.max(0, Math.min(1e10, Math.floor(+t.value||0))); if(v) m[t.id.slice(2)] = v; else delete m[t.id.slice(2)]; persist(); const s=document.getElementById('msum'); if(s) s.innerHTML = moneySum(); } });
 let qt; document.getElementById('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(()=>{ V.q = e.target.value; render(); }, 150); });
 
 render();
