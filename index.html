@@ -150,6 +150,15 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 .msum b{color:var(--ink)}
 .msum .risk{color:var(--danger)}
 .tag.st{background:var(--surface2);color:var(--accent)}
+.parts{list-style:none;margin:10px 0 2px;padding:8px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:2px}
+.parts li{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.parts li span{min-width:0;overflow-wrap:anywhere}
+.parts li.pd span{color:var(--muted);text-decoration:line-through}
+.pchk{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center}
+.pchk i{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center}
+.pchk[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}
+.pchk[aria-pressed="true"] i::after{content:"";width:5px;height:9px;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.parts-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .grouplink{font-size:13px;margin:6px 0 0;display:inline-block;color:var(--accent)}
 
 .note-sec{margin-top:22px}
@@ -1002,6 +1011,31 @@ const SNF = [
 ["Freddie: Retest Freddie's Defenses","Any","Compound north of Lake Leonida. Pays $10,000 per the Field Guide ($5,000 plus a Dubster per Beebom) and switches hurricanes on."],
 ["Dodos Rising","Any","Purple Protest marker: Noah under a yellow canopy on the freeway south of the airport, or Rosebud at the Vice City Oceanarium. Four missions (Bring Out the Chimp, Sisters of the Sea, Twin Flames, Dodo, Rise!); $5,000 at the end."]
 ];
+
+/* ---- Parts of multi-step side quests. Key = title of the row; a part given as {l:title} shares that row's tick ---- */
+const PARTS = {
+ "Kirk and the Skunk Ape":["Search for the Skunk Ape","Search for the Tree Effigies","Help Kirk Find Mr. Mangrove (Lucia, at night, Chapter 2)"],
+ "Kenton's treasure dives":["Search the Dive Sites (first two sets)","Check in with Kenton","Three more dive sites","Maritime Dispute (Chapter 3)","Bobcat and Belpoint dive sites"],
+ "Homecoming errands and repairs":["Groceries","Flowers","Lucia's necklace (The Siren's Chest, $475)","Get The Chop","Lucia's clothes from Andy","All four house repairs"],
+ "Steal Vehicles for Moses":[{l:"Moses car 1: Declasse Yosemite 1500"},{l:"Moses car 2: Karin '85 Futo"},{l:"Moses car 3: Annis '95 Hellion"},{l:"Moses car 4: BF '77 Bandito"},{l:"Moses car 5: Declasse '74 Vamos"},{l:"Moses car 6: Western Nightblade"}],
+ "Kyle and McKittrick Farm":["Check Out McKittrick Farm","Collect Chemicals for Kyle","Buddy? (Chapter 3)"],
+ "Billy and the Thrillbilly crew":["Thrillbillies","Twist Wrist Smash Grab","Mall Rats","The Impaler","Hometown Heroes"],
+ "Gellhorn's missing tourists":["Look at a missing-person poster","Check the three lockers","Body 1: car trunk in the junkyard","Body 2: under the trailer by the water tower","Body 3: car sunk in the pond","Report all three to the tip line","Missing Person (both characters, after Coffee Break)"],
+ "Dunk's robbery tips":["First stash","Second stash","Third stash (late Chapter 3)","Sell the haul to Dunk"],
+ "Yago's strand (Jason only)":["Join a Street Race","Bumper to Bumper",{l:"Race Against Yago"},"Brother to Brother"],
+ "Yasmani's jewelry jobs":["Jewelry store jobs","ATM jobs","Payday loan jobs","Tail the Security Van",{l:"That's Where The Money Is…"}],
+ "Andy and Cellerica (Lucia only)":["Climbing the Cellerichain 1","Climbing the Cellerichain 2","Climbing the Cellerichain 3","Pay the Cellerica Fee","Peach!","Read the Label","Puff Puff Pass"],
+ "Tyrone's Kitty Litter labs":["Wreck the Kitty Litter labs","Spin On This"],
+ "Papa Audacity's stunts":["The Unknown Stuntman","Trial by Tire","Quit Your Job, Sell Your House","AudaCity Stunts (all 7 jumps)","Catching a Whale","The Audacity (launch party)"],
+ "Dodos Rising":["Sisters of the Sea","Bring Out the Chimp","Twin Flames","Dodo, Rise!"],
+ "Pilot Pete's flying jobs":["The Last Mile: Passing the Torch","The Last Mile: Backseat Pilot","Pete's Deliveries (the later runs)"],
+ "Bad Driver!":["Bad Driver!","Collect Felipe's Gift (only if you spared him)"],
+ "Veteran Hunted (Bret)":["Veteran Hunted","Bret's hunting decks"],
+ "UFO abduction":["The UFO encounter (the dream gives a code)","The dream puzzles","Free the alien from the bunker"],
+ "The Final Flush":["Scan a No Flushers poster","Text TRUTH","Meet Dr. Merle","Get through the sewage plant"],
+ "President's bunkers":["The President's bunkers",{l:"Project Rumba"}]
+};
+const PARTS_BY_ID = {}, PART_PARENT = {};
 /* Optional rows share a tick with the row they link to */
 (function(){
   const pool = {}; [...ITEMS, ...EGGS, ...GUNS].forEach(x=>{ if(!pool[x.t]) pool[x.t]=x.id; });
@@ -1010,6 +1044,8 @@ const SNF = [
   OPT.forEach(o=>{ if(!pool[o.t]) pool[o.t]=o.id; });
   LOCS.forEach(l=>{ l.id = (l.link && pool[l.link]) || 'q-'+slug(l.g+'-'+l.t); });
   BOOSTS.forEach(b=>{ b.id = (b.link && pool[b.link]) || 'b-'+slug(b.t); });
+  for(const t in PARTS){ const pid = pool[t]; if(!pid) continue;
+    PARTS_BY_ID[pid] = PARTS[t].map(pt => { const lab = typeof pt==='string' ? pt : pt.l; const id = (typeof pt==='object' && pool[pt.l]) || pid+'~'+slug(lab).slice(0,32); (PART_PARENT[id] = PART_PARENT[id] || []).push(pid); return {t:lab, id}; }); }
 })();
 function hereIx(){ const h = S.set.here; return (h && ORDIX[h]!=null) ? ORDIX[h] : -1; }
 function hereCh(){ const i = hereIx(); return i<0 ? 0 : ORDER[i].ch; }
@@ -1214,6 +1250,21 @@ function tagsFor(it, isMis){
   }
   return '<div class="tags">'+h+'</div>';
 }
+function partsTag(id){ const ps = PARTS_BY_ID[id]; if(!ps) return ''; const d = ps.filter(p=>S.done[p.id]).length; return '<span class="tag'+(d===ps.length?' c':'')+'">'+d+'/'+ps.length+' parts</span>'; }
+function partsHTML(id){
+  const ps = PARTS_BY_ID[id]; if(!ps) return '';
+  return '<div class="parts-h" style="margin-top:10px">Parts</div><ul class="parts">'+ps.map(p=>{ const d = !!S.done[p.id]; return '<li class="'+(d?'pd':'')+'"><button class="pchk" data-act="ptick" data-k="'+p.id+'" aria-pressed="'+d+'" aria-label="Mark part done: '+esc(p.t)+'"><i></i></button><span>'+esc(p.t)+'</span></li>'; }).join('')+'</ul>';
+}
+function allParts(pid){ const ps = PARTS_BY_ID[pid]; return !!ps && ps.every(p=>S.done[p.id]); }
+function toggleWithParents(k){
+  const parents = PART_PARENT[k]||[]; const was = parents.map(allParts);
+  if(S.done[k]) delete S.done[k]; else S.done[k]=1;
+  parents.forEach((pid,i)=>{
+    const ps = PARTS_BY_ID[pid], n = ps.filter(p=>S.done[p.id]).length, it = find(pid), now = n===ps.length;
+    if(it && it.need) S.count[pid] = Math.min(it.need, Math.max(S.count[pid]||0, n));
+    if(now) S.done[pid]=1; else if(was[i] && S.done[pid]) delete S.done[pid];
+  });
+}
 function detailHTML(it, isMis){
   let h='';
   if(it.d) h += '<div class="d">'+rich(it.d)+'</div>';
@@ -1235,14 +1286,14 @@ function rowHTML(it, o){
   const title = (isMis ? '<span class="num">'+it.n+'</span>' : '') + esc(it.t);
   const last = (!isMis && it.m) ? '<div class="last">Last chance: '+esc(it.m)+'</div>' : '';
   const why = (!isMis && WHY[it.t]) ? '<div class="why">'+esc(WHY[it.t])+'</div>' : '';
-  const hasMore = it.d || it.n || it.sp;
+  const hasMore = it.d || it.n || it.sp || PARTS_BY_ID[it.id];
   let ctrl;
   if(it.kind==='tip') ctrl = '<span class="chk" aria-hidden="true"></span>';
   else if(it.need){
     const c = S.count[it.id]||0;
     ctrl = '';
   } else ctrl = '<button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(it.t)+'"><i></i></button>';
-  let body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'">'+place+'<div class="t">'+title+'</div>'+tagsFor(it,isMis).replace(/<\/div>$/, (isHere?'<span class="tag here">You are here</span>':'')+(ahead?'<span class="tag ahead">Ahead</span>':'')+'</div>')+why+last+(isMis && !isHere && S.set.tab!=='now' ? '<button class="here-btn" data-act="here" aria-label="Set '+esc(it.t)+' as where I am">I\'m here</button>' : '')+(open? detailHTML(it,isMis) : (hasMore? '' : ''))+'</div>';
+  let body = '<div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'">'+place+'<div class="t">'+title+'</div>'+tagsFor(it,isMis).replace(/<\/div>$/, partsTag(it.id)+(isHere?'<span class="tag here">You are here</span>':'')+(ahead?'<span class="tag ahead">Ahead</span>':'')+'</div>')+why+last+(isMis && !isHere && S.set.tab!=='now' ? '<button class="here-btn" data-act="here" aria-label="Set '+esc(it.t)+' as where I am">I\'m here</button>' : '')+(open? detailHTML(it,isMis)+partsHTML(it.id) : (hasMore? '' : ''))+'</div>';
   if(it.need){
     const c = S.count[it.id]||0;
     const pct = Math.min(100, Math.round(c/it.need*100));
@@ -1332,6 +1383,7 @@ function xRowHTML(x, o){
   if(x.kind==='car' && x.reg) tags += '<span class="tag">'+esc(x.reg)+'</span>';
   if(x.kind==='look' && x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
   if(x.kind==='opt' && x.sf) tags += '<span class="tag c">Strangers & Freaks</span>';
+  tags += partsTag(x.id);
   if(x.ch) tags += '<span class="tag">Ch '+x.ch+'</span>';
   if(x.who) tags += '<span class="tag">'+WHO[x.who]+' only</span>';
   if(x.m) tags += '<span class="tag m">Missable</span>';
@@ -1341,7 +1393,7 @@ function xRowHTML(x, o){
   const why = x.kind==='egg' ? (x.reward ? '<div class="why">Reward: '+esc(x.reward)+'</div>' : '') : (x.why ? '<div class="why">'+esc(x.why)+'</div>' : '');
   const st = x.kind==='gun' ? statLine(x.st, ['DMG','ACC','HND','RNG'], BEST[x.cls] && BEST[x.cls].n>1 ? BEST[x.cls].mx : null) : x.kind==='car' ? statLine(x.st, ['SPD','ACC','HND'], null) : '';
   const last = x.m ? '<div class="last">Last chance: '+esc(x.m)+'</div>' : '';
-  const det = open ? ((x.d?'<div class="d">'+esc(x.d)+'</div>':'')+(x.n?'<div class="nt">'+esc(x.n)+'</div>':'')+(x.sp?'<div class="d">'+spoilHTML(x.sp)+'</div>':'')) : (x.sp && !x.d ? '<div class="d">'+spoilHTML(x.sp)+'</div>' : '');
+  const det = open ? ((x.d?'<div class="d">'+esc(x.d)+'</div>':'')+(x.n?'<div class="nt">'+esc(x.n)+'</div>':'')+(x.sp?'<div class="d">'+spoilHTML(x.sp)+'</div>':'')+partsHTML(x.id)) : (x.sp && !x.d ? '<div class="d">'+spoilHTML(x.sp)+'</div>' : '');
   return '<li class="row'+(done?' done':'')+(x.m?' m':'')+'" data-id="'+x.id+'"><button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(x.t)+'"><i></i></button><div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'"><div class="ch-tag">'+esc(o.where || x.where)+'</div><div class="t">'+esc(x.t)+'</div><div class="tags">'+tags+'</div>'+why+st+last+det+'</div></li>';
 }
 function chipsHTML(opts, f){ return '<div class="chips" role="group" aria-label="Filter">'+opts.map(([k,l])=>'<button class="chip" data-act="gf" data-k="'+k+'" aria-pressed="'+(f===k)+'">'+l+'</button>').join('')+'</div>'; }
@@ -1495,7 +1547,7 @@ function pctView(){
   return out;
 }
 function notesView(){
-  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
+  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Parts:</b> side quests with several steps show a parts count. Open the row to tick each step; the quest ticks itself when every part is done.</li><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
    + '<section class="note-sec"><h3>Game updates</h3><ul><li><b>Dec 8 (930.087.001, 1.003.001 on PS5):</b> fixes Fully Catered listing twice and crashing, Power Play\'s photos and whiteboard, and The Cartel Heist losing the explosive bags after a death. Better autosave, Wanted levels applied correctly, Joey\'s Mod Shop soft-lock fixed.</li><li><b>Nov 30:</b> 117 fixes. Stuck optional missions and story missions that never appeared, the switch after Missing Tourists, the It\'s a Date! blip, the stunt-jump reward not unlocking, BuckMe interest, Chapter 2 time of day, and Ultimate Edition items missing from stores. If Fully Catered shows twice, restart the game.</li><li><b>Nov 23:</b> seven fixes, mainly autosave.</li><li>No patch so far has changed what is missable. Update before you chase 100%.</li></ul></section>'
    + '<section class="note-sec"><h3>Where guides disagree</h3><ul>'+DISAGREE.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></section>'
    + '<section class="note-sec"><h3>Sources</h3><ul>'+SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join('')+'</ul><p class="foot">Compiled from fan guides in December 2026, rewritten in short form. Last checked December 18, 2026. Unofficial; not affiliated with Rockstar or Take-Two.</p></section>'
@@ -1588,7 +1640,8 @@ document.addEventListener('click', e => {
   if(act==='gf'){ S.set.gf = el.dataset.k; persist(); render(); return; }
   if(act==='filter'){ S.set.filter = el.dataset.k; persist(); render(); return; }
   if(act==='set'){ const k = el.dataset.k; S.set[k] = S.set[k]?0:1; persist(); render(); return; }
-  if(act==='tick' && id){ if(S.done[id]) delete S.done[id]; else S.done[id]=1; persist(); render(); const b=document.querySelector('[data-id="'+id+'"] .chk'); if(b) b.focus({preventScroll:true}); return; }
+  if(act==='ptick'){ const k = el.dataset.k; toggleWithParents(k); persist(); render(); const b=document.querySelector('[data-k="'+k+'"].pchk'); if(b) b.focus({preventScroll:true}); return; }
+  if(act==='tick' && id){ toggleWithParents(id); persist(); render(); const b=document.querySelector('[data-id="'+id+'"] .chk'); if(b) b.focus({preventScroll:true}); return; }
   if(act==='inc'||act==='dec'){
     let need = 0;
     if(id[0]==='p') need = PCT[+id.slice(1)][2]; else { const it = find(id); need = it? it.need:0; }
