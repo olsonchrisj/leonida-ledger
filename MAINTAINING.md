@@ -16,6 +16,7 @@
 | `P(group, title, where, how, {...})` | 100% item lists (meditation, magazines, underwater, etc.) |
 | `B(title, stats, where, how, {...})` | Permanent stat boosts (Plan tab) |
 | `TIERS`, `MONEY_STEPS`, `EARNERS` | Plan tab money data |
+| `PARTS` | Steps of multi-part side quests, keyed by row title |
 | `PCT`, `SNF` | 100% checklist counters, Strangers & Freaks |
 | `DISAGREE`, `SOURCES` | Notes tab |
 
