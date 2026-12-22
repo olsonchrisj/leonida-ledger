@@ -68,6 +68,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 14px var(--glow)}
 .pill[aria-pressed="true"] span{color:inherit;opacity:.85}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;background:var(--surface2);border-radius:10px;padding:3px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
 .seg button{min-height:40px;border-radius:8px;font-weight:600;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
 
@@ -370,7 +371,7 @@ I(5,EG,'tip',"Keep two manual saves","One before Protective Custody and one befo
 
 /* ---- Garages ---- */
 const GAR = 'Garages';
-I(1,GAR,'veh',"Scuttlebutt Drive Garage","Key Lento. Reported reward for Cal's last fishing challenge, a cobia over 21 lb 1 oz. Holds an Imponte Blazin' Phoenix.",{f:'s'});
+I(1,GAR,'veh',"Scuttlebutt Drive Garage","Behind the kayak business on Sunbelt. Reward for Cal's last fishing challenge, a cobia over 21 lb 1 oz; Cal texts you the location. The Blazin' Phoenix that comes with it is collected separately, from the yard at Coastal Auto Care.");
 I(2,GAR,'veh',"Port Gellhorn Station Garage","Free with Daily Driver. 1 space. The Vice City Real Estate app opens from the same mission.");
 I(2,GAR,'veh',"Paradise Garage","Paradise RV Park near Watson Bay. Comes with the '67 Dominator Buggy after the Mud Club race. 1 space. Ultimate Edition.");
 I(2,GAR,'veh',"Mitchell Auto Center","Buy for $4,000 in the Vice City Real Estate app. Port Gellhorn, Kelly County. 1 space. Cheapest garage.");
@@ -615,7 +616,7 @@ C(FREE,"Hauners Ridgway","IAA Black Site hangar","Reward from the President's bu
 C(FREE,"AudaCity Sandking","Papa Audacity","Reward for Quit Your Job, Sell Your House.",null,{ch:3,why:"Sells for over $10,000."});
 C(FREE,"Raul's Tempesta","Randy","Gift after Delivery Day, with the Domestic Timbers garage.",[8.1],{ch:3});
 C(FREE,"Mamba GT (Ultimate)","Wyman's scrapyard, east of Capri","Scan four wrecked '64 Mamba GTs (Kelly County and near Bonanza), then pay Wyman $1,500.",[7.8],{ch:2});
-C(FREE,"Imponte Blazin' Phoenix","Scuttlebutt Drive Garage, Key Lento","Reported reward for Cal's last fishing challenge.",null,{f:'s'});
+C(FREE,"Imponte Blazin' Phoenix","Coastal Auto Care yard, Key Lento","Reward for Cal's fifth and last fishing challenge, a big cobia off Ocean Beach. Talk to Joey at Coastal Auto Care and the car is in the yard. Its garage, Scuttlebutt Drive, unlocks separately: Cal texts you where it is.",[5,5.5,3.4],{why:"Jason's Phoenix from Unwanted Attention, quicker than a stock '77 Phoenix (5.0 speed and 5.5 acceleration against 4.3 and 4.7). The best base for the Bandit build on the Movie cars tab."});
 C(FREE,"Dubster","Freddie","Reported reward for Retest Freddie's Defenses.",null,{f:'s'});
 C(FREE,"Gentrifier Comet","South Salton, Vice City","Throw the egg from the Bluegrass radio tower (see A literal Easter egg in Secrets). In Chapter 3, wreck the Kitty Litter lab in the motel on SW 7th Ave by Slator Towing, leave, and come back the next day. The Comet is parked outside.",[7.7,8,7.5],{reg:"No tracker",ch:3,why:"One of a kind yellow Pfister. It never comes back if you sell or wreck it.",f:'d',n:"One guide leaves out the lab and the day's wait."});
 C(FREE,"Venturas BLVD Elegy","GTA+ Crosstown Garage","GTA+ member reward from Chapter 3.",null,{ch:3,why:"GTA+ only."});
@@ -969,6 +970,33 @@ E("Cameos","Story missions","Watch for them in the story.","",{sp:"Niko Bellic i
 const SRC = {free:'Free find', gang:'Gang op', story:'Story or side job', shop:'Shop only', dive:'Dive', secret:'Secret', ed:'Edition bonus', unk:'Not located'};
 const GUN_CLS = ['Pistols','Revolvers','SMGs','Shotguns','Assault rifles','Marksman and small game','Sniper rifles','Machine guns','Launchers','Melee'];
 const CAR_GRP = [FR, FREE, MIL];
+/* ---- Movie cars: one-offs that copy film cars, and builds you can make. g: bandit | grab | build. link = title of a Cars row it shares a tick with ---- */
+const MOV = [];
+function M(g, t, car, where, d, o){ o=o||{}; MOV.push({kind:'mov', g, t, car, where, d, why:o.why||'', f:o.f||'', n:o.n||'', ch:o.ch||0, link:o.link||''}); }
+const MOVG = [['bandit','Smokey and the Bandit'],['grab','Ready-made: drive them away'],['build','Build it at a mod shop']];
+const MOV_INTRO = "Film and TV cars hidden around Leonida, plus builds that get close. Respray at a Pay 'n' Spray or a mod shop; on one-offs, change paint before parts.";
+M('bandit',"Smokey and the Bandit build","'77 Imponte Phoenix","Any '77 Phoenix and a mod shop","Best base: the Blazin' Phoenix from Cal's fishing challenges, quicker than a stock Phoenix and it comes with a garage. Any '77 Phoenix works; one sits under a carport on Bastion St, Port Gellhorn, by the beach. One player's recipe at Lowballers Customs: Repair ($660), then Bodywork, Hood, Material, Painted ($430, includes a $200 bodywork restore) for a black-and-gold firebird, Custom Spoiler, 12K Gold trim and No Roof. Coastal Auto Care (retro) and Capri Classic (muscle) are the specialist shops for this car.",{f:'d',why:"The closest you can get to the black-and-gold '77 Trans Am.",n:"The GTA wiki lists a Phoenix Reborn livery whose hood decal copies the real Trans Am firebird, and Imponte Sport Classic Snowflake rims like the film car's. The player said the shop hood differs from the movie one and he found no shop selling the Bandit wheels, so check both menus. Some traffic Phoenixes spawn with Special Edition-style pinstripes; he got his true-to-film car by stealing one from a driver."});
+M('bandit',"Blazin' Phoenix as the Bandit base","Imponte Blazin' Phoenix","Coastal Auto Care yard, Key Lento","Cal's prize for his last fishing challenge. It's the weed dealer's Phoenix from Unwanted Attention, which starts that mission red; I couldn't confirm whether it comes back in the colour you sprayed it.",{link:"Imponte Blazin' Phoenix",why:"Rated 5.0 speed and 5.5 acceleration, against 4.3 and 4.7 for a stock Phoenix.",n:"It's a one-off with about 20 custom parts. Preview a part before you buy it, and read the game's unique-parts warning first."});
+M('bandit',"Soaring Phoenix","Imponte Soaring Phoenix","House garage, Watson Bay","The game's own Bandit nod: a yellow '77 Phoenix with a big supercharger sticking out of the hood. Respray it black at a Pay 'n' Spray for the film look.",{f:'s',why:"Free and ready-made, but the blower stays, so the build above is closer."});
+M('grab',"Christine","Albany DriveShaft Devanity","North Leonard County","Red and white, styled on a 1958 Plymouth Fury, with red headlights. In a small garage across the yard from Butter Collins' farmhouse, north of Lake Leonida. Open the garage and it's inside.",{why:"Matches the film as found.",n:"One guide gives the plate as P05 ESD."});
+M('grab',"Dom's Charger","Bravado DriveShaft Gauntlet","Grayson, Lummox County","Rusty and supercharged, behind Sid Thompson's house near the railway tracks (one guide says an open shed by the highway, so check both). No Slim Jim or Key Cloner needed. Repair it and respray it black at the Grayson Pay 'n' Spray; the blower is already on.",{link:"DriveShaft Gauntlet",why:"Black respray and it's Toretto's car.",n:"One guide thinks the body looks more like a Challenger than a Charger."});
+M('grab',"Dom's Challenger","Bravado Devil's Rope Gauntlet","Hog Stars Garage, Ambrosia","Already black. In the biker-held Final Chapter hideout on Acacia Street.",{link:"Devil's Rope Gauntlet",why:"Also the fastest muscle car in the game."});
+M('grab',"Dom's Charger Daytona","Bravado Revenant Gauntlet","Barn, Ambrosia or Frogswater","Rusty orange '69 Gauntlet with a tall rear wing, partly restored with a supercharger, kept in a barn. One guide puts the barn in Ambrosia. Another says a red barn in Frogswater, Kelly County, across the road from the Pilot Wanted sign at McKittrick Farm: go in by the side door next to the blue container; the car is behind a wooden partition.",{f:'d',why:"Orange with the big wing, like Dom's Daytona.",n:"One guide calls it the John Wick car instead."});
+M('grab',"Dom's Chevelle","Declasse '74 Vamos","Western Capri","Red with two black stripes, and it comes with nitrous. In a closed garage at a cream two-storey mansion on a dead-end coast road. Use Break In on the brown garage door left of the entrance; the car is locked, so bring a Slim Jim.",{why:"Dom's red Chevelle from the first film.",n:"A different car from the '74 Vamos you steal for Moses."});
+M('grab',"Brian's Eclipse","Maibatsu '97 Penumbra FF","Neptune Cir, Vespucci Island","Bright green with blue graphics and the plate HAD YOU. In a villa garage in the middle of the island; expect an alarm. Check the trunk for a joke.",{link:"Brian O'Conner's Eclipse",why:"Matches the film as found.",n:"If you strip its livery, Vice Vinyl can put it back with Restore Paint Job."});
+M('grab',"Brian's Skyline","Annis Drifter Elegy","Gellhorn International Raceway","Drift-spec Elegy '90 styled on a Skyline GT-R, with taped headlights, a roll cage and one bucket seat. In the garage with yellow shutters behind the drag strip.",{why:"Ready-made drift build."});
+M('grab',"Ghostbusters","Declasse Ghosts Exposed Parkland","Fortuna St, Capri","Black and turquoise '71 wagon covered in ghosts and pumpkins, in the driveway of the Halloween house (police tape, giant skeleton on the roof). Getting in unlocks its ghost livery to buy at Vice Vinyl for other cars.",{why:"A lookalike, not a copy: the real Ecto-1 was a 1959 Cadillac.",n:"A Pay 'n' Spray registers it as a plain '71 Parkland for $10,500, and it sells for only $3,135, so keep it. One guide says it appears in Chapter 2."});
+M('grab',"Jurassic Park","Vapid Montagne XL","Chestnut Dr, Millport","Already in tour colours: yellow body, red roof, light bar and roof rack. On the lawn of a single-storey house. Locked: Slim Jim or break a window.",{why:"Matches the park tour car as found.",n:"Guides spell the plate RAWRR or RAWWRR."});
+M('grab',"Scarface","Albany Cereza Manana","Waxman Island boat ramp","Tony's red convertible at a small marina by the Vice City to Ocean Beach causeway. Unlocked, no alarm or tracker. Open the trunk before you drive off: the red tiger-print Hawaiian shirt is inside. The Little Friend is on the second floor of the Sunlite Motel, Shore Drive, Ocean Beach.",{f:'d',why:"Car, shirt and gun in one trip.",n:"One guide says the car only appears after the Sunlite Motel chainsaw scene, between 12 and 1 PM game time. See the Scarface look on the Looks tab."});
+M('grab',"Mad Max","Classique Apocalypse Stallion","Mount Kalaga National Park","Rusty, with a blower through the hood and off-road tyres, in an old barn in Lummox County. Locked, no alarm or tracker.",{f:'d',why:"The Demolition Derby set's take on the Interceptor.",n:"One report says the owner calls the cops as it rolls out and it can't be registered or repaired. The film car was a Ford Falcon."});
+M('build',"Miami Vice Testarossa (Ultimate)","'95 Grotti Cheetah","Pegassi Residences Garage, Tequesta Retreat","The Ultimate Edition Cheetah comes white with red stripes and red louvers over the rear window. Crockett's was plain white, so try removing the livery at a mod shop.",{f:'b',ch:5,why:"White Testarossa-style Cheetah.",n:"Untested on this car. Vice Vinyl can restore a removed factory livery on some one-offs, so it's worth trying."});
+M('build',"John Wick's Mustang","Anarchist Dominator","Balsero parking garage, Bayside","No one-off John Wick car. One guide's build: the Anarchist Dominator (a matte '65 Dominator with modern upgrades), painted black with the white Twin Stripe livery.",{f:'s',why:"Pairs with the John Wick look on the Looks tab.",n:"The film car is a '69 Mustang and the '65 Dominator is an earlier Mustang type, so it's a nod. Another guide names the Revenant Gauntlet as the John Wick car."});
+M('build',"Back to the Future","Dinka Blista","Mansion driveway","There's no DeLorean. The nod is a silver Blista with the plate FLX PWRD, outside a mansion with no guards; open it with a Slim Jim. It doesn't always spawn, so drive off and come back. Film look at Vice Auto Customs: grey Satin Metallic paint, 4th front splitter, 4th rear diffuser, 2nd roof.",{f:'d',why:"Closest thing to a time machine.",n:"Guides disagree on the mansion: the top one in Leonard County near Vice Beach, or one in Flamingo Park with a driveway fountain. Hitting 88 mph does nothing."});
+M('build',"Rebel Without a Cause Merc","'50 Albany Hermes","Any '50 Hermes","My match: the '50 Hermes is based on a 1949 Mercury Eight, the car James Dean drove in the film. Paint it black. Its specialist shop is the hot rod one, Stockyard Speedshop.",{f:'b',why:"Same model as the film car.",n:"Registering one costs $21,650."});
+M('build',"American Graffiti coupe","Vapid DriveShaft Hustler","Dolphin Drive, Key Lento","My match: a '32 Ford-style hot rod owned by Tommy O'Callahan, in the big circular driveway east of Jeb's Snack Bar. Respray it yellow for John Milner's deuce coupe.",{f:'b',why:"Right body style for the film car.",n:"A different car from the Red Hot Hustler at La Costa Hotel. It's a one-off, so change paint before parts."});
+const MOV_NONE = [["DeLorean","Not in the game; see Back to the Future above."],["General Lee","The '69 Gauntlet Custom is Challenger-based, so orange paint gets you an orange Challenger, not a Charger."],["KITT","No '82 Trans Am-style car found."]];
+const MOV_TIPS = [["Register it","Or it can disappear when you leave it. Moses registers your first car free (Chapter 2); later, any Pay 'n' Spray for the fee in its scan."],["Slim Jim","Opens locked doors once Moses unlocks it in Chapter 2."],["One-offs","Change paint before parts, and read the unique-parts warning first."],["Respray cost","$100 at a Pay 'n' Spray; mod shops charge by finish, from $400 gloss to $10,000 chrome."]];
+
 const GUN_INTRO = "130 unique guns (127 without the Ultimate Edition). Each is a one-off version of a standard gun with its own name, finish and slightly different stats. You can't modify them, they don't count toward 100%, and Jason and Lucia share them. Lost one? Any Ammu-Nation weapon locker has it under the base gun's Variants. You carry one version of each base gun, so picking up a variant swaps out your modded copy.";
 const CAR_INTRO = "557 vehicles: 277 base models (scan 200 with WAiNK for 100%) and 281 one-off standouts in 25 sets, which don't count. A standout is logged the moment you drive it. Register cars to keep them: Moses takes cars with no tracker, Pay 'n' Spray handles standard and Advanced trackers. Aircraft and military vehicles can't be registered.";
 const EGG_INTRO = "Easter eggs and hidden quests, with where to go and what you get. Story spoilers are blurred.";
@@ -1056,7 +1084,8 @@ const PARTS = {
  "Veteran Hunted (Bret)":["Veteran Hunted","Bret's hunting decks"],
  "UFO abduction":["The UFO encounter (the dream gives a code)","The dream puzzles","Free the alien from the bunker"],
  "The Final Flush":["Scan a No Flushers poster","Text TRUTH","Meet Dr. Merle","Get through the sewage plant"],
- "President's bunkers":["The President's bunkers",{l:"Project Rumba"}]
+ "President's bunkers":["The President's bunkers",{l:"Project Rumba"}],
+ "Smokey and the Bandit build":["Get a '77 Phoenix (Cal's Blazin' Phoenix is best)","Repair it","Body: black","Gold firebird hood: Phoenix Reborn livery, or Hood, Material, Painted","Spoiler: Custom Spoiler","Trim: 12K Gold","Wheels: Imponte Sport Classic Snowflake, gold if offered","Optional: Roof, No Roof for the tops-off look","Register it"]
 };
 const PARTS_BY_ID = {}, PART_PARENT = {};
 /* ---- Rows that are the same thing but live in two lists with their own ids. Ticking one ticks all. Ids, not titles. ---- */
@@ -1075,6 +1104,8 @@ const SAME_OF = {};
   OPT.forEach(o=>{ if(!pool[o.t]) pool[o.t]=o.id; });
   LOCS.forEach(l=>{ l.id = (l.link && pool[l.link]) || 'q-'+slug(l.g+'-'+l.t); });
   BOOSTS.forEach(b=>{ b.id = (b.link && pool[b.link]) || 'b-'+slug(b.t); });
+  CARS.forEach(c=>{ if(!pool[c.t]) pool[c.t]=c.id; });
+  MOV.forEach(m=>{ m.id = (m.link && pool[m.link]) || 'mv-'+slug(m.t); if(!pool[m.t]) pool[m.t]=m.id; });
   for(const t in PARTS){ const pid = pool[t]; if(!pid) continue;
     PARTS_BY_ID[pid] = PARTS[t].map(pt => { const lab = typeof pt==='string' ? pt : pt.l; const id = (typeof pt==='object' && pool[pt.l]) || pid+'~'+slug(lab).slice(0,32); (PART_PARENT[id] = PART_PARENT[id] || []).push(pid); return {t:lab, id}; }); }
   const lids = new Set(LOCS.map(x=>x.id));
@@ -1093,6 +1124,9 @@ const COUNTIES = [
 ["Leonard County","Ch 3","Belville, Waning Sands. 79 mapped: 40 cards, 13 flamingos, 2 meditation, 14 hoops."]
 ];
 const DISAGREE = [
+"Movie cars: guides split on whether the Revenant Gauntlet is Dom's Charger Daytona or the John Wick car, and on where its barn is.",
+"Bandit build: the GTA wiki lists Snowflake rims and a Phoenix Reborn firebird livery for the Phoenix; one player couldn't find the Bandit wheels at his shop.",
+"Scarface Manana: one guide says it's there from the start, another that it appears only after the Sunlite Motel scene.",
 "Random events: cash amounts vary a lot by guide, and several events come from one site only. Rows show the most quoted figure.",
 "No Paws Clause pays $12,500, $15,000 or $20,000 depending on the guide.",
 "Ring the Bell!: older guides say do it before Swamped; later reports say it still starts up to Tourist Trap.",
@@ -1129,6 +1163,22 @@ const DISAGREE = [
 "Hyde Island hunt cash: $20,000, $25,000 or $30,000 depending on the guide."
 ];
 const SOURCES = [
+["GTA Playbook: movie cars","https://gtaplaybook.com/gta6/answers/movie-cars/"],
+["Duuro: movie cars","https://duuro.net/blog/gta-6-movie-cars"],
+["HotCars: movie cars","https://www.hotcars.com/gta-6-movie-cars-ecto-1-batmobile-eleanor/"],
+["TikTok @the_real_mark_hogan: Bandit car build","https://www.tiktok.com/@the_real_mark_hogan/video/7713749517983583511"],
+["GTA Wiki: Phoenix","https://gta.wiki/w/Phoenix"],
+["GTABase: Blazin' Phoenix","https://www.gtabase.com/es/gta-6/vehicles/blazin-phoenix"],
+["Dexerto: '77 Imponte Phoenix","https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/77-imponte-phoenix/"],
+["xboxplay: Cal's fishing challenges","https://xboxplay.games/gta-6/gta-6-cal-aposs-fishing-challenges-all-5-locations-lures-78012"],
+["theClick: DriveShaft Famous","https://www.theclick.gg/gta-6-driveshaft-famous-vehicle-locations/"],
+["AlcastHQ: Dom's Charger","https://alcasthq.com/gta-6-doms-charger/"],
+["meowdb: '95 Grotti Cheetah","https://meowdb.com/gta6/vehicles/grotti-cheetah"],
+["GamesFuze: restore a car's original livery","https://gamesfuze.com/guides/gta-6-how-to-restore-original-car-livery/"],
+["GTABase: Hermes '50","https://www.gtabase.com/gta-6/vehicles/hermes-50"],
+["GTABase: DriveShaft Hustler","https://www.gtabase.com/de/gta-6/fahrzeuge/driveshaft-hustler"],
+["gtaboss: Gauntlet Custom '69","https://www.gtaboss.gg/gta-6/vehicles/bravado-gauntlet-custom-69"],
+["RankedBoost: car customization prices","https://rankedboost.com/gta/car-customization/"],
 ["PowerPyx: magazines, books and comics","https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/"],
 ["PowerPyx: book swaps","https://www.powerpyx.com/gta-6-all-book-swap-locations/"],
 ["Space4Games: books, magazines and swaps","https://space4games.com/en/games-en/gta-6-books-magazines-comics-locations/"],
@@ -1467,6 +1517,7 @@ function xRowHTML(x, o){
   if(x.kind==='car' && x.reg) tags += '<span class="tag">'+esc(x.reg)+'</span>';
   if(x.kind==='look' && x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
   if(x.kind==='opt' && x.sf) tags += '<span class="tag c">Strangers & Freaks</span>';
+  if(x.kind==='mov' && x.car) tags += '<span class="tag">'+esc(x.car)+'</span>';
   tags += partsTag(x.id);
   if(x.ch) tags += '<span class="tag">Ch '+x.ch+'</span>';
   if(x.who) tags += '<span class="tag">'+WHO[x.who]+' only</span>';
@@ -1498,7 +1549,19 @@ function gunsView(){
     + '</ul><p class="legend">The six Expanded Ammu-Nations, the only shops with machine guns, sniper rifles and launchers. The Fortune & Son Laird 350 ($950) is also sold at Chuck\'s Tackle & Shot and the two hunting stores. Rows tagged Shop only above name the one store that sells each one-off gun.</p></section>';
   return tabBanner('Guns', GUN_INTRO, GUNS)+'<p class="legend">Stats are out of 10: damage, accuracy, handling, range. An <b>underlined</b> number is the best of the unique guns in that class.</p>'+toolsHTML()+chipsHTML(opts,f)+(out||EMPTY)+(f==='all'||f==='shop'?shops:'');
 }
+function movieView(){
+  const opts = [['all','All'],['todo','Not done']];
+  const f = pickF(opts);
+  const keep = x => f==='all' || !isDone(x);
+  const ref = (title, rows) => '<section class="group"><h3><span>'+title+'</span></h3><ul class="ref">'+rows.map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')+'</ul></section>';
+  let out = '';
+  for(const [g,label] of MOVG){ const all = MOV.filter(m=>m.g===g); out += groupHTML(label, all.filter(keep).map(m=>xRowHTML(m)), all.filter(isDone).length+' / '+all.length); }
+  if(!out) out = EMPTY;
+  if(f==='all') out += ref('Not in the game', MOV_NONE) + ref('Keeping them', MOV_TIPS);
+  return tabBanner('Movie cars', MOV_INTRO, MOV)+toolsHTML()+chipsHTML(opts,f)+out;
+}
 function carsView(){
+  if(S.set.cv==='movie') return movieView();
   const opts = [['all','All'],['gar','Garages'],['todo','Not done'],['miss','Missable']];
   const f = pickF(opts);
   const gar = ITEMS.filter(i=>i.area==='Garages');
@@ -1646,6 +1709,7 @@ function searchView(q){
   for(const it of ITEMS) if(hit([it.t,it.d,it.n,it.area,it.m].join(' '))){ seen.add(it.id); out.push(rowHTML(it,{where:'Chapter '+it.ch+' · '+it.area})); }
   for(const g of GUNS) if(!seen.has(g.id) && hit([g.t,g.cls,g.where,g.d,g.why,g.n].join(' '))){ seen.add(g.id); out.push(xRowHTML(g,{where:g.cls+' · '+g.where})); }
   for(const c of CARS) if(!seen.has(c.id) && hit([c.t,c.g,c.where,c.d,c.why,c.n].join(' '))){ seen.add(c.id); out.push(xRowHTML(c,{where:'Car · '+c.where})); }
+  for(const m of MOV) if(!seen.has(m.id) && hit([m.t,m.car,m.where,m.d,m.why,m.n].join(' '))){ seen.add(m.id); out.push(xRowHTML(m,{where:'Movie car · '+m.where})); }
   for(const e of EGGS) if(hit([e.t,e.where,e.d,e.reward,e.n].join(' '))) out.push(xRowHTML(e,{where:'Secret · '+e.where}));
   for(const o of OPT) if(!seen.has(o.id) && hit([o.t,o.where,o.d,o.why,o.n,o.m,OG[o.g]].join(' '))){ seen.add(o.id); out.push(xRowHTML(o,{where:'Optional · '+o.where})); }
   for(const l of LOCS) if(!seen.has(l.id) && hit([l.t,l.where,l.d,l.n,LOCG[l.g][0]].join(' '))){ seen.add(l.id); out.push(xRowHTML(l,{where:LOCG[l.g][0]+' · '+l.where})); }
@@ -1661,7 +1725,7 @@ function renderNav(){
   document.getElementById('pills').innerHTML = tabs.map(t=>{
     let a, b;
     if(t==='wpn'){ a='Guns'; b=GUNS.filter(isDone).length+'/'+GUNS.length; }
-    else if(t==='veh'){ const l=CARS.concat(ITEMS.filter(i=>i.kind==='veh')); a='Cars'; b=l.filter(isDone).length+'/'+l.length; }
+    else if(t==='veh'){ let l=CARS.concat(ITEMS.filter(i=>i.kind==='veh')); const ids=new Set(l.map(x=>x.id)); l=l.concat(MOV.filter(m=>!ids.has(m.id))); a='Cars'; b=l.filter(isDone).length+'/'+l.length; }
     else if(t==='now'){ const i=hereIx(); a='Now'; b= i<0 ? 'set' : 'Ch '+ORDER[i].ch+' · '+ORDER[i].n; }
     else if(t==='plan'){ a='Plan'; b=BOOSTS.filter(isDone).length+'/'+BOOSTS.length; }
     else if(t==='opt'){ a='Optional'; b=OPT.filter(isDone).length+'/'+OPT.length; }
@@ -1673,9 +1737,14 @@ function renderNav(){
     return '<button class="pill" data-act="tab" data-k="'+t+'" aria-pressed="'+(S.set.tab===t)+'"><b>'+a+'</b><span>'+b+'</span></button>';
   }).join('');
   const isCh = /^[1-5]$/.test(S.set.tab) && !V.q;
+  const isCar = S.set.tab==='veh' && !V.q;
   const seg = document.getElementById('seg');
-  seg.hidden = !isCh;
-  seg.innerHTML = [['story','Story'],['miss','Missables'],['areas','Areas']].map(([k,l])=>'<button data-act="view" data-k="'+k+'" aria-pressed="'+(S.set.view===k)+'">'+l+'</button>').join('');
+  seg.hidden = !(isCh || isCar);
+  seg.classList.toggle('two', isCar);
+  seg.setAttribute('aria-label', isCar ? 'Cars view' : 'View');
+  seg.innerHTML = isCar
+    ? [['cars','All cars'],['movie','Movie cars']].map(([k,l])=>'<button data-act="cview" data-k="'+k+'" aria-pressed="'+((S.set.cv||'cars')===k)+'">'+l+'</button>').join('')
+    : [['story','Story'],['miss','Missables'],['areas','Areas']].map(([k,l])=>'<button data-act="view" data-k="'+k+'" aria-pressed="'+(S.set.view===k)+'">'+l+'</button>').join('');
   const a = allStats();
   document.getElementById('overall').innerHTML = '<b>'+Math.round(a.d/a.t*100)+'%</b>'+a.d+' / '+a.t;
 }
@@ -1721,6 +1790,7 @@ document.addEventListener('click', e => {
   if(act==='sp'){ el.classList.toggle('on'); e.stopPropagation(); return; }
   if(act==='tab'){ S.set.tab = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
   if(act==='view'){ S.set.view = el.dataset.k; persist(); render(); return; }
+  if(act==='cview'){ S.set.cv = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
   if(act==='gf'){ S.set.gf = el.dataset.k; persist(); render(); return; }
   if(act==='filter'){ S.set.filter = el.dataset.k; persist(); render(); return; }
   if(act==='set'){ const k = el.dataset.k; S.set[k] = S.set[k]?0:1; persist(); render(); return; }

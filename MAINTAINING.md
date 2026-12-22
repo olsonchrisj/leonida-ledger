@@ -16,7 +16,8 @@
 | `P(group, title, where, how, {...})` | 100% item lists (meditation, magazines, underwater, etc.) |
 | `B(title, stats, where, how, {...})` | Permanent stat boosts (Plan tab) |
 | `TIERS`, `MONEY_STEPS`, `EARNERS` | Plan tab money data |
-| `PARTS` | Steps of multi-part side quests, keyed by row title |
+| `MOV` (`M()`) | Movie cars sub-tab on Cars: groups in `MOVG`; `link` = a Cars row title it shares a tick with; `MOV_NONE` and `MOV_TIPS` are the reference lists |
+| `PARTS` | Steps of multi-part side quests and builds, keyed by row title |
 | `SAME` | Pairs of row ids that are the same thing in two lists, so one tick checks both. Add a pair whenever you add a row that repeats one in another tab under a different title |
 | `PCT`, `SNF` | 100% checklist counters, Strangers & Freaks |
 | `DISAGREE`, `SOURCES` | Notes tab |

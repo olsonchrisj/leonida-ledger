@@ -10,7 +10,7 @@ scripts.forEach((code, i) => { try { new vm.Script(code, { filename: 'inline-' +
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 if (!/^const CACHE='ledger-[a-z0-9]+';/.test(sw)) { bad++; console.error('sw.js first line must be const CACHE=\'ledger-<version>\';'); }
 const titles = {};
-for (const m of html.matchAll(/^(I|G|C|E|L|O|P)\((?:[^,]+),\s*"([^"]+)"/gm)) { const k = m[1] + ':' + m[2]; titles[k] = (titles[k] || 0) + 1; }
+for (const m of html.matchAll(/^(I|G|C|E|L|O|P|M)\((?:[^,]+),\s*"([^"]+)"/gm)) { const k = m[1] + ':' + m[2]; titles[k] = (titles[k] || 0) + 1; }
 for (const m of html.matchAll(/^B\("([^"]+)"/gm)) { const k = 'B:' + m[1]; titles[k] = (titles[k] || 0) + 1; }
 const dups = Object.entries(titles).filter(([, n]) => n > 1).map(([k]) => k);
 if (dups.length) console.warn('Possible duplicate titles (check they are in different areas/groups):', dups.join(', '));
