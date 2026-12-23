@@ -600,7 +600,7 @@ G('Launchers',"Deever Tech GLR40",'free',"Sunrise Motel, Tequesta","Grenade laun
 /* ---- Cars: C(group, name, where, how, [speed,accel,handling], opts) ---- */
 const CARS = [];
 function C(g, t, where, d, st, o){ o=o||{}; CARS.push({kind:'car', g, t, where, d, st:st||null, ch:o.ch||0, m:o.m||'', reg:o.reg||'', why:o.why||'', f:o.f||'', n:o.n||''}); }
-const FR='Fastest and rarest', FREE='Free and reward vehicles', MIL='Military, aircraft and boats';
+const FR='Fastest and rarest', FREE='Free and reward vehicles', MIL='Military, aircraft and boats', ARM='Bulletproof and tough';
 C(FR,"Andrew Node's Thrax","Starfish Island","Scan 10 No Flusher toilet tags around Vice Beach with WAiNK. The trail leads to a hideout; the lock code is on the back of the note by its door. Evidence there points to Andrew Node's mansion on Starfish Island (gated, so arrive by boat). White garage code 8554013.",[9.2,8.9,7.5],{reg:"$70,000 · no tracker",why:"Fastest car in the game: a supercharged Thrax with a fully upgraded engine.",n:"Randy only pays about $20,000 for it."});
 C(FR,"Black Widow Emerus","Port Vice City dockyard","Locked SCOOP shipping container. Needs the Cut-Off Tool (Chapter 3).",[8.9,8.6,8.4],{reg:"$29,900",why:"Joint second fastest, the toughest Emerus, and cheap to register.",f:'d',n:"One guide says you also need the Key Cloner; another says not."});
 C(FR,"Seaspray Emerus","North-west Capri","Locked house garage: Snap Gun for the door, Key Cloner for the car.",[8.9,8.6,8.4],{reg:"$59,900 · Advanced tracker",why:"Joint second fastest; race-spec."});
@@ -612,15 +612,19 @@ C(FR,"Royal Ruby Emerus","Vespucci Island","Small garage by the entrance of the 
 C(FR,"Purple Drank Emerus","Waxman Island","Chatfield Storage & Logistics compound; jump the gap in the fence. Check the containers if it has moved.",[8.5],{reg:"$29,900 · no tracker",why:"No tracker and pearlescent paint."});
 C(FR,"Dragon Gate Furia","Y Hotel, Ocean Beach","A guest's car at the Y Hotel valet. Key Cloner.",[8.5,8.6,7.3],{ch:4,why:"Ultra-Luxe hypercar; the stock Furia is only 7.8."});
 C(FR,"Splattered Vitello","Capri","Parked outside a paint-covered house. Key Cloner.",[8.4,8.6,8.2],{reg:"$43,750 · Advanced tracker",why:"Great acceleration and handling for street racing."});
-C(FR,"Tsunami Zorrusso","Peacock Estates","Garage at a luxury property. Key Cloner.",[8.3],{why:"Pre-modified Street Racer."});
+C(FR,"Tsunami Zorrusso","Palladia Lane, Peacock Estates","Home-bar garage of a mansion. Key Cloner (Randy, Chapter 3); alarmed. Its Advanced tracker calls the police if you drive too slowly, and a Pay 'n' Spray only registers it after Randy's Mamba GT job in Chapter 4.",[8.3],{reg:"$87,400 · Advanced tracker",why:"Pre-modified Street Racer with bulletproof tires. The windows break after a few pistol rounds."});
 C(FR,"Gold Rope Infernus","Reservoir Street, Ambrosia","Under the porch roof of a small house. Alarm and Advanced tracker; Key Cloner. Lose any wanted level straight away.",[8.3,8,6.6],{reg:"$34,750",why:"Getting in unlocks the Blingin' livery. Rear-wheel drive and a handful."});
-C(FR,"Devil's Rope Gauntlet","Hog Stars Garage, Ambrosia","Biker-held Final Chapter hideout on Acacia Street.",[8.3,8.3,6.4],{reg:"$8,500 · no tracker",why:"Fastest muscle car. Finish Randy's list first; delivering it to him loses it."});
+C(FR,"Devil's Rope Gauntlet","Hog Stars Garage, Ambrosia","Biker-held Final Chapter hideout on Acacia Street, behind Big Joe's Car Wash. Armed bikers and dogs: climb the rear ladder or a dumpster to the roof and drop through the open skylight. Unlocked, nitrous fitted.",[8.3,8.3,6.4],{reg:"$8,500 · no tracker",f:'d',why:"Fastest muscle car, with bulletproof windows. Finish Randy's list first; delivering it to him loses it.",n:"Two guides say only the windows are bulletproof; one says the body and tires are too. In one test a mod shop Full Kit broke its bulletproof windows; a wheel kit alone didn't."});
 C(FR,"Burnished Alvino","Starfish Island","Open garage on the south-east of the island, behind a brown gate under a stone archway. Two guards.",[7.6,8.3,7.9],{reg:"$9,150 · no tracker",why:"Fastest motorcycle (8.0 with engine upgrades)."});
 C(FR,"Emilio's Lectro","Rockridge, Vice City","Garage at Emilio's Auto Center. Wait for a clear street; passers-by report you.",[7.4,8.1,7.5],{reg:"$5,400 · no tracker",why:"Custom race bike, cheap to keep."});
 C(FR,"Searing Zombie Bobber","Farm Fix Meth Lab","Ground floor of the Final Chapter meth lab.",null,{why:"Fastest Final Chapter chopper."});
 C(FR,"DriveShaft Gauntlet","Grayson, Lummox County","At Sid Thompson's house.",null,{why:"A nod to Dom's Charger from Fast & Furious."});
 C(FR,"Truffade Thrax","Boone Speedway, Hamlet","On the transporters outside the speedway; reload if a different car spawns. Randy also gives you one for the Mansion Thrax job.",[8.7,8.6],{reg:"$100,000 · Advanced tracker",why:"The stock Thrax, no side quest needed."});
 C(FR,"Progen Emerus","Wealthy areas","Random spawns. Also a postgame spawn once every vehicle challenge is done.",[8.3]);
+C(ARM,"Bourbon Windsor","Sound4Sound Studio, Stockyard","Buckingham Windsor Drop on the photo set inside the studio, by the highway interchange. Hostile San4San members guard it: go in by the rear or side alley, or over the fence using the cars outside. Unlocked, no tracker. It starts with the top down, so raise the roof before a fight.",null,{reg:"$9,500 · no tracker",f:'d',why:"Bulletproof windows with the roof up, and bulletproof tires. The soft top isn't bulletproof.",n:"One guide found the tire protection hit and miss. The studio also has the San4San K17 pistol and a safe."});
+C(ARM,"Emancipator Stallion","Frogswater, west of Ambrosia","Classique Stallion in a detached wooden garage beside a farmhouse on the Frogswater loop road, Kelly County. Armed criminals hang around outside: skip the house and enter 120113 on the garage's side keypad. The code belongs to a Prison Break secret but works without it. Alarmed, no tracker.",null,{reg:"$10,650 · no tracker",why:"Bulletproof windows and tires. The open roof leaves you exposed to anyone shooting from above."});
+C(ARM,"Gunrunner Kamacho","Leonida Carrier Warehouse, Balsero","Camouflaged Canis Kamacho in the south-east garage of the warehouse on the west side of the rail yard south of Balsero. Climb the outside ladder and drop in through the roof hatch, clear the guards in the warehouse and offices, then open the shutter. Safe code 9256. No Key Cloner needed.",null,{reg:"$6,700 · no tracker",f:'d',why:"Built for crashes: reinforced bumpers, a winch and high Strength.",n:"Not bulletproof in one guide's test (the glass broke and the tires went flat); another calls it armored but untested."});
+C(ARM,"Cultivator Sandking","Industrial Weed Grow, North Mariana County","Vapid Sandking with reinforced bodywork. No Key Cloner needed.",null,{reg:"$6,300",f:'d',why:"Very durable off-road truck.",n:"One guide calls it the only bulletproof truck in the game; another lists it as tough but not bulletproof."});
 C(FREE,"Jason's '70 Ganado","McClane Garage, East Hamlet","After the story, open the shutter at the McClane Garage by Big Shots.",null,{ch:5,why:"A copy of Jason's Chapter 1 car with every mod you gave it, plus a free garage."});
 C(FREE,"Brian O'Conner's Eclipse","Vespucci Island","The Maibatsu '97 Penumbra FF in a villa garage in the middle of the island. The gate opens as you walk up; no guards. Register it.",null,{why:"Fast & Furious nod and a big step up from early cars.",n:"One guide says Moses registers it free if you get it before you meet him in Chapter 2."});
 C(FREE,"Spiderweb Coquette","Party house, Dolphin Dr, Key Lento","Garage under the trashed party house. Code 092319 from the framed photo inside. Unlocked, alarm off, standard tracker.",null,{why:"Red Coquette with a gold web finish, and the house has loot too."});
@@ -983,15 +987,22 @@ E("Cameos","Story missions","Watch for them in the story.","",{sp:"Niko Bellic i
 
 const SRC = {free:'Free find', gang:'Gang op', story:'Story or side job', shop:'Shop only', dive:'Dive', secret:'Secret', ed:'Edition bonus', unk:'Not located'};
 const GUN_CLS = ['Pistols','Revolvers','SMGs','Shotguns','Assault rifles','Marksman and small game','Sniper rifles','Machine guns','Launchers','Melee'];
-const CAR_GRP = [FR, FREE, MIL];
+const CAR_GRP = [FR, ARM, FREE, MIL];
+/* ---- Bulletproof sublist on Cars. BP = what's protected, keyed by row title ---- */
+const BP = {"Bourbon Windsor":"windows + tires","Emancipator Stallion":"windows + tires","Devil's Rope Gauntlet":"windows","Tsunami Zorrusso":"tires only"};
+const TOUGH = ["Gunrunner Kamacho","Cultivator Sandking"];
+const ARMORED_NOKEEP = [["Hauners Ridgway","1940s armored car with a turret, from the President's bunker quest. Can't be stored; it respawns in the hangar."],["Hauners Rhino tank","Mile Zero Air Station."],["Hauners APC","Mile Zero Air Station."],["'92 Mammoth Patriot","Mile Zero Air Station."],["Hauners Brigade","Armored police truck; one shows up in The Cartel Heist."],["Brute Police Riot","Police response units and Vice City International Airport."],["'99 Interstate Stockade","Armored cash trucks all over Leonida."]];
+const BP_TIPS = [["No armor for sale","None of the 14 mod shops sells bulletproof glass, tires or body armor. Only these one-offs have it."],["Safe mods","Paint, liveries and engine upgrades."],["Risky mods","A Full Kit or body kit can strip bulletproof windows, and a new tire type or wheel kit can strip bulletproof tires. Save first."],["Aiming","Aiming from the driver's seat rolls the window down."],["Still breakable","Explosives destroy them and crash damage still adds up."],["Keep them","Don't sell them or hand them to Randy: one-offs never come back."]];
+
 /* ---- Vehicle types for the Cars filter (broad groups, keyed by row title) ---- */
-const CTYPES = ['Super','Sports','Muscle','Classic','SUV and off-road','Van','Bike','Military','Helicopter','Plane','Boat'];
+const CTYPES = ['Super','Sports','Luxury','Muscle','Classic','SUV and off-road','Van','Bike','Military','Helicopter','Plane','Boat'];
 const CAR_TYPE = {};
 [['Super',["Andrew Node's Thrax","Black Widow Emerus","Seaspray Emerus","Honeycomb Emerus","Status RSX","Dante's Vitello","Dolce Vita RSX","Royal Ruby Emerus","Purple Drank Emerus","Dragon Gate Furia","Splattered Vitello","Tsunami Zorrusso","Gold Rope Infernus","Truffade Thrax","Progen Emerus","Raul's Tempesta","Y Hotel driveway cars"]],
  ['Sports',["Brian O'Conner's Eclipse","Spiderweb Coquette","Gentrifier Comet","Venturas BLVD Elegy","Moses's Sultan","Vanessa's Growler and free garage","Brian's Eclipse","Brian's Skyline"]],
- ['Muscle',["Devil's Rope Gauntlet","DriveShaft Gauntlet","Jason's '70 Ganado","Imponte Blazin' Phoenix","Ganado Retro Build (Ultimate)","Smokey and the Bandit build","Blazin' Phoenix as the Bandit base","Soaring Phoenix","Dom's Charger","Dom's Challenger","Dom's Charger Daytona","Dom's Chevelle","Mad Max","John Wick's Mustang"]],
+ ['Luxury',["Bourbon Windsor"]],
+ ['Muscle',["Emancipator Stallion","Devil's Rope Gauntlet","DriveShaft Gauntlet","Jason's '70 Ganado","Imponte Blazin' Phoenix","Ganado Retro Build (Ultimate)","Smokey and the Bandit build","Blazin' Phoenix as the Bandit base","Soaring Phoenix","Dom's Charger","Dom's Challenger","Dom's Charger Daytona","Dom's Chevelle","Mad Max","John Wick's Mustang"]],
  ['Classic',["'55 Vapid Stanier","Mamba GT (Ultimate)","Wyman's classics (Ultimate)","Dale Mamba key location","'95 Grotti Cheetah (Ultimate)","Christine","Ghostbusters","Scarface","Miami Vice Testarossa (Ultimate)","Rebel Without a Cause Merc","American Graffiti coupe"]],
- ['SUV and off-road',["AudaCity Sandking","Dubster","'82 Crawler","'67 Dominator Buggy (Ultimate)","Jurassic Park"]],
+ ['SUV and off-road',["Gunrunner Kamacho","Cultivator Sandking","AudaCity Sandking","Dubster","'82 Crawler","'67 Dominator Buggy (Ultimate)","Jurassic Park"]],
  ['Van',["Circles of Hell Youga"]],
  ['Bike',["Burnished Alvino","Emilio's Lectro","Searing Zombie Bobber","Malibu Zombie Bobber","Dinka Enduro (Ultimate)","Sanchez and Manchez","KD's SFB 1000"]],
  ['Military',["Hauners Ridgway","Hauners Rhino tank","Military vehicles"]],
@@ -1156,6 +1167,7 @@ const COUNTIES = [
 ["Leonard County","Ch 3","Belville, Waning Sands. 79 mapped: 40 cards, 13 flamingos, 2 meditation, 14 hoops."]
 ];
 const DISAGREE = [
+"Bulletproof cars: guides split on whether the Devil's Rope Gauntlet's body and tires are bulletproof or just its windows, on the Bourbon Windsor's tires, and on whether the Gunrunner Kamacho and Cultivator Sandking stop bullets at all.",
 "Movie cars: guides split on whether the Revenant Gauntlet is Dom's Charger Daytona or the John Wick car, and on where its barn is.",
 "Bandit build: the GTA wiki lists Snowflake rims and a Phoenix Reborn firebird livery for the Phoenix; one player couldn't find the Bandit wheels at his shop.",
 "Scarface Manana: one guide says it's there from the start, another that it appears only after the Sunlite Motel scene.",
@@ -1195,6 +1207,10 @@ const DISAGREE = [
 "Hyde Island hunt cash: $20,000, $25,000 or $30,000 depending on the guide."
 ];
 const SOURCES = [
+["gtaboss: bulletproof cars","https://www.gtaboss.gg/gta-6/guides/gta-6-bulletproof-cars"],
+["KeenGamer: bulletproof car locations","https://www.keengamer.com/articles/guides/gta-6-all-bulletproof-car-locations-and-how-to-get-them/"],
+["RankedBoost: bulletproof cars","https://rankedboost.com/gta/bulletproof-cars/"],
+["ComicBook: every bulletproof car","https://comicbook.com/gaming/list/every-bulletproof-car-in-gta-6-and-where-to-find-them/"],
 ["AlcastHQ: Freddie's Dubsta","https://alcasthq.com/gta-6-freddies-dubsta/"],
 ["Dexerto: Freddie's Dubsta","https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/freddies-dubsta/"],
 ["Dexerto: supercars","https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/"],
@@ -1550,6 +1566,8 @@ function xRowHTML(x, o){
     if(x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
     const b = BEST[x.cls]; if(b && b.n>2 && x.tot && Math.abs(x.tot-b.tot)<0.001) tags += '<span class="tag c">Top stats in class</span>';
   }
+  if(x.kind==='car' && BP[x.t]) tags += '<span class="tag c">Bulletproof: '+BP[x.t]+'</span>';
+  if(x.kind==='car' && TOUGH.includes(x.t)) tags += '<span class="tag">Tough, not bulletproof</span>';
   if(x.kind==='car' && x.reg) tags += '<span class="tag">'+esc(x.reg)+'</span>';
   if(x.kind==='look' && x.price) tags += '<span class="tag">'+esc(x.price)+'</span>';
   if(x.kind==='opt' && x.sf) tags += '<span class="tag c">Strangers & Freaks</span>';
@@ -1604,10 +1622,18 @@ function movieView(){
 }
 function carsView(){
   if(S.set.cv==='movie') return movieView();
-  const opts = [['all','All'],['gar','Garages'],['todo','Not done'],['miss','Missable']];
+  const opts = [['all','All'],['bp','Bulletproof'],['gar','Garages'],['todo','Not done'],['miss','Missable']];
   const f = pickF(opts);
   const gar = ITEMS.filter(i=>i.area==='Garages');
   const story = ITEMS.filter(i=>i.kind==='veh' && i.area!=='Garages');
+  if(f==='bp'){
+    const ref = (title, rows) => '<section class="group"><h3><span>'+title+'</span></h3><ul class="ref">'+rows.map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')+'</ul></section>';
+    const bp = Object.keys(BP).map(t=>CARS.find(c=>c.t===t)), tough = TOUGH.map(t=>CARS.find(c=>c.t===t));
+    const body = groupHTML('Bulletproof, yours to keep', bp.map(c=>xRowHTML(c)), bp.filter(isDone).length+' / '+bp.length)
+      + groupHTML('Tough, not bulletproof', tough.map(c=>xRowHTML(c)), tough.filter(isDone).length+' / '+tough.length)
+      + ref('Armored, but you can\'t keep them', ARMORED_NOKEEP) + ref('Keeping the protection', BP_TIPS);
+    return tabBanner('Cars', CAR_INTRO, CARS.concat(gar, story))+toolsHTML()+chipsHTML(opts,f)+'<p class="legend">Bulletproof parts stop gunfire only. Best first pick: the Bourbon Windsor (windows and tires, no tracker); fastest: the Devil\'s Rope Gauntlet.</p>'+body;
+  }
   const ct = typeList(CARS.concat(story)), ty = (f!=='gar' && ct.some(r=>r[0]===S.set.ct)) ? S.set.ct : '';
   const keep = x => (f==='all' || f==='gar' || (f==='todo' && !isDone(x)) || (f==='miss' && x.m)) && (!ty || typeOf(x)===ty);
   const garLegend = '<p class="legend">20 garages. The eight bought in the Vice City Real Estate app (after Daily Driver) cost $160,000 together and earn Little Boxes. KeenGamer says that price is after a 20% BuckMe Gold discount, unlocked at $100,000 in Family Savings, so it may pay to hit that first. Safehouses add no garage spaces.</p>';
