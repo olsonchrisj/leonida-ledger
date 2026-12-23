@@ -94,6 +94,20 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 
 .group{margin-top:22px}
 .group>h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-family:var(--text);font-weight:600;margin-bottom:8px}
+.group>h3>span{flex:1;min-width:0}
+.banner h2[data-act]{display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:6px}
+.banner h2[data-act]::after{content:"";flex:0 0 auto;width:8px;height:8px;margin-left:auto;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.banner.collapsed h2[data-act]::after{transform:rotate(-45deg)}
+.banner h2[data-act]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.banner.collapsed .base,.banner.collapsed + p.legend{display:none}
+.group>h3[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:6px}
+.group>h3[data-act]::after{content:"";flex:0 0 auto;align-self:center;width:7px;height:7px;margin:0 4px 3px 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.group.collapsed>h3[data-act]::after{transform:rotate(-45deg);margin-bottom:0}
+.group>h3[data-act]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.group.collapsed>:not(h3){display:none}
+.group.collapsed>h3{margin-bottom:0}
+@media (prefers-reduced-motion: reduce){.group>h3[data-act]::after,.banner h2[data-act]::after{transition:none}}
+.chip .n{margin-left:5px;opacity:.7;font-variant-numeric:tabular-nums}
 .group>h3 em{font-style:normal;font-size:12px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .row{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 12px 4px 4px;min-width:0}
@@ -617,7 +631,7 @@ C(FREE,"AudaCity Sandking","Papa Audacity","Reward for Quit Your Job, Sell Your 
 C(FREE,"Raul's Tempesta","Randy","Gift after Delivery Day, with the Domestic Timbers garage.",[8.1],{ch:3});
 C(FREE,"Mamba GT (Ultimate)","Wyman's scrapyard, east of Capri","Scan four wrecked '64 Mamba GTs (Kelly County and near Bonanza), then pay Wyman $1,500.",[7.8],{ch:2});
 C(FREE,"Imponte Blazin' Phoenix","Coastal Auto Care yard, Key Lento","Reward for Cal's fifth and last fishing challenge, a big cobia off Ocean Beach. Talk to Joey at Coastal Auto Care and the car is in the yard. Its garage, Scuttlebutt Drive, unlocks separately: Cal texts you where it is.",[5,5.5,3.4],{why:"Jason's Phoenix from Unwanted Attention, quicker than a stock '77 Phoenix (5.0 speed and 5.5 acceleration against 4.3 and 4.7). The best base for the Bandit build on the Movie cars tab."});
-C(FREE,"Dubster","Freddie","Reported reward for Retest Freddie's Defenses.",null,{f:'s'});
+C(FREE,"Dubster","Freddie's bunker, North Leonard County","Freddie's Dubsta: a custom Benefactor Dubsta in the garage of his fenced bunker compound on the north-west shore of Lake Leonida. It's yours after the second break-in (Retest Freddie's Defenses), whether you stay or leave. No tracker.",[6.5,7.6,3.9],{why:"Blinged-up luxury SUV, quick for its size."});
 C(FREE,"Gentrifier Comet","South Salton, Vice City","Throw the egg from the Bluegrass radio tower (see A literal Easter egg in Secrets). In Chapter 3, wreck the Kitty Litter lab in the motel on SW 7th Ave by Slator Towing, leave, and come back the next day. The Comet is parked outside.",[7.7,8,7.5],{reg:"No tracker",ch:3,why:"One of a kind yellow Pfister. It never comes back if you sell or wreck it.",f:'d',n:"One guide leaves out the lab and the day's wait."});
 C(FREE,"Venturas BLVD Elegy","GTA+ Crosstown Garage","GTA+ member reward from Chapter 3.",null,{ch:3,why:"GTA+ only."});
 C(FREE,"'55 Vapid Stanier","Shore Court Garage, Ocean Beach","Vintage Vice City Pack pre-order bonus.",null,{ch:3});
@@ -970,6 +984,24 @@ E("Cameos","Story missions","Watch for them in the story.","",{sp:"Niko Bellic i
 const SRC = {free:'Free find', gang:'Gang op', story:'Story or side job', shop:'Shop only', dive:'Dive', secret:'Secret', ed:'Edition bonus', unk:'Not located'};
 const GUN_CLS = ['Pistols','Revolvers','SMGs','Shotguns','Assault rifles','Marksman and small game','Sniper rifles','Machine guns','Launchers','Melee'];
 const CAR_GRP = [FR, FREE, MIL];
+/* ---- Vehicle types for the Cars filter (broad groups, keyed by row title) ---- */
+const CTYPES = ['Super','Sports','Muscle','Classic','SUV and off-road','Van','Bike','Military','Helicopter','Plane','Boat'];
+const CAR_TYPE = {};
+[['Super',["Andrew Node's Thrax","Black Widow Emerus","Seaspray Emerus","Honeycomb Emerus","Status RSX","Dante's Vitello","Dolce Vita RSX","Royal Ruby Emerus","Purple Drank Emerus","Dragon Gate Furia","Splattered Vitello","Tsunami Zorrusso","Gold Rope Infernus","Truffade Thrax","Progen Emerus","Raul's Tempesta","Y Hotel driveway cars"]],
+ ['Sports',["Brian O'Conner's Eclipse","Spiderweb Coquette","Gentrifier Comet","Venturas BLVD Elegy","Moses's Sultan","Vanessa's Growler and free garage","Brian's Eclipse","Brian's Skyline"]],
+ ['Muscle',["Devil's Rope Gauntlet","DriveShaft Gauntlet","Jason's '70 Ganado","Imponte Blazin' Phoenix","Ganado Retro Build (Ultimate)","Smokey and the Bandit build","Blazin' Phoenix as the Bandit base","Soaring Phoenix","Dom's Charger","Dom's Challenger","Dom's Charger Daytona","Dom's Chevelle","Mad Max","John Wick's Mustang"]],
+ ['Classic',["'55 Vapid Stanier","Mamba GT (Ultimate)","Wyman's classics (Ultimate)","Dale Mamba key location","'95 Grotti Cheetah (Ultimate)","Christine","Ghostbusters","Scarface","Miami Vice Testarossa (Ultimate)","Rebel Without a Cause Merc","American Graffiti coupe"]],
+ ['SUV and off-road',["AudaCity Sandking","Dubster","'82 Crawler","'67 Dominator Buggy (Ultimate)","Jurassic Park"]],
+ ['Van',["Circles of Hell Youga"]],
+ ['Bike',["Burnished Alvino","Emilio's Lectro","Searing Zombie Bobber","Malibu Zombie Bobber","Dinka Enduro (Ultimate)","Sanchez and Manchez","KD's SFB 1000"]],
+ ['Military',["Hauners Ridgway","Hauners Rhino tank","Military vehicles"]],
+ ['Helicopter',["Bottcher Buzzard","Buckingham Maverick","Atlantic Volatus","Nagasaki Sea Sparrow"]],
+ ['Plane',["P-996 Lazer","Mammoth Dodo","Buckingham Luxor","Pilot Pete's airfield"]],
+ ['Boat',["Crest Kayak (Ultimate)","Huntress (Kenton's boat)","Shitzu Squalo (Ultimate)"]]
+].forEach(([ty,ts])=>ts.forEach(t=>{ CAR_TYPE[t]=ty; }));
+const typeOf = x => CAR_TYPE[x.t] || '';
+function typeList(rows){ return CTYPES.map(t=>[t,t,rows.filter(r=>typeOf(r)===t).length]).filter(r=>r[2]); }
+
 /* ---- Movie cars: one-offs that copy film cars, and builds you can make. g: bandit | grab | build. link = title of a Cars row it shares a tick with ---- */
 const MOV = [];
 function M(g, t, car, where, d, o){ o=o||{}; MOV.push({kind:'mov', g, t, car, where, d, why:o.why||'', f:o.f||'', n:o.n||'', ch:o.ch||0, link:o.link||''}); }
@@ -1163,6 +1195,10 @@ const DISAGREE = [
 "Hyde Island hunt cash: $20,000, $25,000 or $30,000 depending on the guide."
 ];
 const SOURCES = [
+["AlcastHQ: Freddie's Dubsta","https://alcasthq.com/gta-6-freddies-dubsta/"],
+["Dexerto: Freddie's Dubsta","https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/freddies-dubsta/"],
+["Dexerto: supercars","https://www.dexerto.com/wikis/gta-6/vehicles/cars/supercars/"],
+["Dexerto: '70 Vapid Ganado","https://www.dexerto.com/wikis/gta-6/vehicles/cars/muscle-cars/70-vapid-ganado/"],
 ["GTA Playbook: movie cars","https://gtaplaybook.com/gta6/answers/movie-cars/"],
 ["Duuro: movie cars","https://duuro.net/blog/gta-6-movie-cars"],
 ["HotCars: movie cars","https://www.hotcars.com/gta-6-movie-cars-ecto-1-batmobile-eleanor/"],
@@ -1469,7 +1505,7 @@ function bannerHTML(ch){
 }
 function toolsHTML(){
   const b = (k,l) => '<button class="tog" data-act="set" data-k="'+k+'" aria-pressed="'+(!!S.set[k])+'">'+l+'</button>';
-  return '<div class="tools">'+b('detail','Show details')+b('spoil','Show spoilers')+b('hide','Hide done')+'</div>';
+  return '<div class="tools">'+b('detail','Show details')+b('spoil','Show spoilers')+b('hide','Hide done')+'<button class="tog" data-act="grpall" id="grpall">Collapse all</button></div>';
 }
 function groupHTML(title, rows, extra){
   const html = rows.join('');
@@ -1531,6 +1567,9 @@ function xRowHTML(x, o){
   const det = open ? ((x.d?'<div class="d">'+esc(x.d)+'</div>':'')+(x.n?'<div class="nt">'+esc(x.n)+'</div>':'')+(x.sp?'<div class="d">'+spoilHTML(x.sp)+'</div>':'')+partsHTML(x.id)) : (x.sp && !x.d ? '<div class="d">'+spoilHTML(x.sp)+'</div>' : '');
   return '<li class="row'+(done?' done':'')+(x.m?' m':'')+'" data-id="'+x.id+'"><button class="chk" data-act="tick" aria-pressed="'+done+'" aria-label="Mark done: '+esc(x.t)+'"><i></i></button><div class="body" data-act="open" role="button" tabindex="0" aria-expanded="'+(!!open)+'"><div class="ch-tag">'+esc(o.where || x.where)+'</div><div class="t">'+esc(x.t)+'</div><div class="tags">'+tags+'</div>'+why+st+last+det+'</div></li>';
 }
+function typeChipsHTML(act, list, cur, label){
+  return '<div class="chips" role="group" aria-label="'+label+'"><button class="chip" data-act="'+act+'" data-k="" aria-pressed="'+(!cur)+'">All types</button>'+list.map(([k,l,n])=>'<button class="chip" data-act="'+act+'" data-k="'+esc(k)+'" aria-pressed="'+(cur===k)+'">'+esc(l)+'<span class="n">'+n+'</span></button>').join('')+'</div>';
+}
 function chipsHTML(opts, f){ return '<div class="chips" role="group" aria-label="Filter">'+opts.map(([k,l])=>'<button class="chip" data-act="gf" data-k="'+k+'" aria-pressed="'+(f===k)+'">'+l+'</button>').join('')+'</div>'; }
 function pickF(opts){ const f = S.set.gf || 'all'; return opts.some(o=>o[0]===f) ? f : 'all'; }
 function tabBanner(title, intro, list){
@@ -1542,23 +1581,26 @@ function gunsView(){
   const opts = [['all','All'],['miss','Missable'],['todo','Not done'],['free','Free finds'],['gang','Gang ops'],['shop','Shops']];
   const f = pickF(opts);
   const keep = g => f==='all' || (f==='miss' && g.m) || (f==='todo' && !isDone(g)) || (f==='free' && ['free','dive','secret','story','ed'].includes(g.src)) || (f==='shop' && g.src==='shop') || (f==='gang' && g.src==='gang');
+  const gts = GUN_CLS.map(c=>[c, c==='Marksman and small game' ? 'Marksman' : c, GUNS.filter(g=>g.cls===c).length]);
+  const gt = GUN_CLS.includes(S.set.gt) ? S.set.gt : '';
   let out = '';
-  for(const c of GUN_CLS){ const all = GUNS.filter(g=>g.cls===c); out += groupHTML(c, all.filter(keep).map(g=>xRowHTML(g)), all.filter(isDone).length+' / '+all.length); }
+  for(const c of GUN_CLS){ if(gt && c!==gt) continue; const all = GUNS.filter(g=>g.cls===c); out += groupHTML(c, all.filter(keep).map(g=>xRowHTML(g)), all.filter(isDone).length+' / '+all.length); }
   const shops = '<section class="group"><h3><span>Where to buy heavy guns</span></h3><ul class="ref">'
     + [["Woodhatch","Capri, Mariana County"],["Big Shots","East Hamlet"],["Phil's Ammu-Nation","Southside, Vice City"],["Black Eagle","Balsero (Griffin range next door)"],["Iron & Oak","Stockyard"],["Prestige Firearms","North Ocean Beach"]].map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')
     + '</ul><p class="legend">The six Expanded Ammu-Nations, the only shops with machine guns, sniper rifles and launchers. The Fortune & Son Laird 350 ($950) is also sold at Chuck\'s Tackle & Shot and the two hunting stores. Rows tagged Shop only above name the one store that sells each one-off gun.</p></section>';
-  return tabBanner('Guns', GUN_INTRO, GUNS)+'<p class="legend">Stats are out of 10: damage, accuracy, handling, range. An <b>underlined</b> number is the best of the unique guns in that class.</p>'+toolsHTML()+chipsHTML(opts,f)+(out||EMPTY)+(f==='all'||f==='shop'?shops:'');
+  return tabBanner('Guns', GUN_INTRO, GUNS)+'<p class="legend">Stats are out of 10: damage, accuracy, handling, range. An <b>underlined</b> number is the best of the unique guns in that class.</p>'+toolsHTML()+chipsHTML(opts,f)+typeChipsHTML('wtype', gts, gt, 'Gun type')+(out||EMPTY)+(f==='all'||f==='shop'?shops:'');
 }
 function movieView(){
   const opts = [['all','All'],['todo','Not done']];
   const f = pickF(opts);
-  const keep = x => f==='all' || !isDone(x);
+  const mt = typeList(MOV), ty = mt.some(r=>r[0]===S.set.ct) ? S.set.ct : '';
+  const keep = x => (f==='all' || !isDone(x)) && (!ty || typeOf(x)===ty);
   const ref = (title, rows) => '<section class="group"><h3><span>'+title+'</span></h3><ul class="ref">'+rows.map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')+'</ul></section>';
   let out = '';
   for(const [g,label] of MOVG){ const all = MOV.filter(m=>m.g===g); out += groupHTML(label, all.filter(keep).map(m=>xRowHTML(m)), all.filter(isDone).length+' / '+all.length); }
   if(!out) out = EMPTY;
   if(f==='all') out += ref('Not in the game', MOV_NONE) + ref('Keeping them', MOV_TIPS);
-  return tabBanner('Movie cars', MOV_INTRO, MOV)+toolsHTML()+chipsHTML(opts,f)+out;
+  return tabBanner('Movie cars', MOV_INTRO, MOV)+toolsHTML()+chipsHTML(opts,f)+typeChipsHTML('ctype', mt, ty, 'Vehicle type')+out;
 }
 function carsView(){
   if(S.set.cv==='movie') return movieView();
@@ -1566,9 +1608,11 @@ function carsView(){
   const f = pickF(opts);
   const gar = ITEMS.filter(i=>i.area==='Garages');
   const story = ITEMS.filter(i=>i.kind==='veh' && i.area!=='Garages');
-  const keep = x => f==='all' || f==='gar' || (f==='todo' && !isDone(x)) || (f==='miss' && x.m);
-  let out = '<p class="legend">20 garages. The eight bought in the Vice City Real Estate app (after Daily Driver) cost $160,000 together and earn Little Boxes. KeenGamer says that price is after a 20% BuckMe Gold discount, unlocked at $100,000 in Family Savings, so it may pay to hit that first. Safehouses add no garage spaces.</p>';
-  out += groupHTML('Garages', gar.filter(keep).map(i=>rowHTML(i,{where:'Chapter '+i.ch})), gar.filter(isDone).length+' / '+gar.length);
+  const ct = typeList(CARS.concat(story)), ty = (f!=='gar' && ct.some(r=>r[0]===S.set.ct)) ? S.set.ct : '';
+  const keep = x => (f==='all' || f==='gar' || (f==='todo' && !isDone(x)) || (f==='miss' && x.m)) && (!ty || typeOf(x)===ty);
+  const garLegend = '<p class="legend">20 garages. The eight bought in the Vice City Real Estate app (after Daily Driver) cost $160,000 together and earn Little Boxes. KeenGamer says that price is after a 20% BuckMe Gold discount, unlocked at $100,000 in Family Savings, so it may pay to hit that first. Safehouses add no garage spaces.</p>';
+  let out = '';
+  if(!ty) out += groupHTML('Garages', gar.filter(keep).map(i=>rowHTML(i,{where:'Chapter '+i.ch})), gar.filter(isDone).length+' / '+gar.length).replace('</h3>', '</h3>'+garLegend);
   if(f!=='gar'){
     for(const g of CAR_GRP){ const all = CARS.filter(c=>c.g===g); out += groupHTML(g, all.filter(keep).map(c=>xRowHTML(c)), all.filter(isDone).length+' / '+all.length); }
     out += groupHTML('Story and chapter vehicles', story.filter(keep).map(i=>rowHTML(i,{where:'Chapter '+i.ch+' · '+i.area})), story.filter(isDone).length+' / '+story.length);
@@ -1576,7 +1620,7 @@ function carsView(){
       + [["Key Cloner","From Steal the Zorrusso for Randy (Ch 3)"],["Snap Gun","Yasmani, for your first jewelry piece (Ch 3)"],["Cut-Off Tool","Chapter 3; opens SCOOP containers"],["Advanced trackers","Registrable after Randy's Dale Mamba job"]].map(s=>'<li><span><b>'+esc(s[0])+'</b></span><span>'+esc(s[1])+'</span></li>').join('')
       + '</ul></section>';
   }
-  return tabBanner('Cars', CAR_INTRO, CARS.concat(gar, story))+'<p class="legend">Speed, acceleration and handling are the in-game ratings out of 10.</p>'+toolsHTML()+chipsHTML(opts,f)+out;
+  return tabBanner('Cars', CAR_INTRO, CARS.concat(gar, story))+'<p class="legend">Speed, acceleration and handling are the in-game ratings out of 10.</p>'+toolsHTML()+chipsHTML(opts,f)+(f==='gar' ? '' : typeChipsHTML('ctype', ct, ty, 'Vehicle type'))+out;
 }
 function eggsView(){
   const opts = [['all','All'],['reward','With rewards'],['todo','Not done']];
@@ -1694,7 +1738,7 @@ function pctView(){
   return out;
 }
 function notesView(){
-  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Parts:</b> side quests with several steps show a parts count. Open the row to tick each step; the quest ticks itself when every part is done.</li><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
+  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Collapse:</b> tap a section heading, or the page title, to fold it. Collapse all folds the whole page, and the app remembers what you folded. Guns and Cars have a type row under the filters.</li><li><b>Parts:</b> side quests with several steps show a parts count. Open the row to tick each step; the quest ticks itself when every part is done.</li><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
    + '<section class="note-sec"><h3>Game updates</h3><ul><li><b>As of Dec 20:</b> no new update since Dec 8. Still reported: Raul\'s Chapter 4 call never arriving for some players, and bought clothes vanishing from the wardrobe. Autosave still misses at times, so save by hand before long missions.</li><li><b>Dec 8 (930.087.001, 1.003.001 on PS5):</b> fixes Fully Catered listing twice and crashing, Power Play\'s photos and whiteboard, and The Cartel Heist losing the explosive bags after a death. Better autosave, Wanted levels applied correctly, Joey\'s Mod Shop soft-lock fixed.</li><li><b>Nov 30:</b> 117 fixes. Stuck optional missions and story missions that never appeared, the switch after Missing Tourists, the It\'s a Date! blip, the stunt-jump reward not unlocking, BuckMe interest, Chapter 2 time of day, and Ultimate Edition items missing from stores. If Fully Catered shows twice, restart the game.</li><li><b>Nov 23:</b> seven fixes, mainly autosave.</li><li>No patch so far has changed what is missable. Update before you chase 100%.</li></ul></section>'
    + '<section class="note-sec"><h3>Where guides disagree</h3><ul>'+DISAGREE.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></section>'
    + '<section class="note-sec"><h3>Sources</h3><ul>'+SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join('')+'</ul><p class="foot">Compiled from fan guides in December 2026, rewritten in short form. Last checked December 20, 2026. Unofficial; not affiliated with Rockstar or Take-Two.</p></section>'
@@ -1748,6 +1792,22 @@ function renderNav(){
   const a = allStats();
   document.getElementById('overall').innerHTML = '<b>'+Math.round(a.d/a.t*100)+'%</b>'+a.d+' / '+a.t;
 }
+function groupScope(){ const t = S.set.tab; return t==='veh' ? 'veh:'+(S.set.cv||'cars') : /^[1-5]$/.test(t) ? t+':'+S.set.view : t; }
+function wireGroups(){
+  const btn = document.getElementById('grpall');
+  if(V.q.trim().length>=2){ if(btn) btn.hidden = true; return; }
+  const col = S.set.col || {}, sc = groupScope();
+  let open = 0, n = 0;
+  document.querySelectorAll('#main section.banner h2, #main section.group > h3').forEach(hd=>{
+    const isB = hd.tagName==='H2', sp = isB ? hd : hd.querySelector('span'); if(!sp) return;
+    if(isB && !hd.closest('section').querySelector('.base')) return;
+    const k = sc+'|'+(isB ? '#intro' : sp.textContent), c = !!col[k];
+    hd.dataset.act = 'grp'; hd.dataset.k = k; hd.setAttribute('role','button'); hd.tabIndex = 0; hd.setAttribute('aria-expanded', String(!c));
+    hd.closest('section').classList.toggle('collapsed', c);
+    n++; if(!c) open++;
+  });
+  if(btn){ btn.hidden = n<2; btn.textContent = open ? 'Collapse all' : 'Expand all'; }
+}
 function render(){
   const y = window.scrollY;
   document.body.classList.toggle('show-sp', !!S.set.spoil);
@@ -1766,6 +1826,7 @@ function render(){
   else if(S.set.tab==='notes') h = notesView();
   else { const ch = +S.set.tab; h = S.set.view==='miss' ? missView(ch) : S.set.view==='areas' ? areasView(ch) : storyView(ch); }
   main.innerHTML = h;
+  wireGroups();
   const sy = document.getElementById('sync');
   if(sy) sy.textContent = dbReady ? 'Saved to your account and to this device.' : 'Saved on this device.';
   window.scrollTo(0,y);
@@ -1790,6 +1851,10 @@ document.addEventListener('click', e => {
   if(act==='sp'){ el.classList.toggle('on'); e.stopPropagation(); return; }
   if(act==='tab'){ S.set.tab = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
   if(act==='view'){ S.set.view = el.dataset.k; persist(); render(); return; }
+  if(act==='grp'){ const k = el.dataset.k; S.set.col = S.set.col || {}; if(S.set.col[k]) delete S.set.col[k]; else S.set.col[k] = 1; persist(); wireGroups(); return; }
+  if(act==='grpall'){ const hs = [...document.querySelectorAll('#main [data-act="grp"]')]; const anyOpen = hs.some(x=>!x.closest('section').classList.contains('collapsed')); S.set.col = S.set.col || {}; hs.forEach(x=>{ if(anyOpen) S.set.col[x.dataset.k] = 1; else delete S.set.col[x.dataset.k]; }); persist(); wireGroups(); return; }
+  if(act==='wtype'){ S.set.gt = el.dataset.k; persist(); render(); return; }
+  if(act==='ctype'){ S.set.ct = el.dataset.k; persist(); render(); return; }
   if(act==='cview'){ S.set.cv = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
   if(act==='gf'){ S.set.gf = el.dataset.k; persist(); render(); return; }
   if(act==='filter'){ S.set.filter = el.dataset.k; persist(); render(); return; }
