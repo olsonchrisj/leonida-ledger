@@ -18,6 +18,7 @@
 | `TIERS`, `MONEY_STEPS`, `EARNERS` | Plan tab money data |
 | `MOV` (`M()`) | Movie cars sub-tab on Cars: groups in `MOVG`; `link` = a Cars row title it shares a tick with; `MOV_NONE` and `MOV_TIPS` are the reference lists |
 | `BP`, `TOUGH`, `ARMORED_NOKEEP`, `BP_TIPS` | Bulletproof filter on Cars: `BP` maps a Cars row title to what is protected; `TOUGH` lists durable cars that are not bulletproof |
+| `BF`, `BTABS`, `BTPL` | Build planner (Cars > Builds): `BF` lists the mod shop fields by menu tab with low-end guide prices; `BTPL` holds the movie build templates. Saved builds are in `S.builds` and in the backup code |
 | `CAR_TYPE` | Vehicle type for the Cars type filter, keyed by row title (Cars, story vehicles and Movie cars). Give every new vehicle row a type |
 | `PARTS` | Steps of multi-part side quests and builds, keyed by row title |
 | `SAME` | Pairs of row ids that are the same thing in two lists, so one tick checks both. Add a pair whenever you add a row that repeats one in another tab under a different title |

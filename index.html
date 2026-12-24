@@ -107,6 +107,26 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 .group.collapsed>:not(h3){display:none}
 .group.collapsed>h3{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){.group>h3[data-act]::after,.banner h2[data-act]::after{transition:none}}
+.bform{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.bfield{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+.bfield input,.bfield select,.bfield textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 15px var(--text)}
+.bfield textarea{resize:vertical}
+.bsec{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}
+.bsec>summary{min-height:46px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}
+.bsec>summary::-webkit-details-marker{display:none}
+.bsec>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg)}
+.bsec[open]>summary::after{transform:rotate(45deg)}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px 0 14px}
+@media (max-width:360px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bchk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.bchk input{width:20px;height:20px;accent-color:var(--accent)}
+.bact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.bq{font-size:14px;font-weight:600}
+.tog.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.tog.danger{border-color:var(--hot,#ff4f8b);color:var(--hot,#ff4f8b)}
+.build .bmeta{margin-top:0}
+.build .parts-h{margin-top:12px}
+.parts small.bp{color:var(--muted);font-variant-numeric:tabular-nums}
 .chip .n{margin-left:5px;opacity:.7;font-variant-numeric:tabular-nums}
 .group>h3 em{font-style:normal;font-size:12px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -1207,6 +1227,9 @@ const DISAGREE = [
 "Hyde Island hunt cash: $20,000, $25,000 or $30,000 depending on the guide."
 ];
 const SOURCES = [
+["KeenGamer: car customization and upgrades","https://www.keengamer.com/articles/guides/gta-6-best-car-customization-and-upgrades-guide/"],
+["Gfinity: mod shops guide","https://www.gfinityesports.com/article/gta-6-mod-shops-guide-all-locations-upgrades-and-specialties"],
+["gtaboss: car customization","https://www.gtaboss.gg/gta-6/guides/gta-6-car-customization"],
 ["gtaboss: bulletproof cars","https://www.gtaboss.gg/gta-6/guides/gta-6-bulletproof-cars"],
 ["KeenGamer: bulletproof car locations","https://www.keengamer.com/articles/guides/gta-6-all-bulletproof-car-locations-and-how-to-get-them/"],
 ["RankedBoost: bulletproof cars","https://rankedboost.com/gta/bulletproof-cars/"],
@@ -1620,7 +1643,71 @@ function movieView(){
   if(f==='all') out += ref('Not in the game', MOV_NONE) + ref('Keeping them', MOV_TIPS);
   return tabBanner('Movie cars', MOV_INTRO, MOV)+toolsHTML()+chipsHTML(opts,f)+typeChipsHTML('ctype', mt, ty, 'Vehicle type')+out;
 }
+function buildCardHTML(b){
+  const steps = buildSteps(b), ticks = b.s || {};
+  const isD = s => ticks[s.k]===s.v;
+  const done = steps.filter(isD).length, est = steps.reduce((a,s)=>a+s.e,0), left = steps.filter(s=>!isD(s)).reduce((a,s)=>a+s.e,0);
+  const meta = [b.car||'Any car', b.shop, est ? 'from about '+money(est)+(left && left<est ? ' ('+money(left)+' to go)' : '') : ''].filter(Boolean).map(esc).join(' · ');
+  let list = '';
+  for(const tab of BTABS){ const ss = steps.filter(s=>s.tab===tab); if(!ss.length) continue;
+    list += '<div class="parts-h">'+tab+'</div><ul class="parts">'+ss.map(s=>{ const d = isD(s); return '<li class="'+(d?'pd':'')+'"><button class="pchk" data-act="btick" data-b="'+esc(b.id)+'" data-k="'+s.k+'" aria-pressed="'+d+'" aria-label="Bought: '+esc(s.t)+'"><i></i></button><span>'+esc(s.t)+(s.e ? ' <small class="bp">~'+money(s.e)+'</small>' : '')+'</span></li>'; }).join('')+'</ul>'; }
+  const acts = V.bdel===b.id
+    ? '<span class="bq">Delete this build?</span><button class="tog danger" data-act="bdelyes" data-b="'+esc(b.id)+'">Delete</button><button class="tog" data-act="bdelno">Keep</button>'
+    : '<button class="tog" data-act="bedit" data-b="'+esc(b.id)+'">Edit</button><button class="tog" data-act="bdup" data-b="'+esc(b.id)+'">Duplicate</button><button class="tog" data-act="bdel" data-b="'+esc(b.id)+'">Delete</button>';
+  return '<section class="group build" id="build-'+esc(b.id)+'"><h3><span>'+esc(b.name||'Untitled build')+'</span><em>'+done+' / '+steps.length+'</em></h3>'
+    + '<p class="legend bmeta">'+meta+'</p>'
+    + (list || '<p class="legend">Nothing picked yet. Tap Edit to choose parts.</p>')
+    + (b.notes ? '<p class="nt">'+esc(b.notes)+'</p>' : '')
+    + '<div class="bact">'+acts+'</div></section>';
+}
+function editorHTML(){
+  const b = V.bdraft, f = b.f || {};
+  const cars = [...new Set(CARS.map(c=>c.t).concat(MOV.map(m=>m.car)))].sort();
+  const shops = MODSHOPS.map(s=>[s[0], s[0]+' ('+s[1].split('.')[0]+')']).concat([["Pay 'n' Spray","Pay 'n' Spray (paint only)"]]);
+  const fld = (id, label, ctl) => '<label class="bfield" for="'+id+'"><span>'+label+'</span>'+ctl+'</label>';
+  const ctl = ([k,tab,label,type,opts]) => {
+    const v = f[k] || '', id = 'f_'+k;
+    if(type==='sel') return fld(id, label, '<select id="'+id+'">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+(o[0] ? esc(o[0])+(o[1] ? ' · ~'+money(o[1]) : '') : 'No change')+'</option>').join('')+'</select>');
+    if(type==='chk') return '<label class="bchk" for="'+id+'"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'><span>'+label+'</span></label>';
+    return fld(id, label, '<input id="'+id+'" maxlength="80" value="'+esc(v)+'" placeholder="'+esc(opts||'')+'">');
+  };
+  let x = '<form id="bform" class="bform" autocomplete="off" novalidate>';
+  x += fld('b_name','Build name','<input id="b_name" maxlength="60" value="'+esc(b.name||'')+'" placeholder="e.g. Bandit Trans Am">');
+  x += fld('b_car','Car','<input id="b_car" list="b_cars" maxlength="80" value="'+esc(b.car||'')+'" placeholder="Any car"><datalist id="b_cars">'+cars.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist>');
+  x += fld('b_shop','Mod shop','<select id="b_shop"><option value="">Not chosen</option>'+shops.map(([v,l])=>'<option value="'+esc(v)+'"'+(v===b.shop?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>');
+  for(const tab of BTABS){
+    const fs = BF.filter(r=>r[1]===tab), open = fs.some(r=>f[r[0]]) || tab==='Cosmetics';
+    x += '<details class="bsec"'+(open?' open':'')+'><summary>'+tab+'</summary><div class="bgrid">'+fs.map(ctl).join('')+'</div></details>';
+  }
+  x += fld('b_notes','Notes','<textarea id="b_notes" maxlength="500" rows="3">'+esc(b.notes||'')+'</textarea>');
+  x += '<p class="legend">The game only shows the parts that fit your car at that shop. Prices are low-end guide prices; GTA+ members get 10% off.</p>';
+  x += '<div class="bact"><button class="tog on" type="button" data-act="bsave">Save build</button><button class="tog" type="button" data-act="bcancel">Cancel</button></div></form>';
+  return x;
+}
+function buildsView(){
+  const B = S.builds || [];
+  let x = '<section class="banner"><div><h2>'+(V.bedit ? (V.bdraft.id ? 'Edit build' : 'New build') : 'Build planner')+'</h2><div class="base">'+esc(BUILD_INTRO)+'</div></div></section>';
+  if(V.bedit) return x + editorHTML();
+  x += '<div class="tools"><button class="tog on" data-act="bnew">New build</button>'+(B.length>1 ? '<button class="tog" data-act="grpall" id="grpall">Collapse all</button>' : '')+'</div>';
+  x += '<div class="chips" role="group" aria-label="Start from a movie build">'+BTPL.map((t,i)=>'<button class="chip" data-act="btpl" data-k="'+i+'">'+esc(t.name)+'</button>').join('')+'</div>';
+  x += '<p class="legend">Tap a movie build above to start from its recipe, or New build for a blank one.</p>';
+  if(!B.length) x += '<p class="empty">No builds saved yet.</p>';
+  for(const b of B.slice().reverse()) x += buildCardHTML(b);
+  return x;
+}
+function saveBuild(){
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const d = V.bdraft, f = {};
+  for(const [k,,,type] of BF){ const el = document.getElementById('f_'+k); if(!el) continue; const v = type==='chk' ? (el.checked ? 'Yes' : '') : el.value.trim().slice(0,80); if(v) f[k] = v; }
+  const b = {id: d.id || ('b'+Date.now().toString(36)), name: g('b_name').slice(0,60) || g('b_car').slice(0,60) || 'Untitled build', car: g('b_car').slice(0,80), shop: g('b_shop'), f, notes: g('b_notes').slice(0,500), s: d.s || {}};
+  S.builds = S.builds || [];
+  const i = S.builds.findIndex(x=>x.id===b.id);
+  if(i>=0) S.builds[i] = b; else S.builds.push(b);
+  V.bedit = false; V.bdraft = null; persist(); render();
+  const el = document.getElementById('build-'+b.id); if(el) el.scrollIntoView({block:'start'});
+}
 function carsView(){
+  if(S.set.cv==='builds') return buildsView();
   if(S.set.cv==='movie') return movieView();
   const opts = [['all','All'],['bp','Bulletproof'],['gar','Garages'],['todo','Not done'],['miss','Missable']];
   const f = pickF(opts);
@@ -1660,6 +1747,77 @@ function eggsView(){
 
 
 const MODSHOPS = [["Vice Auto Customs","Tuners, street racing, drift. Sells underglow","Balsero"],["Capri Classic","Muscle cars","Capri"],["Euroform Automotive","Luxury and supercars. Sells underglow","Little Cuba"],["Lowballers Customs","Lowriders","Balsero"],["Vice Vinyl","Wraps, 36 designs. Sells underglow","South Stockyard"],["Stockyard Speedshop","Hot rods","North Stockyard"],["Whisler Motorsport","Race cars","By Gellhorn Raceway"],["Wasteland Off-Road","Off-roaders and pickups. Fits Coal Roll","North of Port Gellhorn"],["Coastal Auto Care","Retro","Key Lento"],["Rideout Customs","Donks. Ultimate Edition","Crosstown"],["One-Eyed Willie's","Off-road. Fits Coal Roll. Ultimate Edition","North of Lake Leonida"],["Two Wheel Fury Motorsport","Sport bikes","Southside"],["Dirt Merchants","Dirt bikes","South of Port Gellhorn"],["Ledford Motorcycle Workshop","Choppers and classics","Grayson"]];
+
+/* ---- Build planner (Cars > Builds). Saved builds live in S.builds. Guide prices are low-end samples from RankedBoost's list; they change by car ---- */
+const BTABS = ['Pro Builds','Cosmetics','Bodywork','Performance','Wheels','Interior'];
+const BF = [
+ ['pro','Pro Builds','Pro Build','sel',[['',0],['Full Kit',0],['Wheel Kit',0],['Street Racing Build, Standard',4460],['Street Racing Build, Elite',25200]]],
+ ['paint','Cosmetics','Paint finish','sel',[['',0],["Pay 'n' Spray respray",100],['Gloss',400],['Smooth Gloss',475],['Solid Satin',600],['Solid Metallic',825],['Satin Metallic',1100],['Pearlescent',3800],['Flip',4900],['Brushed Metal',6800],['Chrome',10000]]],
+ ['color','Cosmetics','Paint colour','txt','e.g. Black'],
+ ['livery','Cosmetics','Livery or wrap','sel',[['',0],['Customizable livery',1000],['Curated livery',6000],['Wrap',4250],['Remove Livery & Stickers',50]]],
+ ['liveryname','Cosmetics','Which livery','txt','e.g. Twin Stripe, white'],
+ ['decals','Cosmetics','Decals','txt','',80],
+ ['plate','Cosmetics','Plate','txt','',55],
+ ['underglow','Cosmetics','Underglow','sel',[['',0],['Front',250],['Back',250],['Front and back',500],['Sides',500],['All round',1000]]],
+ ['glowcolor','Cosmetics','Underglow colour','txt',''],
+ ['hood','Bodywork','Hood','txt','e.g. Material: Painted',125],
+ ['spoiler','Bodywork','Spoiler','txt',''],
+ ['fbumper','Bodywork','Front bumper','txt','',60],
+ ['rbumper','Bodywork','Rear bumper','txt','',60],
+ ['splitter','Bodywork','Splitter or diffuser','txt','',360],
+ ['skirts','Bodywork','Side skirts','txt','',200],
+ ['roof','Bodywork','Roof','txt','',185],
+ ['trim','Bodywork','Trim','txt','',100],
+ ['windows','Bodywork','Windows','txt','e.g. tint',210],
+ ['lights','Bodywork','Lights','txt','',90],
+ ['mirrors','Bodywork','Mirrors','txt','',60],
+ ['towing','Bodywork','Towing','txt',''],
+ ['exhaust','Bodywork','Exhaust','txt','',140],
+ ['flames','Bodywork','Emission flames','chk','',655],
+ ['engine','Performance','Full engine','chk',''],
+ ['induction','Performance','Induction','chk',''],
+ ['transmission','Performance','Transmission','chk',''],
+ ['boost','Performance','Boost','chk',''],
+ ['nitrous','Performance','Nitrous','chk','',5000],
+ ['rim','Wheels','Rim style','txt','',650],
+ ['rimsize','Wheels','Rim size','txt',''],
+ ['rimcolor','Wheels','Rim colour','txt','',175],
+ ['tires','Wheels','Tires','txt','e.g. drift, sport, race',565],
+ ['calipers','Wheels','Calipers','txt','',125],
+ ['seats','Interior','Seats','txt','',650],
+ ['steering','Interior','Steering wheel','txt',''],
+ ['upholstery','Interior','Upholstery','txt','',125],
+ ['stitching','Interior','Stitching','txt','',115],
+ ['rollcage','Interior','Roll cage','chk','']
+];
+const BPAIR = {color:'paint', liveryname:'livery', glowcolor:'underglow'};
+const BSTEP = {paint:'Paint', livery:'Livery', liveryname:'Livery'};
+const BUILD_INTRO = "Plan a build before you spend. Pick a car and a shop, choose what to change in each menu tab, then tick parts off as you buy them. Prices are rough guide prices and change from car to car.";
+const BTPL = [
+ {name:"Smokey and the Bandit", car:"'77 Imponte Phoenix (Blazin' Phoenix)", shop:"Coastal Auto Care", f:{paint:'Gloss',color:'Black',liveryname:'Phoenix Reborn, gold firebird',hood:'Material: Painted, if the livery has no firebird',spoiler:'Custom Spoiler',trim:'12K Gold',rim:'Imponte Sport Classic Snowflake',rimcolor:'Gold',roof:'No Roof (optional, tops-off look)'}, notes:"Lowballers Customs had the Painted hood in one player's build. Check Capri Classic too."},
+ {name:"Miami Vice Testarossa", car:"'95 Grotti Cheetah (Ultimate)", shop:"Vice Vinyl", f:{livery:'Remove Livery & Stickers',paint:'Gloss',color:'White'}, notes:"Untested on this car: the red louvers may stay."},
+ {name:"John Wick's Mustang", car:"Anarchist Dominator", shop:"Capri Classic", f:{paint:'Gloss',color:'Black',livery:'Customizable livery',liveryname:'Twin Stripe, white'}, notes:"The film car is dark grey with black stripes, if the livery colours allow it."},
+ {name:"Back to the Future", car:"Dinka Blista (plate FLX PWRD)", shop:"Vice Auto Customs", f:{paint:'Satin Metallic',color:'Grey',splitter:'4th front splitter, 4th rear diffuser',roof:'2nd roof'}, notes:""},
+ {name:"Dom's Charger", car:"DriveShaft Gauntlet", shop:"Pay 'n' Spray", f:{paint:"Pay 'n' Spray respray",color:'Black'}, notes:"Use the Grayson Pay 'n' Spray. The blower is already on."},
+ {name:"Rebel Without a Cause Merc", car:"'50 Albany Hermes", shop:"Stockyard Speedshop", f:{paint:'Gloss',color:'Black'}, notes:""},
+ {name:"American Graffiti coupe", car:"DriveShaft Hustler", shop:"Stockyard Speedshop", f:{paint:'Gloss',color:'Yellow'}, notes:"It's a one-off: change paint before parts."}
+];
+function buildSteps(b){
+  const f = b.f || {}, out = [];
+  for(const [k,tab,label,type,opts,est] of BF){
+    if(BPAIR[k] && f[BPAIR[k]]) continue;
+    let v = f[k]; if(!v) continue;
+    let e = 0, t;
+    if(type==='sel'){ const o = opts.find(x=>x[0]===v); e = o ? o[1] : 0; }
+    else if(type==='txt' || type==='chk') e = (k==='hood' && /material/i.test(v)) ? 1150 : (est || 0);
+    const pair = Object.keys(BPAIR).find(p=>BPAIR[p]===k);
+    const extra = pair && f[pair] ? ', '+f[pair] : '';
+    t = type==='chk' ? label : (BSTEP[k]||label)+': '+v+extra;
+    out.push({k, tab, t, v: v+extra, e});
+  }
+  return out;
+}
+const money = n => '$'+Math.round(n).toLocaleString('en-US');
 const OPT_INTRO = "Every side job, hidden quest and paying random event, by chapter. Rows that also sit on a chapter tab share the same tick. Hourglass jobs vanish if you wait, so take them when they appear.";
 function optView(){
   const opts = [['all','All'],['miss','Missable'],['todo','Not done'],['hid','Hidden'],['unl','Mod unlocks'],['re','Random events']];
@@ -1764,7 +1922,7 @@ function pctView(){
   return out;
 }
 function notesView(){
-  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Collapse:</b> tap a section heading, or the page title, to fold it. Collapse all folds the whole page, and the app remembers what you folded. Guns and Cars have a type row under the filters.</li><li><b>Parts:</b> side quests with several steps show a parts count. Open the row to tick each step; the quest ticks itself when every part is done.</li><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
+  return '<section class="note-sec"><h3>How to read this</h3><ul><li><b>Builds:</b> Cars, then Builds, plans a car build by mod shop menu tab. Start from a movie build or a blank one, then tick each part as you buy it. Builds are saved with your backup code.</li><li><b>Collapse:</b> tap a section heading, or the page title, to fold it. Collapse all folds the whole page, and the app remembers what you folded. Guns and Cars have a type row under the filters.</li><li><b>Parts:</b> side quests with several steps show a parts count. Open the row to tick each step; the quest ticks itself when every part is done.</li><li><b>Now</b> follows the mission you mark with "I\'m here". Notes for later missions are blurred until you turn on Show spoilers.</li><li><b>Missable</b> rows show the last chance in amber. Do them before that moment; nothing on the 100% list can be permanently lost.</li><li><b>1 source</b> means only one guide gave the detail. <b>Sources differ</b> means guides disagree; the row says how.</li><li>Tap a row for details; tap the circle to tick it off. Counters use + and −.</li><li>Spoiler text is blurred until you tap it, or turn on Show spoilers.</li></ul></section>'
    + '<section class="note-sec"><h3>Game updates</h3><ul><li><b>As of Dec 20:</b> no new update since Dec 8. Still reported: Raul\'s Chapter 4 call never arriving for some players, and bought clothes vanishing from the wardrobe. Autosave still misses at times, so save by hand before long missions.</li><li><b>Dec 8 (930.087.001, 1.003.001 on PS5):</b> fixes Fully Catered listing twice and crashing, Power Play\'s photos and whiteboard, and The Cartel Heist losing the explosive bags after a death. Better autosave, Wanted levels applied correctly, Joey\'s Mod Shop soft-lock fixed.</li><li><b>Nov 30:</b> 117 fixes. Stuck optional missions and story missions that never appeared, the switch after Missing Tourists, the It\'s a Date! blip, the stunt-jump reward not unlocking, BuckMe interest, Chapter 2 time of day, and Ultimate Edition items missing from stores. If Fully Catered shows twice, restart the game.</li><li><b>Nov 23:</b> seven fixes, mainly autosave.</li><li>No patch so far has changed what is missable. Update before you chase 100%.</li></ul></section>'
    + '<section class="note-sec"><h3>Where guides disagree</h3><ul>'+DISAGREE.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></section>'
    + '<section class="note-sec"><h3>Sources</h3><ul>'+SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>').join('')+'</ul><p class="foot">Compiled from fan guides in December 2026, rewritten in short form. Last checked December 20, 2026. Unofficial; not affiliated with Rockstar or Take-Two.</p></section>'
@@ -1810,10 +1968,10 @@ function renderNav(){
   const isCar = S.set.tab==='veh' && !V.q;
   const seg = document.getElementById('seg');
   seg.hidden = !(isCh || isCar);
-  seg.classList.toggle('two', isCar);
+  seg.classList.toggle('two', false);
   seg.setAttribute('aria-label', isCar ? 'Cars view' : 'View');
   seg.innerHTML = isCar
-    ? [['cars','All cars'],['movie','Movie cars']].map(([k,l])=>'<button data-act="cview" data-k="'+k+'" aria-pressed="'+((S.set.cv||'cars')===k)+'">'+l+'</button>').join('')
+    ? [['cars','All cars'],['movie','Movie cars'],['builds','Builds']].map(([k,l])=>'<button data-act="cview" data-k="'+k+'" aria-pressed="'+((S.set.cv||'cars')===k)+'">'+l+'</button>').join('')
     : [['story','Story'],['miss','Missables'],['areas','Areas']].map(([k,l])=>'<button data-act="view" data-k="'+k+'" aria-pressed="'+(S.set.view===k)+'">'+l+'</button>').join('');
   const a = allStats();
   document.getElementById('overall').innerHTML = '<b>'+Math.round(a.d/a.t*100)+'%</b>'+a.d+' / '+a.t;
@@ -1863,7 +2021,7 @@ function render(){
 const find = id => id[0]==='m' ? MISS[1].concat(MISS[2],MISS[3],MISS[4],MISS[5]).find(m=>m.id===id) : ITEMS.find(i=>i.id===id);
 let resetArmed = false;
 function bkMsg(t){ V.bkmsg = t; const m = document.getElementById('bkmsg'); if(m) m.textContent = t; }
-function bkMake(){ return 'LL1.' + btoa(unescape(encodeURIComponent(JSON.stringify({d:S.done, c:S.count})))); }
+function bkMake(){ const o = {d:S.done, c:S.count}; if(S.builds && S.builds.length) o.b = S.builds; return 'LL1.' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
 function bkRead(s){
   s = String(s||'').trim(); const i = s.indexOf('LL1.'); if(i<0) throw new Error('prefix');
   const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(i+4).replace(/\s+/g,'')))));
@@ -1877,6 +2035,16 @@ document.addEventListener('click', e => {
   if(act==='sp'){ el.classList.toggle('on'); e.stopPropagation(); return; }
   if(act==='tab'){ S.set.tab = el.dataset.k; persist(); render(); window.scrollTo(0,0); return; }
   if(act==='view'){ S.set.view = el.dataset.k; persist(); render(); return; }
+  if(act==='bnew'){ V.bedit = true; V.bdraft = {name:'', car:'', shop:'', f:{}, notes:''}; V.bdel = null; render(); window.scrollTo(0,0); return; }
+  if(act==='btpl'){ const t = BTPL[+el.dataset.k]; if(!t) return; V.bedit = true; V.bdraft = JSON.parse(JSON.stringify({name:t.name, car:t.car, shop:t.shop, f:t.f, notes:t.notes})); render(); window.scrollTo(0,0); return; }
+  if(act==='bedit'){ const b = (S.builds||[]).find(x=>x.id===el.dataset.b); if(!b) return; V.bedit = true; V.bdraft = JSON.parse(JSON.stringify(b)); render(); window.scrollTo(0,0); return; }
+  if(act==='bcancel'){ const id = V.bdraft && V.bdraft.id; V.bedit = false; V.bdraft = null; render(); const e2 = id && document.getElementById('build-'+id); if(e2) e2.scrollIntoView({block:'start'}); return; }
+  if(act==='bsave'){ saveBuild(); return; }
+  if(act==='btick'){ const b = (S.builds||[]).find(x=>x.id===el.dataset.b); if(!b) return; const s = buildSteps(b).find(x=>x.k===el.dataset.k); if(!s) return; b.s = b.s || {}; if(b.s[s.k]===s.v) delete b.s[s.k]; else b.s[s.k] = s.v; persist(); render(); return; }
+  if(act==='bdup'){ const b = (S.builds||[]).find(x=>x.id===el.dataset.b); if(!b) return; const c = JSON.parse(JSON.stringify(b)); c.id = 'b'+Date.now().toString(36); c.name = (b.name||'Build')+' (copy)'; c.s = {}; S.builds.push(c); persist(); render(); return; }
+  if(act==='bdel'){ V.bdel = el.dataset.b; render(); const e2 = document.getElementById('build-'+V.bdel); if(e2) e2.scrollIntoView({block:'nearest'}); return; }
+  if(act==='bdelno'){ V.bdel = null; render(); return; }
+  if(act==='bdelyes'){ S.builds = (S.builds||[]).filter(x=>x.id!==el.dataset.b); V.bdel = null; persist(); render(); return; }
   if(act==='grp'){ const k = el.dataset.k; S.set.col = S.set.col || {}; if(S.set.col[k]) delete S.set.col[k]; else S.set.col[k] = 1; persist(); wireGroups(); return; }
   if(act==='grpall'){ const hs = [...document.querySelectorAll('#main [data-act="grp"]')]; const anyOpen = hs.some(x=>!x.closest('section').classList.contains('collapsed')); S.set.col = S.set.col || {}; hs.forEach(x=>{ if(anyOpen) S.set.col[x.dataset.k] = 1; else delete S.set.col[x.dataset.k]; }); persist(); wireGroups(); return; }
   if(act==='wtype'){ S.set.gt = el.dataset.k; persist(); render(); return; }
@@ -1910,6 +2078,7 @@ document.addEventListener('click', e => {
       const o = bkRead(document.getElementById('bkbox').value); let n = 0;
       for(const k in o.d){ if(k.length<=90 && o.d[k] && !S.done[k]){ S.done[k]=1; n++; } }
       for(const k in o.c){ const v = Math.min(999, Math.floor(+o.c[k])); if(k.length<=90 && v>0 && v>(S.count[k]||0)){ S.count[k]=v; n++; } }
+      if(Array.isArray(o.b)){ S.builds = S.builds || []; for(const b of o.b.slice(0,200)){ if(b && typeof b.id==='string' && b.id.length<=40 && typeof b.f==='object' && !S.builds.some(x=>x.id===b.id)){ S.builds.push({id:b.id, name:String(b.name||'').slice(0,60), car:String(b.car||'').slice(0,80), shop:String(b.shop||'').slice(0,60), f:Object.fromEntries(Object.entries(b.f||{}).filter(([k,v])=>BF.some(r=>r[0]===k)).map(([k,v])=>[k,String(v).slice(0,80)])), notes:String(b.notes||'').slice(0,500), s:(b.s && typeof b.s==='object') ? b.s : {}}); n++; } } }
       normSame(); persist(); V.bkmsg = n ? 'Restored. Added or raised '+n+' items.' : 'Nothing new in that code. Your ticks already include it.'; render();
     }catch(err){ bkMsg('That code did not work. Paste the whole code, starting with LL1.'); }
     return;
@@ -1920,6 +2089,7 @@ document.addEventListener('click', e => {
     S.done = {}; S.count = {}; resetArmed = false; persist(); render(); return;
   }
 });
+document.addEventListener('submit', e => { e.preventDefault(); });
 document.addEventListener('keydown', e => {
   if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="button"][data-act]')){ e.preventDefault(); e.target.click(); }
 });
